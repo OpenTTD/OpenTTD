@@ -69,6 +69,7 @@ struct TileHighlightData {
 	WindowNumber window_number;    ///< The \c WindowNumber of the window that is responsible for the selection mode.
 
 	bool make_square_red;          ///< Whether to give a tile a red selection.
+	bool make_square_pulsate_red; ///< Whether to give a tile a pulsating red selection.
 	TileIndex redsq;               ///< The tile that has to get a red selection.
 
 	ViewportPlaceMethod select_method;            ///< The method which governs how tiles are selected.
