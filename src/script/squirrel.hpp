@@ -12,12 +12,44 @@
 
 #include <squirrel.h>
 #include "../core/convertible_through_base.hpp"
+#include "../core/enum_type.hpp"
 
 /** The type of script we're working with, i.e. for who is it? */
 enum class ScriptType : uint8_t {
 	AI, ///< The script is for AI scripts.
 	GS, ///< The script is for Game scripts.
 };
+
+/** The type of capability that a AI want to use. */
+enum class AICapability : uint8_t { /* Currently none */ };
+
+/** Bitset of AICapability elements. */
+using AICapabilities = EnumBitSet<AICapability, uint8_t>;
+
+/** The type of capability that a Game Script want to use. */
+enum class GSCapability : uint8_t {
+	End, ///< End marker.
+};
+
+/**
+ * Get the name under whitch the API should be exposed for Game Script.
+ * @param api The API to query.
+ * @return The string name of the API in squirrel.
+ */
+static constexpr std::string_view GetSQGSCapabilityName(GSCapability api)
+{
+	switch (api) {
+		default: NOT_REACHED();
+	}
+}
+
+/** Bitset of GSCapability elements. */
+using GSCapabilities = EnumBitSet<GSCapability, uint8_t>;
+
+static_assert(sizeof(GSCapabilities::BaseType) * 8 >= to_underlying(GSCapability::End)); // Make sure we can store all capabilities.
+
+/** Set of all possible GSCapability. */
+constexpr GSCapabilities ALL_GS_CAPABILITIES{UINT8_MAX};
 
 struct ScriptAllocator;
 
