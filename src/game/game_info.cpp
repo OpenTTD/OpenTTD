@@ -42,6 +42,14 @@ template <> SQInteger PushClassName<GameInfo, ScriptType::GS>(HSQUIRRELVM vm) { 
 	SQGSInfo.DefSQConst(engine, ScriptConfigFlags{ScriptConfigFlag::InGame}.base(), "CONFIG_INGAME");
 	SQGSInfo.DefSQConst(engine, ScriptConfigFlags{ScriptConfigFlag::Developer}.base(), "CONFIG_DEVELOPER");
 
+	/* Register GSCapability enum class */
+	DefSQClass<GSCapabilities, ScriptType::GS> SQGSCapability("Capability");
+	SQGSCapability.PreRegister(engine);
+	for (GSCapability capability : EnumRange(GSCapability::End)) {
+		SQGSCapability.DefSQConst(engine, GSCapabilities{capability}.base(), GetSQGSCapabilityName(capability));
+	}
+	SQGSCapability.PostRegister(engine);
+
 	SQGSInfo.PostRegister(engine);
 	engine.AddMethod("RegisterGS", &GameInfo::Constructor, "tx");
 }
@@ -74,6 +82,21 @@ template <> SQInteger PushClassName<GameInfo, ScriptType::GS>(HSQUIRRELVM vm) { 
 	if (!CheckAPIVersion(info->api_version)) {
 		sq_throwerror(vm, fmt::format("Loading info.nut from ({}.{}): GetAPIVersion returned invalid version", info->GetName(), info->GetVersion()));
 		return SQ_ERROR;
+	}
+
+	/* Try to get which capabilities the Game Script requires to work. */
+	if (info->engine->MethodExists(info->SQ_instance, "GetRequiredCapabilities")) {
+		int required_capabilities;
+		if (!info->engine->CallIntegerMethod(info->SQ_instance, "GetRequiredCapabilities", &required_capabilities, MAX_GET_OPS)) return SQ_ERROR;
+		static_assert(sizeof(decltype(required_capabilities)) >= sizeof(GSCapabilities::BaseType)); // Make sure that GS can request access to each API.
+		info->required_capabilities = GSCapabilities{static_cast<GSCapabilities::BaseType>(required_capabilities)};
+	} else {
+		/* For Game Scripts that use API pre 16 we want to require all capabilities by default. For newer APIs we require none. */
+		if (*std::ranges::find_if(GameInfo::ApiVersions, [info](const std::string_view &v){ return v == info->api_version || v == "17"; }) == "17") {
+			info->required_capabilities = {};
+		} else {
+			info->required_capabilities = ALL_GS_CAPABILITIES;
+		}
 	}
 
 	/* Remove the link to the real instance, else it might get deleted by RegisterGame() */

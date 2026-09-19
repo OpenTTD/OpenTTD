@@ -37,6 +37,7 @@ GameInstance::GameInstance() :
 void GameInstance::Initialize(GameInfo *info)
 {
 	this->api_version = info->GetAPIVersion();
+	this->required_capabilities = info->required_capabilities;
 
 	/* Register the GameController */
 	SQGSController_Register(*this->engine);
@@ -49,7 +50,7 @@ void GameInstance::RegisterAPI()
 	ScriptInstance::RegisterAPI();
 
 	/* Register all classes */
-	SQGS_RegisterAll(*this->engine);
+	SQGS_RegisterAll(*this->engine, this->required_capabilities);
 
 	if (!this->LoadCompatibilityScripts(Subdirectory::Gs, GameInfo::ApiVersions)) this->Died();
 
