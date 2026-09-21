@@ -28,6 +28,20 @@ using AICapabilities = EnumBitSet<AICapability, uint8_t>;
 
 /** The type of capability that a Game Script want to use. */
 enum class GSCapability : uint8_t {
+	Company, ///< Modification of the game state as a company.
+	TownRoads, ///< Management of town road infrastructure.
+	Bank, ///< Management of loans and economy.
+	Engines, ///< Granting access to engines.
+	Simulation, ///< Management of the game simulation.
+	Settings, ///< Management of the game settings.
+	IndustryServicing, ///< Granting exclusive rights to take or supply cargo from/to an industry.
+	IndustryProduction, ///< Production management for industries.
+	IndustryConstruction, ///< Construction of new industrues.
+	Subsidy, ///< Creation of subsidies.
+	Town, ///< Management of towns.
+	TownConstruction, ///< Construction of new towns and houses.
+	Window, ///< Management of in game windows (singleplayer only).
+	Viewport, ///< Management of viewports.
 	End, ///< End marker.
 };
 
@@ -39,17 +53,31 @@ enum class GSCapability : uint8_t {
 static constexpr std::string_view GetSQGSCapabilityName(GSCapability api)
 {
 	switch (api) {
+		case GSCapability::Company: return "Company";
+		case GSCapability::TownRoads: return "TownRoads";
+		case GSCapability::Bank: return "Bank";
+		case GSCapability::Engines: return "Engines";
+		case GSCapability::Simulation: return "Simulation";
+		case GSCapability::Settings: return "Settings";
+		case GSCapability::IndustryServicing: return "IndustryServicing";
+		case GSCapability::IndustryProduction: return "IndustryProduction";
+		case GSCapability::IndustryConstruction: return "IndustryConstruction";
+		case GSCapability::Subsidy: return "Subsidy";
+		case GSCapability::Town: return "Town";
+		case GSCapability::TownConstruction: return "TownConstruction";
+		case GSCapability::Window: return "Window";
+		case GSCapability::Viewport: return "Viewport";
 		default: NOT_REACHED();
 	}
 }
 
 /** Bitset of GSCapability elements. */
-using GSCapabilities = EnumBitSet<GSCapability, uint8_t>;
+using GSCapabilities = EnumBitSet<GSCapability, uint16_t>;
 
 static_assert(sizeof(GSCapabilities::BaseType) * 8 >= to_underlying(GSCapability::End)); // Make sure we can store all capabilities.
 
 /** Set of all possible GSCapability. */
-constexpr GSCapabilities ALL_GS_CAPABILITIES{UINT8_MAX};
+constexpr GSCapabilities ALL_GS_CAPABILITIES{UINT16_MAX};
 
 struct ScriptAllocator;
 

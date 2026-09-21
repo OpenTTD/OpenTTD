@@ -82,6 +82,7 @@ static void _DoCommandReturnBuildBridge1(class ScriptInstance &instance)
 	EnforcePrecondition(false, vehicle_type != ScriptVehicle::VT_RAIL || ScriptRail::IsRailTypeAvailable(ScriptRail::GetCurrentRailType()));
 	EnforcePrecondition(false, vehicle_type != ScriptVehicle::VT_ROAD || ScriptRoad::IsRoadTypeAvailable(ScriptRoad::GetCurrentRoadType()));
 	EnforcePrecondition(false, ScriptCompanyMode::IsValid() || vehicle_type == ScriptVehicle::VT_ROAD);
+	EnforcePrecondition(false, ScriptObject::IsCapabilityAvailable(ScriptCompanyMode::IsDeity() ? GSCapability::TownRoads : GSCapability::Company));
 
 	switch (vehicle_type) {
 		case ScriptVehicle::VT_ROAD:
