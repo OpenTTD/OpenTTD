@@ -34,10 +34,11 @@ GameInstance::GameInstance() :
 	ScriptInstance("GS")
 {}
 
-void GameInstance::Initialize(GameInfo *info)
+void GameInstance::Initialize(GameInfo *info, GameID id)
 {
 	this->api_version = info->GetAPIVersion();
 	this->required_capabilities = info->required_capabilities;
+	this->id = id;
 
 	/* Register the GameController */
 	SQGSController_Register(*this->engine);

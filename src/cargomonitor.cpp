@@ -23,16 +23,18 @@ CargoMonitorMap _cargo_deliveries; ///< Map of monitored deliveries to the amoun
  * is specified as company.
  * @param cargo_monitor_map reference to the cargo monitor map to operate on.
  * @param company company to clear cargo monitors for or #INVALID_OWNER if all cargo monitors should be cleared.
+ * @param gs The Game Script for whitch to clear the monitors or #INVALID_GS_ID if for all of them.
  */
-static void ClearCargoMonitoring(CargoMonitorMap &cargo_monitor_map, CompanyID company = INVALID_OWNER)
+static void ClearCargoMonitoring(CargoMonitorMap &cargo_monitor_map, CompanyID company, GameID gs)
 {
-	if (company == INVALID_OWNER) {
+	if (company == INVALID_OWNER && gs == INVALID_GS_ID) {
 		cargo_monitor_map.clear();
 		return;
 	}
 
 	for (auto it = cargo_monitor_map.begin(); it != cargo_monitor_map.end(); /* nothing */) {
-		if (it->first.company == company) {
+		if ((company == INVALID_OWNER || it->first.company == company) &&
+				(gs == INVALID_GS_ID || it->first.gs == gs)) {
 			it = cargo_monitor_map.erase(it);
 		} else {
 			++it;
@@ -44,20 +46,22 @@ static void ClearCargoMonitoring(CargoMonitorMap &cargo_monitor_map, CompanyID c
  * Clear all pick-up cargo monitors.
  * @param company clear all pick-up monitors for this company or if #INVALID_OWNER
  * is passed, all pick-up monitors are cleared regardless of company.
+ * @param gs The Game Script for whitch to clear the monitors or #INVALID_GS_ID if for all of them.
  */
-void ClearCargoPickupMonitoring(CompanyID company)
+void ClearCargoPickupMonitoring(CompanyID company, GameID gs)
 {
-	ClearCargoMonitoring(_cargo_pickups, company);
+	ClearCargoMonitoring(_cargo_pickups, company, gs);
 }
 
 /**
  * Clear all delivery cargo monitors.
  * @param company clear all delivery monitors for this company or if #INVALID_OWNER
  * is passed, all delivery monitors are cleared regardless of company.
+ * @param gs The Game Script for whitch to clear the monitors or #INVALID_GS_ID if for all of them.
  */
-void ClearCargoDeliveryMonitoring(CompanyID company)
+void ClearCargoDeliveryMonitoring(CompanyID company, GameID gs)
 {
-	ClearCargoMonitoring(_cargo_deliveries, company);
+	ClearCargoMonitoring(_cargo_deliveries, company, gs);
 }
 
 /**
@@ -117,23 +121,25 @@ void AddCargoDelivery(CargoType cargo_type, CompanyID company, int amount, Sourc
 {
 	if (amount == 0) return;
 
-	if (src.IsValid()) {
-		/* Handle pickup update. */
-		auto pickup_it = _cargo_pickups.find({cargo_type, company, src});
-		if (pickup_it != _cargo_pickups.end()) pickup_it->second += amount;
-	}
+	for (GameID id = 0; id < Game::GetCurrentCountOfInstances(); ++id) {
+		if (src.IsValid()) {
+			/* Handle pickup update. */
+			auto pickup_it = _cargo_pickups.find({cargo_type, company, src, id});
+			if (pickup_it != _cargo_pickups.end()) pickup_it->second += amount;
+		}
 
-	/* Handle delivery.
-	 * Note that delivery in the right area is sufficient to prevent trouble with neighbouring industries or houses. */
+		/* Handle delivery.
+		 * Note that delivery in the right area is sufficient to prevent trouble with neighbouring industries or houses. */
 
-	/* Town delivery. */
-	auto delivery_it = _cargo_deliveries.find({cargo_type, company, {st->town->index, SourceType::Town}});
-	if (delivery_it != _cargo_deliveries.end()) delivery_it->second += amount;
-
-	/* Industry delivery. */
-	if (dest != IndustryID::Invalid()) {
-		delivery_it = _cargo_deliveries.find({cargo_type, company, {dest, SourceType::Industry}});
+		/* Town delivery. */
+		auto delivery_it = _cargo_deliveries.find({cargo_type, company, {st->town->index, SourceType::Town}, id});
 		if (delivery_it != _cargo_deliveries.end()) delivery_it->second += amount;
+
+		/* Industry delivery. */
+		if (dest != IndustryID::Invalid()) {
+			delivery_it = _cargo_deliveries.find({cargo_type, company, {dest, SourceType::Industry}, id});
+			if (delivery_it != _cargo_deliveries.end()) delivery_it->second += amount;
+		}
 	}
 }
 
