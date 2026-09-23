@@ -42,6 +42,7 @@ struct CargoMonitorHandler : ChunkHandler {
 		SaveLoad::Variable<VarFileType::U32>("number", SLE_GLOBAL_ADDRESS(number), SaveLoadVersion::MinVersion, SaveLoadVersion::SeparateCargoMonitor),
 		SaveLoad::Variable<VarFileType::U8>("cargo_type", SLE_OBJECT_ADDRESS(CargoMonitor, cargo_type), SaveLoadVersion::SeparateCargoMonitor),
 		SaveLoad::Variable<VarFileType::U8>("company", SLE_OBJECT_ADDRESS(CargoMonitor, company), SaveLoadVersion::SeparateCargoMonitor),
+		SaveLoad::Variable<VarFileType::U8>("gs", SLE_OBJECT_ADDRESS(CargoMonitor, gs), SaveLoadVersion::MultipleGameScripts),
 		SaveLoad::Variable<VarFileType::U8>("target_type", SLE_OBJECT_ADDRESS(CargoMonitor, target.type), SaveLoadVersion::SeparateCargoMonitor),
 		SaveLoad::Variable<VarFileType::U16>("target_id", SLE_OBJECT_ADDRESS(CargoMonitor, target.id), SaveLoadVersion::SeparateCargoMonitor),
 		SaveLoad::Variable<VarFileType::U32>("amount", SLE_GLOBAL_ADDRESS(amount)),
