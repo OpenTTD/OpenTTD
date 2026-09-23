@@ -23,8 +23,9 @@ public:
 	 * Initialize the script and prepare it for its first run.
 	 * @param info The GameInfo to start.
 	 * @param id The index under whitch the script is initialized.
+	 * @param already_used_capabilities Set of capabilities that are already used by other Game Scripts.
 	 */
-	void Initialize(class GameInfo *info, GameID id);
+	void Initialize(class GameInfo *info, GameID id, GSCapabilities already_used_capabilities);
 
 	/**
 	 * Test if the capability is available for this game script.
@@ -32,6 +33,12 @@ public:
 	 * @return \c true iff the API is available.
 	 */
 	bool IsCapabilityAvailable(GSCapability api) { return this->required_capabilities.Test(api); }
+
+	/**
+	 * Get which capabilities are available for this Game Script.
+	 * @return The capabilities available for this Game Script.
+	 */
+	GSCapabilities GetAvailableCapabilities() { return this->required_capabilities; }
 
 	/**
 	 * Get the index of this Game Script.

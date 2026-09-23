@@ -34,10 +34,11 @@ GameInstance::GameInstance() :
 	ScriptInstance("GS")
 {}
 
-void GameInstance::Initialize(GameInfo *info, GameID id)
+void GameInstance::Initialize(GameInfo *info, GameID id, GSCapabilities already_used_capabilities)
 {
 	this->api_version = info->GetAPIVersion();
 	this->required_capabilities = info->required_capabilities;
+	this->required_capabilities.Reset(already_used_capabilities);
 	this->id = id;
 
 	/* Register the GameController */
@@ -60,7 +61,7 @@ void GameInstance::RegisterAPI()
 
 int GameInstance::GetSetting(const std::string &name)
 {
-	return GameConfig::GetConfig()->GetSetting(name);
+	return GameConfig::GetConfig(this->id)->GetSetting(name);
 }
 
 ScriptInfo *GameInstance::FindLibrary(const std::string &library, int version)

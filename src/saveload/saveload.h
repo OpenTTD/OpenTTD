@@ -426,6 +426,7 @@ enum class SaveLoadVersion : uint16_t {
 	EngineRenewsOwnership, ///< Saveload version: 369, GitHub pull request: 16186\n Engine renews are now owned by company or group instead of a pool.
 
 	SeparateCargoMonitor, ///< Saveload version: 370, GitHub pull request: 16246\n Cargo monitor fields are no longer bit-packed.
+	MultipleGameScripts, ///< Saveload version: 371, GitHub pull request: 16246\n Allow to run multiple Game Scripts at the same time.
 
 	MaxVersion, ///< Highest possible saveload version.
 };
