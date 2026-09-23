@@ -92,7 +92,9 @@ template <> SQInteger PushClassName<GameInfo, ScriptType::GS>(HSQUIRRELVM vm) { 
 		info->required_capabilities = GSCapabilities{static_cast<GSCapabilities::BaseType>(required_capabilities)};
 	} else {
 		/* For Game Scripts that use API pre 16 we want to require all capabilities by default. For newer APIs we require none. */
-		if (*std::ranges::find_if(GameInfo::ApiVersions, [info](const std::string_view &v){ return v == info->api_version || v == "17"; }) == "17") {
+		size_t i = 0;
+		while (GameInfo::ApiVersions[i] != info->api_version && GameInfo::ApiVersions[i] != "17") ++i;
+		if (GameInfo::ApiVersions[i] == "17") {
 			info->required_capabilities = {};
 		} else {
 			info->required_capabilities = ALL_GS_CAPABILITIES;
