@@ -35,7 +35,7 @@ public:
 	ScriptInfo *FindLibrary(const std::string &library, int version) override;
 
 private:
-	GSCapabilities required_capabilities; ///< Sub APIs required by this Game Script to work properly.
+	GSCapabilities required_capabilities; ///< Capabilities required by this Game Script to work properly.
 
 	void RegisterAPI() override;
 	void Died() override;
