@@ -77,7 +77,7 @@ static int32_t GetAmount(CargoMonitorMap &monitor_map, CargoMonitorID monitor, b
 		}
 		return 0;
 	} else {
-		int32_t result = iter->second;
+		int32_t result = iter->second.base();
 		iter->second = 0;
 		if (!keep_monitoring) monitor_map.erase(iter);
 		return result;

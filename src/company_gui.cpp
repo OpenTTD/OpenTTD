@@ -415,7 +415,7 @@ struct CompanyFinancesWindow : Window {
 			case WID_CF_BALANCE_VALUE:
 			case WID_CF_LOAN_VALUE:
 			case WID_CF_OWN_VALUE: {
-				uint64_t max_value = GetParamMaxValue(CompanyFinancesWindow::max_money);
+				uint64_t max_value = GetParamMaxValue(CompanyFinancesWindow::max_money.base());
 				size.width = std::max(GetStringBoundingBox(GetString(STR_FINANCES_NEGATIVE_INCOME, max_value)).width, GetStringBoundingBox(GetString(STR_FINANCES_POSITIVE_INCOME, max_value)).width);
 				size.width += padding.width;
 				break;
@@ -548,7 +548,7 @@ struct CompanyFinancesWindow : Window {
 	 * If it has, rescale the window to fit the new amount.
 	 */
 	const IntervalTimer<TimerWindow> rescale_interval = {std::chrono::seconds(3), [this](auto) {
-		const Money company_max = std::abs(Company::Get(this->window_number)->money);
+		const Money company_max = abs(Company::Get(this->window_number)->money);
 		if (company_max > CompanyFinancesWindow::max_money) {
 			CompanyFinancesWindow::max_money = std::max(company_max * 2, CompanyFinancesWindow::max_money * 4);
 			this->SetupWidgets();

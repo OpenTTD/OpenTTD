@@ -323,8 +323,8 @@ protected:
 		}
 
 		/* Always include zero in the shown range. */
-		double abs_lower  = (current_interval.lowest > 0) ? 0 : (double)abs(current_interval.lowest);
-		double abs_higher = (current_interval.highest < 0) ? 0 : (double)current_interval.highest;
+		double abs_lower = (current_interval.lowest > 0) ? 0 : static_cast<double>(abs(current_interval.lowest).base());
+		double abs_higher = (current_interval.highest < 0) ? 0 : static_cast<double>(current_interval.highest.base());
 
 		/* Prevent showing values too close to the graph limits. */
 		abs_higher = (11.0 * abs_higher) / 10.0;
@@ -376,8 +376,8 @@ protected:
 	uint GetYLabelWidth(ValuesInterval current_interval, int num_hori_lines) const
 	{
 		/* draw text strings on the y axis */
-		int64_t y_label = current_interval.highest;
-		int64_t y_label_separation = (current_interval.highest - current_interval.lowest) / num_hori_lines;
+		int64_t y_label = current_interval.highest.base();
+		int64_t y_label_separation = (current_interval.highest - current_interval.lowest).base() / num_hori_lines;
 
 		uint max_width = 0;
 
@@ -445,7 +445,7 @@ protected:
 
 		OverflowSafeInt64 interval_size = interval.highest + abs(interval.lowest);
 		/* Where to draw the X axis. Use floating point to avoid overflowing and results of zero. */
-		x_axis_offset = (int)((r.bottom - r.top) * (double)interval.highest / (double)interval_size);
+		x_axis_offset = static_cast<int>((r.bottom - r.top) * static_cast<double>(interval.highest.base()) / static_cast<double>(interval_size.base()));
 
 		/* Draw the background of the graph itself. */
 		GfxFillRect(r.left, r.top, r.right, r.bottom, GRAPH_BASE_COLOUR);
@@ -497,8 +497,8 @@ protected:
 		assert(this->num_on_x_axis > 0);
 
 		/* draw text strings on the y axis */
-		int64_t y_label = interval.highest;
-		int64_t y_label_separation = abs(interval.highest - interval.lowest) / num_hori_lines;
+		int64_t y_label = interval.highest.base();
+		int64_t y_label_separation = abs(interval.highest - interval.lowest).base() / num_hori_lines;
 
 		y = r.top - GetCharacterHeight(FontSize::Small) / 2;
 
@@ -609,7 +609,7 @@ protected:
 					 * integer, so at about 31 bits because of the sign bit, the
 					 * least significant bits are removed.
 					 */
-					int mult_range = FindLastBit<uint32_t>(x_axis_offset) + FindLastBit<uint64_t>(abs(datapoint));
+					int mult_range = FindLastBit<uint32_t>(x_axis_offset) + FindLastBit<uint64_t>(abs(datapoint).base());
 					int reduce_range = std::max(mult_range - 31, 0);
 
 					/* Handle negative values differently (don't shift sign) */
@@ -618,7 +618,7 @@ protected:
 					} else {
 						datapoint >>= reduce_range;
 					}
-					y = r.top + x_axis_offset - ((r.bottom - r.top) * datapoint) / (interval_size >> reduce_range);
+					y = (r.top + x_axis_offset - ((r.bottom - r.top) * datapoint) / (interval_size >> reduce_range)).base();
 
 					/* Draw the point. */
 					GfxFillRect(x - pointoffs1, y - pointoffs1, x + pointoffs2, y + pointoffs2, colour);

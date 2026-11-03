@@ -629,7 +629,7 @@ static void FormatGenericCurrency(StringBuilder &builder, const CurrencySpec *sp
 	std::string_view separator = _settings_game.locale.digit_group_separator_currency;
 	if (separator.empty()) separator = GetCurrency().separator;
 	if (separator.empty()) separator = _langpack.langpack->digit_group_separator_currency;
-	FormatNumber(builder, number, separator);
+	FormatNumber(builder, number.base(), separator);
 	if (number_str != STR_NULL) {
 		FormatString(builder, GetStringPtr(number_str), {});
 	}
