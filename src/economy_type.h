@@ -53,8 +53,8 @@ struct Economy {
 	uint64_t inflation_payment;             ///< Cumulated inflation of cargo payment since game start; 16 bit fractional part
 
 	/* Old stuff for savegame conversion only */
-	Money old_max_loan_unround;           ///< Old: Unrounded max loan
-	uint16_t old_max_loan_unround_fract;    ///< Old: Fraction of the unrounded max loan
+	int64_t old_max_loan_unround; ///< Old: Unrounded max loan
+	uint16_t old_max_loan_unround_fract; ///< Old: Fraction of the unrounded max loan
 };
 
 /** Score categories in the detailed performance rating. */

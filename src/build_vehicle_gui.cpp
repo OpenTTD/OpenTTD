@@ -248,8 +248,8 @@ static bool EnginePowerVsRunningCostSorter(const GUIEngineListItem &a, const GUI
 	/* Using double for more precision when comparing close values.
 	 * This shouldn't have any major effects in performance nor in keeping
 	 * the game in sync between players since it's used in GUI only in client side */
-	double v_a = (double)p_a / (double)r_a;
-	double v_b = (double)p_b / (double)r_b;
+	double v_a = static_cast<double>(p_a) / static_cast<double>(r_a.base());
+	double v_b = static_cast<double>(p_b) / static_cast<double>(r_b.base());
 	/* Use EngineID to sort if both have same power/running cost,
 	 * since we want consistent sorting.
 	 * Also if both have no power then sort with reverse of running cost to simulate
@@ -1082,7 +1082,7 @@ void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_li
 				/* No extra interesting info to show in this case */
 				break;
 			case STR_SORT_BY_RUNNING_COST.base():
-				if (int running_cost = e->GetRunningCost(); running_cost != 0) {
+				if (Money running_cost = e->GetRunningCost(); running_cost != 0) {
 					sort_prop_detail = GetString(TimerGameEconomy::UsingWallclockUnits() ? STR_PURCHASE_SORT_DETAILS_RUNNINGCOST_PERIOD : STR_PURCHASE_SORT_DETAILS_RUNNINGCOST_YEAR, running_cost);
 				}
 				break;

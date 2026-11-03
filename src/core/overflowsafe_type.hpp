@@ -246,8 +246,6 @@ public:
 	constexpr auto operator<=>(std::integral auto other) const { return this->m_value <=> ConvertIfSafe(other); }
 	/** @} */
 
-	constexpr operator T() const { return this->m_value; }
-
 	static constexpr OverflowSafeInt<T> max() { return T_MAX; }
 	static constexpr OverflowSafeInt<T> min() { return T_MIN; }
 
