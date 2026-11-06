@@ -14,7 +14,7 @@
 #include "../../string_base.h"
 
 
-void UniscribeResetScriptCache(FontSize size);
+void UniscribeResetScriptCache(FontIndex font_index);
 
 
 /**
