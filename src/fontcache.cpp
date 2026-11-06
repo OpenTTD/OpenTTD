@@ -80,6 +80,7 @@ int FontCache::GetDefaultFontHeight(FontSize fs)
 
 	for (const auto &fc : FontCache::caches) {
 		if (fc == nullptr || fc->fs != fs) continue;
+		if (fc->load_reason == FontLoadReason::MissingFallback) continue; // Avoid dynamically loaded fonts affecting widget sizes.
 		ascender = std::max(ascender, fc->ascender);
 		descender = std::min(descender, fc->descender);
 	}
@@ -322,11 +323,13 @@ std::string GetDefaultTruetypeFontFile([[maybe_unused]] FontSize fs)
 /**
  * Load discovered fallback fonts for the given font size.
  * @param fs The font size.
+ * @param load_reason The load reason to match.
  */
-/* static */ void FontCache::LoadFallbackFonts(FontSize fs)
+/* static */ void FontCache::LoadFallbackFonts(FontSize fs, FontLoadReason load_reason)
 {
 	const FontCacheSubSetting *setting = GetFontCacheSubSetting(fs);
 	for (auto it = setting->fallback_fonts.rbegin(); it != setting->fallback_fonts.rend(); ++it) {
+		if (it->load_reason != load_reason) continue;
 		FontCache::Register(FontProviderManager::LoadFont(fs, FontType::TrueType, false, it->name, it->os_handle), it->load_reason);
 	}
 }
@@ -373,12 +376,15 @@ std::string GetDefaultTruetypeFontFile([[maybe_unused]] FontSize fs)
 			if (std::ranges::find(fontnames, extra_font) == std::end(fontnames)) fontnames.push_back(extra_font);
 		}
 
+		/* First load fonts for missing glyphs discovered during string formatting. */
+		FontCache::LoadFallbackFonts(fs, FontLoadReason::MissingFallback);
+
 		/* Load configured fonts in reverse order so that the first entry has priority. */
 		for (auto it = fontnames.rbegin(); it != fontnames.rend(); ++it) {
 			if (*it == DEFAULT_FONT) {
 				FontCache::LoadDefaultFonts(fs);
 			} else if (*it == FALLBACK_FONT) {
-				FontCache::LoadFallbackFonts(fs);
+				FontCache::LoadFallbackFonts(fs, FontLoadReason::LanguageFallback);
 			} else {
 				FontCache::Register(FontProviderManager::LoadFont(fs, FontType::TrueType, true, std::string{*it}, {}), FontLoadReason::Configured);
 			}
