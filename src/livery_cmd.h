@@ -24,7 +24,7 @@
 template <typename Tcont, typename Titer>
 inline EndianBufferWriter<Tcont, Titer> &operator <<(EndianBufferWriter<Tcont, Titer> &buffer, const Livery &livery)
 {
-	return buffer << livery.in_use << livery.colour1 << livery.colour2;
+	return buffer << livery.in_use << livery.colours;
 }
 
 /**
@@ -35,7 +35,7 @@ inline EndianBufferWriter<Tcont, Titer> &operator <<(EndianBufferWriter<Tcont, T
  */
 inline EndianBufferReader &operator >>(EndianBufferReader &buffer, Livery &livery)
 {
-	return buffer >> livery.in_use >> livery.colour1 >> livery.colour2;
+	return buffer >> livery.in_use >> livery.colours;
 }
 
 #endif /* LIVERY_CMD_H */
