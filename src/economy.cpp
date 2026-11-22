@@ -1509,8 +1509,14 @@ static void HandleStationRefit(Vehicle *v, CargoArray &consist_capleft, Station 
 		}
 	}
 
-	/* Refit if given a valid cargo. */
-	if (new_cargo_type < NUM_CARGO && new_cargo_type != v_start->cargo_type) {
+	/* Refit if given a valid cargo that a part with capacity doesn't carry yet; the leading part may have no capacity. */
+	auto carries_other_cargo = [v_start, new_cargo_type]() {
+		for (const Vehicle *u = v_start; u != nullptr; u = u->HasArticulatedPart() ? u->GetNextArticulatedPart() : nullptr) {
+			if (u->cargo_cap > 0 && u->cargo_type != new_cargo_type) return true;
+		}
+		return false;
+	};
+	if (new_cargo_type < NUM_CARGO && carries_other_cargo()) {
 		/* StationID::Invalid() because in the DistributionType::Manual case that's correct and in the DT_(A)SYMMETRIC
 		 * cases the next hop of the vehicle doesn't really tell us anything if the cargo had been
 		 * "via any station" before reserving. We rather produce some more "any station" cargo than
