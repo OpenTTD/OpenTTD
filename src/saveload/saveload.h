@@ -425,6 +425,8 @@ enum class SaveLoadVersion : uint16_t {
 	DoubleEndedShips, ///< Saveload version: 368, GitHub pull request: 16002\n Double-ended (NewGRF-only) ships can reverse without turning.
 	EngineRenewsOwnership, ///< Saveload version: 369, GitHub pull request: 16186\n Engine renews are now owned by company or group instead of a pool.
 
+	SeparateCargoMonitor, ///< Saveload version: 370, GitHub pull request: 16246\n Cargo monitor fields are no longer bit-packed.
+
 	MaxVersion, ///< Highest possible saveload version.
 };
 

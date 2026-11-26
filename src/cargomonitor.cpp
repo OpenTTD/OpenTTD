@@ -9,7 +9,6 @@
 
 #include "stdafx.h"
 #include "cargomonitor.h"
-#include "industry.h"
 #include "station_base.h"
 #include "town.h"
 
@@ -33,7 +32,7 @@ static void ClearCargoMonitoring(CargoMonitorMap &cargo_monitor_map, CompanyID c
 	}
 
 	for (auto it = cargo_monitor_map.begin(); it != cargo_monitor_map.end(); /* nothing */) {
-		if (DecodeMonitorCompany(it->first) == company) {
+		if (it->first.company == company) {
 			it = cargo_monitor_map.erase(it);
 		} else {
 			++it;
@@ -68,18 +67,16 @@ void ClearCargoDeliveryMonitoring(CompanyID company)
  * @param keep_monitoring After returning from this call, continue monitoring.
  * @return Amount collected since last query/activation for the monitored combination.
  */
-static int32_t GetAmount(CargoMonitorMap &monitor_map, CargoMonitorID monitor, bool keep_monitoring)
+static int32_t GetAmount(CargoMonitorMap &monitor_map, const CargoMonitor &monitor, bool keep_monitoring)
 {
-	CargoMonitorMap::iterator iter = monitor_map.find(monitor);
-	if (iter == monitor_map.end()) {
-		if (keep_monitoring) {
-			monitor_map.emplace(monitor, 0);
-		}
+	auto it = monitor_map.find(monitor);
+	if (it == std::end(monitor_map)) {
+		if (keep_monitoring) monitor_map.emplace(monitor, 0);
 		return 0;
 	} else {
-		int32_t result = iter->second.base();
-		iter->second = 0;
-		if (!keep_monitoring) monitor_map.erase(iter);
+		int32_t result = it->second.base();
+		it->second = 0;
+		if (!keep_monitoring) monitor_map.erase(it);
 		return result;
 	}
 }
@@ -90,7 +87,7 @@ static int32_t GetAmount(CargoMonitorMap &monitor_map, CargoMonitorID monitor, b
  * @param keep_monitoring After returning from this call, continue monitoring.
  * @return Amount of delivered cargo for the monitored combination.
  */
-int32_t GetDeliveryAmount(CargoMonitorID monitor, bool keep_monitoring)
+int32_t GetDeliveryAmount(const CargoMonitor &monitor, bool keep_monitoring)
 {
 	return GetAmount(_cargo_deliveries, monitor, keep_monitoring);
 }
@@ -102,7 +99,7 @@ int32_t GetDeliveryAmount(CargoMonitorID monitor, bool keep_monitoring)
  * @return Amount of picked up cargo for the monitored combination.
  * @note Cargo pick up is counted on final delivery, to prevent users getting credit for picking up cargo without delivering it.
  */
-int32_t GetPickupAmount(CargoMonitorID monitor, bool keep_monitoring)
+int32_t GetPickupAmount(const CargoMonitor &monitor, bool keep_monitoring)
 {
 	return GetAmount(_cargo_pickups, monitor, keep_monitoring);
 }
@@ -122,37 +119,21 @@ void AddCargoDelivery(CargoType cargo_type, CompanyID company, int amount, Sourc
 
 	if (src.IsValid()) {
 		/* Handle pickup update. */
-		switch (src.type) {
-			case SourceType::Industry: {
-				CargoMonitorID num = EncodeCargoIndustryMonitor(company, cargo_type, src.ToIndustryID());
-				CargoMonitorMap::iterator iter = _cargo_pickups.find(num);
-				if (iter != _cargo_pickups.end()) iter->second += amount;
-				break;
-			}
-			case SourceType::Town: {
-				CargoMonitorID num = EncodeCargoTownMonitor(company, cargo_type, src.ToTownID());
-				CargoMonitorMap::iterator iter = _cargo_pickups.find(num);
-				if (iter != _cargo_pickups.end()) iter->second += amount;
-				break;
-			}
-			default: break;
-		}
+		auto pickup_it = _cargo_pickups.find({cargo_type, company, src});
+		if (pickup_it != _cargo_pickups.end()) pickup_it->second += amount;
 	}
 
 	/* Handle delivery.
 	 * Note that delivery in the right area is sufficient to prevent trouble with neighbouring industries or houses. */
 
 	/* Town delivery. */
-	CargoMonitorID num = EncodeCargoTownMonitor(company, cargo_type, st->town->index);
-	CargoMonitorMap::iterator iter = _cargo_deliveries.find(num);
-	if (iter != _cargo_deliveries.end()) iter->second += amount;
+	auto delivery_it = _cargo_deliveries.find({cargo_type, company, {st->town->index, SourceType::Town}});
+	if (delivery_it != _cargo_deliveries.end()) delivery_it->second += amount;
 
 	/* Industry delivery. */
-	for (const auto &i : st->industries_near) {
-		if (i.industry->index != dest) continue;
-		CargoMonitorID num = EncodeCargoIndustryMonitor(company, cargo_type, i.industry->index);
-		CargoMonitorMap::iterator iter = _cargo_deliveries.find(num);
-		if (iter != _cargo_deliveries.end()) iter->second += amount;
+	if (dest != IndustryID::Invalid()) {
+		delivery_it = _cargo_deliveries.find({cargo_type, company, {dest, SourceType::Industry}});
+		if (delivery_it != _cargo_deliveries.end()) delivery_it->second += amount;
 	}
 }
 

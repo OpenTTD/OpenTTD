@@ -23,7 +23,7 @@
 	if (!ScriptCargo::IsValidCargo(cargo)) return -1;
 	if (!::Town::IsValidID(town_id)) return -1;
 
-	CargoMonitorID monitor = EncodeCargoTownMonitor(cid, cargo, town_id);
+	CargoMonitor monitor{cargo, cid, {town_id, SourceType::Town}};
 	return GetDeliveryAmount(monitor, keep_monitoring);
 }
 
@@ -34,7 +34,7 @@
 	if (!ScriptCargo::IsValidCargo(cargo)) return -1;
 	if (!::Industry::IsValidID(industry_id)) return -1;
 
-	CargoMonitorID monitor = EncodeCargoIndustryMonitor(cid, cargo, industry_id);
+	CargoMonitor monitor{cargo, cid, {industry_id, SourceType::Industry}};
 	return GetDeliveryAmount(monitor, keep_monitoring);
 }
 
@@ -45,7 +45,7 @@
 	if (!ScriptCargo::IsValidCargo(cargo)) return -1;
 	if (!::Town::IsValidID(town_id)) return -1;
 
-	CargoMonitorID monitor = EncodeCargoTownMonitor(cid, cargo, town_id);
+	CargoMonitor monitor{cargo, cid, {town_id, SourceType::Town}};
 	return GetPickupAmount(monitor, keep_monitoring);
 }
 
@@ -56,7 +56,7 @@
 	if (!ScriptCargo::IsValidCargo(cargo)) return -1;
 	if (!::Industry::IsValidID(industry_id)) return -1;
 
-	CargoMonitorID monitor = EncodeCargoIndustryMonitor(cid, cargo, industry_id);
+	CargoMonitor monitor{cargo, cid, {industry_id, SourceType::Industry}};
 	return GetPickupAmount(monitor, keep_monitoring);
 }
 
