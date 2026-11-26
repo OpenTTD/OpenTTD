@@ -16,19 +16,7 @@
 
 #include "../safeguards.h"
 
-/** Temporary storage of cargo monitoring data for loading or saving it. */
-struct TempStorage {
-	CargoMonitorID number;
-	OverflowSafeInt32 amount;
-};
-
-/** Description of the #TempStorage structure for the purpose of load and save. */
-static const SaveLoad _cargomonitor_pair_desc[] = {
-	SaveLoad::Variable<VarFileType::U32>("number", SLE_OBJECT_ADDRESS(TempStorage, number)),
-	SaveLoad::Variable<VarFileType::U32>("amount", SLE_OBJECT_ADDRESS(TempStorage, amount)),
-};
-
-static CargoMonitorID FixupCargoMonitor(CargoMonitorID number)
+static uint32_t FixupCargoMonitor(uint32_t number)
 {
 	/* Between SaveLoadVersion::ExtendCargotypes and SaveLoadVersion::FixCargoMonitor, the
 	 * CargoMonitorID structure had insufficient packing for more
@@ -43,90 +31,85 @@ static CargoMonitorID FixupCargoMonitor(CargoMonitorID number)
 	return number;
 }
 
-/** #_cargo_deliveries monitoring map. */
-struct CMDLChunkHandler : ChunkHandler {
-	CMDLChunkHandler() : ChunkHandler("CMDL", ChunkType::Table) {}
+struct CargoMonitorHandler : ChunkHandler {
+	CargoMonitorMap &monitor_map;
+
+	static inline uint32_t number;
+	static inline OverflowSafeInt32 amount;
+
+	/** Description of the #CargoMonitor structure for the purpose of load and save. */
+	static inline const SaveLoad _cargomonitor_desc[] = {
+		SaveLoad::Variable<VarFileType::U32>("number", SLE_GLOBAL_ADDRESS(number), SaveLoadVersion::MinVersion, SaveLoadVersion::SeparateCargoMonitor),
+		SaveLoad::Variable<VarFileType::U8>("cargo_type", SLE_OBJECT_ADDRESS(CargoMonitor, cargo_type), SaveLoadVersion::SeparateCargoMonitor),
+		SaveLoad::Variable<VarFileType::U8>("company", SLE_OBJECT_ADDRESS(CargoMonitor, company), SaveLoadVersion::SeparateCargoMonitor),
+		SaveLoad::Variable<VarFileType::U8>("target_type", SLE_OBJECT_ADDRESS(CargoMonitor, target.type), SaveLoadVersion::SeparateCargoMonitor),
+		SaveLoad::Variable<VarFileType::U16>("target_id", SLE_OBJECT_ADDRESS(CargoMonitor, target.id), SaveLoadVersion::SeparateCargoMonitor),
+		SaveLoad::Variable<VarFileType::U32>("amount", SLE_GLOBAL_ADDRESS(amount)),
+	};
+
+	CargoMonitorHandler(ChunkId id, CargoMonitorMap &monitors) : ChunkHandler(id, ChunkType::Table), monitor_map(monitors) {}
 
 	void Save() const override
 	{
-		SlTableHeader(_cargomonitor_pair_desc);
+		SlTableHeader(_cargomonitor_desc);
 
-		TempStorage storage;
-
-		int i = 0;
-		CargoMonitorMap::const_iterator iter = _cargo_deliveries.begin();
-		while (iter != _cargo_deliveries.end()) {
-			storage.number = iter->first;
-			storage.amount = iter->second;
-
+		for (int i = 0; auto &monitor : this->monitor_map) {
 			SlSetArrayIndex(i);
-			SlObject(&storage, _cargomonitor_pair_desc);
-
-			i++;
-			iter++;
+			amount = monitor.second;
+			SlObject(const_cast<CargoMonitor *>(&monitor.first), _cargomonitor_desc);
+			++i;
 		}
 	}
 
 	void Load() const override
 	{
-		const std::vector<SaveLoad> slt = SlCompatTableHeader(_cargomonitor_pair_desc, _cargomonitor_pair_sl_compat);
+		const std::vector<SaveLoad> slt = SlCompatTableHeader(_cargomonitor_desc, _cargomonitor_pair_sl_compat);
 
-		TempStorage storage;
 		bool fix = IsSavegameVersionBefore(SaveLoadVersion::FixCargoMonitor);
+		bool decode = IsSavegameVersionBefore(SaveLoadVersion::SeparateCargoMonitor);
 
-		ClearCargoDeliveryMonitoring();
+		this->monitor_map.clear();
 		for (;;) {
 			if (SlIterateArray() < 0) break;
-			SlObject(&storage, slt);
 
-			if (fix) storage.number = FixupCargoMonitor(storage.number);
+			CargoMonitor monitor;
+			SlObject(&monitor, slt);
 
-			_cargo_deliveries.emplace(storage.number, storage.amount);
+			if (decode) {
+				if (fix) number = FixupCargoMonitor(number);
+
+				/* Bit-fields encoded into the cargo monitor before it was unpacked. */
+				constexpr uint8_t CCB_TOWN_IND_NUMBER_START = 0; ///< Start bit of the town or industry number.
+				constexpr uint8_t CCB_TOWN_IND_NUMBER_LENGTH = 16; ///< Number of bits of the town or industry number.
+				constexpr uint8_t CCB_IS_INDUSTRY_BIT = 16; ///< Bit indicating the town/industry number is an industry.
+				constexpr uint8_t CCB_CARGO_TYPE_START = 19; ///< Start bit of the cargo type field.
+				constexpr uint8_t CCB_CARGO_TYPE_LENGTH = 6; ///< Number of bits of the cargo type field.
+				constexpr uint8_t CCB_COMPANY_START = 25; ///< Start bit of the company field.
+				constexpr uint8_t CCB_COMPANY_LENGTH = 4; ///< Number of bits of the company field.
+
+				if (HasBit(number, CCB_IS_INDUSTRY_BIT)) {
+					monitor.target = {static_cast<IndustryID>(GB(number, CCB_TOWN_IND_NUMBER_START, CCB_TOWN_IND_NUMBER_LENGTH)), SourceType::Industry};
+				} else {
+					monitor.target = {static_cast<TownID>(GB(number, CCB_TOWN_IND_NUMBER_START, CCB_TOWN_IND_NUMBER_LENGTH)), SourceType::Town};
+				}
+
+				monitor.cargo_type = static_cast<CargoType>(GB(number, CCB_CARGO_TYPE_START, CCB_CARGO_TYPE_LENGTH));
+				monitor.company = static_cast<CompanyID>(GB(number, CCB_COMPANY_START, CCB_COMPANY_LENGTH));
+			}
+
+			this->monitor_map.emplace(monitor, amount);
 		}
 	}
 };
 
+/** #_cargo_deliveries monitoring map. */
+struct CMDLChunkHandler : CargoMonitorHandler {
+	CMDLChunkHandler() : CargoMonitorHandler("CMDL", _cargo_deliveries) {}
+};
+
 /** #_cargo_pickups monitoring map. */
-struct CMPUChunkHandler : ChunkHandler {
-	CMPUChunkHandler() : ChunkHandler("CMPU", ChunkType::Table) {}
-
-	void Save() const override
-	{
-		SlTableHeader(_cargomonitor_pair_desc);
-
-		TempStorage storage;
-
-		int i = 0;
-		CargoMonitorMap::const_iterator iter = _cargo_pickups.begin();
-		while (iter != _cargo_pickups.end()) {
-			storage.number = iter->first;
-			storage.amount = iter->second;
-
-			SlSetArrayIndex(i);
-			SlObject(&storage, _cargomonitor_pair_desc);
-
-			i++;
-			iter++;
-		}
-	}
-
-	void Load() const override
-	{
-		const std::vector<SaveLoad> slt = SlCompatTableHeader(_cargomonitor_pair_desc, _cargomonitor_pair_sl_compat);
-
-		TempStorage storage;
-		bool fix = IsSavegameVersionBefore(SaveLoadVersion::FixCargoMonitor);
-
-		ClearCargoPickupMonitoring();
-		for (;;) {
-			if (SlIterateArray() < 0) break;
-			SlObject(&storage, slt);
-
-			if (fix) storage.number = FixupCargoMonitor(storage.number);
-
-			_cargo_pickups.emplace(storage.number, storage.amount);
-		}
-	}
+struct CMPUChunkHandler : CargoMonitorHandler {
+	CMPUChunkHandler() : CargoMonitorHandler("CMPU", _cargo_pickups) {}
 };
 
 /** Chunk definition of the cargomonitoring maps. */

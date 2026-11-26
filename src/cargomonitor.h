@@ -10,137 +10,46 @@
 #ifndef CARGOMONITOR_H
 #define CARGOMONITOR_H
 
-#include "cargo_type.h"
-#include "source_type.h"
 #include "core/overflowsafe_type.hpp"
+#include "cargo_type.h"
+#include "company_type.h"
+#include "source_type.h"
 
-struct Station;
+/** Cargo monitor key. */
+struct CargoMonitor {
+	CargoType cargo_type = INVALID_CARGO; ///< The cargo type being monitored.
+	CompanyID company = CompanyID::Invalid(); ///< The company being monitored.
+	Source target = {}; ///< The monitoring target.
 
-/**
- * Unique number for a company / cargo type / (town or industry).
- * Encoding is as follows:
- * - bits 0-15 town or industry number
- * - bit 16 is set if it is an industry number (else it is a town number).
- * - bits 19-23 Cargo type.
- * - bits 24-31 %Company number.
- */
-typedef uint32_t CargoMonitorID; ///< Type of the cargo monitor number.
+	constexpr auto operator<=>(const CargoMonitor &) const noexcept = default;
+};
+
+/** Instantiation of a hash for a CargoMonitor. */
+template <> struct std::hash<CargoMonitor> {
+	/**
+	 * Hash the cargo monitor.
+	 * @param monitor The cargo monitor to hash.
+	 * @return The hashed value.
+	 */
+	std::size_t operator()(const CargoMonitor &monitor) const noexcept
+	{
+		size_t h1 = std::hash<CargoType>{}(monitor.cargo_type);
+		size_t h2 = std::hash<CompanyID::BaseType>{}(monitor.company.base());
+		size_t h3 = std::hash<Source>{}(monitor.target);
+		return h1 ^ (h2 << 1) ^ (h3 << 2);
+	}
+};
 
 /** Map type for storing and updating active cargo monitor numbers and their amounts. */
-typedef std::map<CargoMonitorID, OverflowSafeInt32> CargoMonitorMap;
+using CargoMonitorMap = std::unordered_map<CargoMonitor, OverflowSafeInt32>;
 
 extern CargoMonitorMap _cargo_pickups;
 extern CargoMonitorMap _cargo_deliveries;
 
-
-/* Constants for encoding and extracting cargo monitors. */
-constexpr uint8_t CCB_TOWN_IND_NUMBER_START = 0; ///< Start bit of the town or industry number.
-constexpr uint8_t CCB_TOWN_IND_NUMBER_LENGTH = 16; ///< Number of bits of the town or industry number.
-constexpr uint8_t CCB_IS_INDUSTRY_BIT = 16; ///< Bit indicating the town/industry number is an industry.
-constexpr uint8_t CCB_CARGO_TYPE_START = 19; ///< Start bit of the cargo type field.
-constexpr uint8_t CCB_CARGO_TYPE_LENGTH = 6; ///< Number of bits of the cargo type field.
-constexpr uint8_t CCB_COMPANY_START = 25; ///< Start bit of the company field.
-constexpr uint8_t CCB_COMPANY_LENGTH = 4; ///< Number of bits of the company field.
-
-static_assert(NUM_CARGO     <= (1 << CCB_CARGO_TYPE_LENGTH));
-static_assert(MAX_COMPANIES <= (1 << CCB_COMPANY_LENGTH));
-
-
-/**
- * Encode a cargo monitor for pickup or delivery at an industry.
- * @param company Company performing the transport.
- * @param ctype Cargo type being transported.
- * @param ind %Industry providing or accepting the cargo.
- * @return The encoded cargo/company/industry number.
- */
-inline CargoMonitorID EncodeCargoIndustryMonitor(CompanyID company, CargoType ctype, IndustryID ind)
-{
-	assert(ctype < (1 << CCB_CARGO_TYPE_LENGTH));
-	assert(company < (1 << CCB_COMPANY_LENGTH));
-
-	uint32_t ret = 0;
-	SB(ret, CCB_TOWN_IND_NUMBER_START, CCB_TOWN_IND_NUMBER_LENGTH, ind.base());
-	SetBit(ret, CCB_IS_INDUSTRY_BIT);
-	SB(ret, CCB_CARGO_TYPE_START, CCB_CARGO_TYPE_LENGTH, ctype);
-	SB(ret, CCB_COMPANY_START, CCB_COMPANY_LENGTH, company.base());
-	return ret;
-}
-
-/**
- * Encode a cargo monitoring number for pickup or delivery at a town.
- * @param company %Company performing the transport.
- * @param ctype Cargo type being transported.
- * @param town %Town providing or accepting the cargo.
- * @return The encoded cargo/company/town number.
- */
-inline CargoMonitorID EncodeCargoTownMonitor(CompanyID company, CargoType ctype, TownID town)
-{
-	assert(ctype < (1 << CCB_CARGO_TYPE_LENGTH));
-	assert(company < (1 << CCB_COMPANY_LENGTH));
-
-	uint32_t ret = 0;
-	SB(ret, CCB_TOWN_IND_NUMBER_START, CCB_TOWN_IND_NUMBER_LENGTH, town.base());
-	SB(ret, CCB_CARGO_TYPE_START, CCB_CARGO_TYPE_LENGTH, ctype);
-	SB(ret, CCB_COMPANY_START, CCB_COMPANY_LENGTH, company.base());
-	return ret;
-}
-
-/**
- * Extract the company from the cargo monitor.
- * @param num Cargo monitoring number to decode.
- * @return The extracted company id.
- */
-inline CompanyID DecodeMonitorCompany(CargoMonitorID num)
-{
-	return static_cast<CompanyID>(GB(num, CCB_COMPANY_START, CCB_COMPANY_LENGTH));
-}
-
-/**
- * Extract the cargo type from the cargo monitor.
- * @param num Cargo monitoring number to decode.
- * @return The extracted cargo type.
- */
-inline CargoType DecodeMonitorCargoType(CargoMonitorID num)
-{
-	return static_cast<CargoType>(GB(num, CCB_CARGO_TYPE_START, CCB_CARGO_TYPE_LENGTH));
-}
-
-/**
- * Does the cargo number monitor an industry or a town?
- * @param num Cargo monitoring number to decode.
- * @return true if monitoring an industry, false if monitoring a town.
- */
-inline bool MonitorMonitorsIndustry(CargoMonitorID num)
-{
-	return HasBit(num, CCB_IS_INDUSTRY_BIT);
-}
-
-/**
- * Extract the industry number from the cargo monitor.
- * @param num Cargo monitoring number to decode.
- * @return The extracted industry id, or #IndustryID::Invalid() if the number does not monitor an industry.
- */
-inline IndustryID DecodeMonitorIndustry(CargoMonitorID num)
-{
-	if (!MonitorMonitorsIndustry(num)) return IndustryID::Invalid();
-	return static_cast<IndustryID>(GB(num, CCB_TOWN_IND_NUMBER_START, CCB_TOWN_IND_NUMBER_LENGTH));
-}
-
-/**
- * Extract the town number from the cargo monitor.
- * @param num Cargo monitoring number to decode.
- * @return The extracted town id, or #TownID::Invalid() if the number does not monitor a town.
- */
-inline TownID DecodeMonitorTown(CargoMonitorID num)
-{
-	if (MonitorMonitorsIndustry(num)) return TownID::Invalid();
-	return static_cast<TownID>(GB(num, CCB_TOWN_IND_NUMBER_START, CCB_TOWN_IND_NUMBER_LENGTH));
-}
-
 void ClearCargoPickupMonitoring(CompanyID company = INVALID_OWNER);
 void ClearCargoDeliveryMonitoring(CompanyID company = INVALID_OWNER);
-int32_t GetDeliveryAmount(CargoMonitorID monitor, bool keep_monitoring);
-int32_t GetPickupAmount(CargoMonitorID monitor, bool keep_monitoring);
+int32_t GetDeliveryAmount(const CargoMonitor &monitor, bool keep_monitoring);
+int32_t GetPickupAmount(const CargoMonitor &monitor, bool keep_monitoring);
 void AddCargoDelivery(CargoType cargo_type, CompanyID company, int amount, Source src, const Station *st, IndustryID dest = IndustryID::Invalid());
 
 #endif /* CARGOMONITOR_H */
