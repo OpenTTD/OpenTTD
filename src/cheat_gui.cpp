@@ -426,6 +426,8 @@ struct CheatWindow : Window {
 
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
 	{
+		this->CloseChildWindows(WindowClass::QueryString);
+
 		switch (widget) {
 			case WID_C_PANEL: CheatPanelClick(pt); break;
 			case WID_C_SETTINGS: SettingsPanelClick(pt); break;
