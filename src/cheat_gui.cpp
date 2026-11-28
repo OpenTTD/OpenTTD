@@ -293,7 +293,8 @@ struct CheatWindow : Window {
 					int32_t val = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
 
 					/* Draw [<][>] boxes for settings of an integer-type */
-					DrawArrowButtons(button_left, y + button_y_offset, Colours::Yellow, this->clicked - (i * 2), true, true);
+					DrawArrowButtons(button_left, y + button_y_offset, Colours::Yellow,
+							this->clicked_cheat == ce ? this->clicked : 0, true, true);
 
 					switch (ce->str.base()) {
 						/* Display date for change date cheat */
@@ -475,7 +476,7 @@ struct CheatWindow : Window {
 				value = ce->proc(value + ((x >= SETTING_BUTTON_WIDTH / 2) ? 1 : -1), (x >= SETTING_BUTTON_WIDTH / 2) ? 1 : -1);
 
 				/* The first cheat (money), doesn't return a different value. */
-				if (value != oldvalue || btn == CHT_MONEY) this->clicked = btn * 2 + 1 + ((x >= SETTING_BUTTON_WIDTH / 2) != rtl ? 1 : 0);
+				if (value != oldvalue || btn == CHT_MONEY) this->clicked = (x >= SETTING_BUTTON_WIDTH / 2) != rtl ? 2 : 1;
 				break;
 		}
 
@@ -563,7 +564,7 @@ struct CheatWindow : Window {
 			if (value != oldvalue) {
 				this->last_clicked_setting = nullptr;
 				this->clicked_setting = sd;
-				this->clicked =  (x >= SETTING_BUTTON_WIDTH / 2) != (_current_text_dir == TD_RTL) ? 2 : 1;
+				this->clicked = (x >= SETTING_BUTTON_WIDTH / 2) != (_current_text_dir == TD_RTL) ? 2 : 1;
 				this->SetTimeout();
 				_input_clicked.Reset(ControlInput::Left);
 			}
