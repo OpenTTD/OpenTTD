@@ -2026,7 +2026,7 @@ static bool ConCompanies(std::span<std::string_view> argv)
 		std::string colour = GetString(STR_COLOUR_DARK_BLUE + to_underlying(_company_colours[c->index]));
 		IConsolePrint(CC_INFO, "#:{}({}) Company Name: '{}'  Year Founded: {}  Money: {}  Loan: {}  Value: {}  (T:{}, R:{}, P:{}, S:{}) {}",
 			c->index + 1, colour, company_name,
-			c->inaugurated_year, (int64_t)c->money, (int64_t)c->current_loan, (int64_t)CalculateCompanyValue(c),
+			c->inaugurated_year, c->money, c->current_loan, CalculateCompanyValue(c),
 			c->group_all[VehicleType::Train].num_vehicle,
 			c->group_all[VehicleType::Road].num_vehicle,
 			c->group_all[VehicleType::Aircraft].num_vehicle,
@@ -2814,7 +2814,7 @@ static void ConDumpRoadTypes()
 			grfs.emplace(grfid, grf);
 		}
 		IConsolePrint(CC_DEFAULT, "  {:02d} {} {}, Flags: {}{}{}{}{}, GRF: {}, {}",
-				(uint)rt,
+				rt,
 				RoadTypeIsTram(rt) ? "Tram" : "Road",
 				rti->label.AsString(),
 				rti->flags.Test(RoadTypeFlag::Catenary)        ? 'c' : '-',
@@ -2853,7 +2853,7 @@ static void ConDumpRailTypes()
 			grfs.emplace(grfid, grf);
 		}
 		IConsolePrint(CC_DEFAULT, "  {:02d} {}, Flags: {}{}{}{}{}{}, GRF: {}, {}",
-				(uint)rt,
+				rt,
 				rti->label.AsString(),
 				rti->flags.Test(RailTypeFlag::Catenary)        ? 'c' : '-',
 				rti->flags.Test(RailTypeFlag::NoLevelCrossing) ? 'l' : '-',
