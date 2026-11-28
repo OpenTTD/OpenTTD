@@ -293,7 +293,7 @@ struct CheatWindow : Window {
 					int32_t val = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
 
 					/* Draw [<][>] boxes for settings of an integer-type */
-					DrawArrowButtons(button_left, y + button_y_offset, Colours::Yellow, clicked - (i * 2), true, true);
+					DrawArrowButtons(button_left, y + button_y_offset, Colours::Yellow, this->clicked - (i * 2), true, true);
 
 					switch (ce->str.base()) {
 						/* Display date for change date cheat */
@@ -448,11 +448,11 @@ struct CheatWindow : Window {
 
 		if (btn == CHT_CHANGE_DATE && x >= SETTING_BUTTON_WIDTH) {
 			/* Click at the date text directly. */
-			clicked_cheat = CHT_CHANGE_DATE;
+			this->clicked_cheat = CHT_CHANGE_DATE;
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_CHANGE_DATE_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
 		} else if (btn == CHT_EDIT_MAX_HL && x >= SETTING_BUTTON_WIDTH) {
-			clicked_cheat = CHT_EDIT_MAX_HL;
+			this->clicked_cheat = CHT_EDIT_MAX_HL;
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_EDIT_MAX_HL_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
 		}
