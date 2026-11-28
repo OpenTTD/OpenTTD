@@ -185,7 +185,7 @@ struct CheatEntry {
 /**
  * The available cheats.
  */
-static const CheatEntry _cheats_ui[] = {
+static constexpr std::initializer_list<CheatEntry> _cheats_ui{
 	{ VarMemType::I32, STR_CHEAT_MONEY, &_money_cheat_amount, &_cheats.money.been_used, &ClickMoneyCheat },
 	{ VarMemType::U8, STR_CHEAT_CHANGE_COMPANY, &_local_company, &_cheats.switch_company.been_used, &ClickChangeCompanyCheat },
 	{ VarMemType::Bool, STR_CHEAT_EXTRA_DYNAMITE, &_cheats.magic_bulldozer.value, &_cheats.magic_bulldozer.been_used, nullptr },
@@ -258,42 +258,40 @@ struct CheatWindow : Window {
 		int button_y_offset = (this->line_height - SETTING_BUTTON_HEIGHT) / 2;
 		int icon_y_offset = (this->line_height - this->icon.height) / 2;
 
-		for (int i = 0; i != lengthof(_cheats_ui); i++) {
-			const CheatEntry *ce = &_cheats_ui[i];
-
+		for (const CheatEntry &ce : _cheats_ui) {
 			std::string str;
-			switch (ce->type) {
+			switch (ce.type) {
 				case VarMemType::Bool: {
-					bool on = (*(bool*)ce->variable);
+					bool on = *static_cast<bool*>(ce.variable);
 
 					DrawBoolButton(button_left, y + button_y_offset, Colours::Yellow, Colours::Grey, on, true);
-					str = GetString(ce->str, on ? STR_CONFIG_SETTING_ON : STR_CONFIG_SETTING_OFF);
+					str = GetString(ce.str, on ? STR_CONFIG_SETTING_ON : STR_CONFIG_SETTING_OFF);
 					break;
 				}
 
 				default: {
-					int32_t val = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
+					int32_t val = static_cast<int32_t>(ReadValue(ce.variable, ce.type));
 
 					/* Draw [<][>] boxes for settings of an integer-type */
 					DrawArrowButtons(button_left, y + button_y_offset, Colours::Yellow,
-							this->clicked_cheat == ce ? this->clicked : 0, true, true);
+							this->clicked_cheat == std::distance(_cheats_ui.begin(), &ce) ? this->clicked : 0, true, true);
 
-					switch (ce->str.base()) {
+					switch (ce.str.base()) {
 						/* Display date for change date cheat */
 						case STR_CHEAT_CHANGE_DATE.base():
-							str = GetString(ce->str, TimerGameCalendar::date);
+							str = GetString(ce.str, TimerGameCalendar::date);
 							break;
 
 						/* Draw coloured flag for change company cheat */
 						case STR_CHEAT_CHANGE_COMPANY.base(): {
-							str = GetString(ce->str, val + 1);
+							str = GetString(ce.str, val + 1);
 							uint offset = WidgetDimensions::scaled.hsep_indent + GetStringBoundingBox(str).width;
 							DrawCompanyIcon(_local_company, rtl ? text_right - offset - WidgetDimensions::scaled.hsep_indent : text_left + offset, y + icon_y_offset);
 							break;
 						}
 
 						default:
-							str = GetString(ce->str, val);
+							str = GetString(ce.str, val);
 							break;
 					}
 					break;
@@ -390,7 +388,7 @@ struct CheatWindow : Window {
 		this->line_height = std::max<uint>(this->line_height, GetCharacterHeight(FontSize::Normal)) + WidgetDimensions::scaled.framerect.Vertical();
 
 		size.width = width + WidgetDimensions::scaled.hsep_wide * 2 + SETTING_BUTTON_WIDTH;
-		size.height = this->line_height * lengthof(_cheats_ui);
+		size.height = this->line_height * static_cast<uint>(_cheats_ui.size());
 	}
 
 	void UpdateSettingsPanelSize(Dimension &size)
@@ -425,18 +423,18 @@ struct CheatWindow : Window {
 		bool rtl = _current_text_dir == TD_RTL;
 		if (rtl) x = r.Width() - 1 - x;
 
-		if (btn >= lengthof(_cheats_ui)) return;
+		if (btn >= _cheats_ui.size()) return;
 
 		this->clicked_cheat = btn;
-		const CheatEntry *ce = &_cheats_ui[btn];
+		const CheatEntry *ce = _cheats_ui.begin() + btn;
 		int value = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
 		int oldvalue = value;
 
-		if (this->clicked_cheat->proc == &ClickChangeDateCheat && x >= SETTING_BUTTON_WIDTH) {
+		if (ce->proc == &ClickChangeDateCheat && x >= SETTING_BUTTON_WIDTH) {
 			/* Click at the date text directly. */
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_CHANGE_DATE_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
-		} else if (this->clicked_cheat->proc == &ClickChangeMaxHlCheat && x >= SETTING_BUTTON_WIDTH) {
+		} else if (ce->proc == &ClickChangeMaxHlCheat && x >= SETTING_BUTTON_WIDTH) {
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_EDIT_MAX_HL_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
 		}
@@ -458,7 +456,7 @@ struct CheatWindow : Window {
 				value = ce->proc(value + ((x >= SETTING_BUTTON_WIDTH / 2) ? 1 : -1), (x >= SETTING_BUTTON_WIDTH / 2) ? 1 : -1);
 
 				/* The money cheat doesn't return a different value. */
-				if (value != oldvalue || this->clicked_cheat->proc == &ClickMoneyCheat) this->clicked = (x >= SETTING_BUTTON_WIDTH / 2) != rtl ? 2 : 1;
+				if (value != oldvalue || ce->proc == &ClickMoneyCheat) this->clicked = (x >= SETTING_BUTTON_WIDTH / 2) != rtl ? 2 : 1;
 				break;
 		}
 
@@ -602,7 +600,7 @@ struct CheatWindow : Window {
 
 			SetSettingValue(sd, value);
 		} else {
-			const CheatEntry *ce = &_cheats_ui[clicked_cheat];
+			const CheatEntry *ce = _cheats_ui.begin() + clicked_cheat;
 			int oldvalue = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
 			auto value = ParseInteger<int32_t>(*str, 10, true);
 			if (!value.has_value()) return;
