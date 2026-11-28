@@ -166,21 +166,6 @@ static int32_t ClickChangeMaxHlCheat(int32_t new_value, int32_t)
 	return _settings_game.construction.map_height_limit;
 }
 
-/** Available cheats. */
-enum CheatNumbers : uint8_t {
-	CHT_MONEY,           ///< Change amount of money.
-	CHT_CHANGE_COMPANY,  ///< Switch company.
-	CHT_EXTRA_DYNAMITE,  ///< Dynamite anything.
-	CHT_CROSSINGTUNNELS, ///< Allow tunnels to cross each other.
-	CHT_NO_JETCRASH,     ///< Disable jet-airplane crashes.
-	CHT_SETUP_PROD,      ///< Allow manually editing of industry production.
-	CHT_STATION_RATING,  ///< Fix station ratings at 100%.
-	CHT_EDIT_MAX_HL,     ///< Edit maximum allowed heightlevel
-	CHT_CHANGE_DATE,     ///< Do time traveling.
-
-	CHT_NUM_CHEATS,      ///< Number of cheats.
-};
-
 /**
  * Signature of handler function when user clicks at a cheat.
  * @param new_value The new value.
@@ -199,7 +184,6 @@ struct CheatEntry {
 
 /**
  * The available cheats.
- * Order matches with the values of #CheatNumbers
  */
 static const CheatEntry _cheats_ui[] = {
 	{ VarMemType::I32, STR_CHEAT_MONEY, &_money_cheat_amount, &_cheats.money.been_used, &ClickMoneyCheat },
@@ -212,8 +196,6 @@ static const CheatEntry _cheats_ui[] = {
 	{ VarMemType::U8, STR_CHEAT_EDIT_MAX_HL, &_settings_game.construction.map_height_limit, &_cheats.edit_max_hl.been_used, &ClickChangeMaxHlCheat },
 	{ VarMemType::I32, STR_CHEAT_CHANGE_DATE, &TimerGameCalendar::year, &_cheats.change_date.been_used, &ClickChangeDateCheat },
 };
-
-static_assert(CHT_NUM_CHEATS == lengthof(_cheats_ui));
 
 /** Widget definitions of the cheat GUI. */
 static constexpr std::initializer_list<NWidgetPart> _nested_cheat_widgets = {
@@ -450,11 +432,11 @@ struct CheatWindow : Window {
 		int value = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
 		int oldvalue = value;
 
-		if (btn == CHT_CHANGE_DATE && x >= SETTING_BUTTON_WIDTH) {
+		if (this->clicked_cheat->proc == &ClickChangeDateCheat && x >= SETTING_BUTTON_WIDTH) {
 			/* Click at the date text directly. */
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_CHANGE_DATE_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
-		} else if (btn == CHT_EDIT_MAX_HL && x >= SETTING_BUTTON_WIDTH) {
+		} else if (this->clicked_cheat->proc == &ClickChangeMaxHlCheat && x >= SETTING_BUTTON_WIDTH) {
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_EDIT_MAX_HL_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
 		}
@@ -475,8 +457,8 @@ struct CheatWindow : Window {
 				/* Take whatever the function returns */
 				value = ce->proc(value + ((x >= SETTING_BUTTON_WIDTH / 2) ? 1 : -1), (x >= SETTING_BUTTON_WIDTH / 2) ? 1 : -1);
 
-				/* The first cheat (money), doesn't return a different value. */
-				if (value != oldvalue || btn == CHT_MONEY) this->clicked = (x >= SETTING_BUTTON_WIDTH / 2) != rtl ? 2 : 1;
+				/* The money cheat doesn't return a different value. */
+				if (value != oldvalue || this->clicked_cheat->proc == &ClickMoneyCheat) this->clicked = (x >= SETTING_BUTTON_WIDTH / 2) != rtl ? 2 : 1;
 				break;
 		}
 
