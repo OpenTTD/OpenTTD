@@ -444,17 +444,16 @@ struct CheatWindow : Window {
 
 		if (btn >= lengthof(_cheats_ui)) return;
 
+		this->clicked_cheat = btn;
 		const CheatEntry *ce = &_cheats_ui[btn];
 		int value = static_cast<int32_t>(ReadValue(ce->variable, ce->type));
 		int oldvalue = value;
 
 		if (btn == CHT_CHANGE_DATE && x >= SETTING_BUTTON_WIDTH) {
 			/* Click at the date text directly. */
-			this->clicked_cheat = CHT_CHANGE_DATE;
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_CHANGE_DATE_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
 		} else if (btn == CHT_EDIT_MAX_HL && x >= SETTING_BUTTON_WIDTH) {
-			this->clicked_cheat = CHT_EDIT_MAX_HL;
 			ShowQueryString(GetString(STR_JUST_INT, value), STR_CHEAT_EDIT_MAX_HL_QUERY_CAPT, 8, this, CS_NUMERAL, QueryStringFlag::AcceptUnchanged);
 			return;
 		}
