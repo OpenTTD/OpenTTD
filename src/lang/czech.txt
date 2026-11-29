@@ -750,6 +750,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Zobrazit nebo s
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Doručeno
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Zobrazit nebo skrýt graf nákladu dopraveného do tohoto města
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - historie nákladu
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Přijímáno
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Zobrazit nebo skrýt graf nákladu přijímaného touto stanicí
+STR_GRAPH_STATION_RANGE_WAITING                                 :Čeká
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Zobrazit nebo skrýt graf nákladu čekajícího v této stanici
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Nabídka
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Zobrazit nebo skrýt graf nákladu poskytovaného touto stanicí
+STR_GRAPH_STATION_RANGE_LOST                                    :Ztraceno
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Zobrazit nebo skrýt graf nákladu ztraceného v této stanici
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Zobrazit podrobné hodnocení výkonu
 
@@ -1178,7 +1187,7 @@ STR_GAME_OPTIONS_VIDEO_DRIVER_INFO                              :Aktuální ovla
 STR_GAME_OPTIONS_INTERFACE                                      :Rozhraní
 
 STR_GAME_OPTIONS_GUI_SCALE_FRAME                                :Velikost uživatelského rozhraní
-STR_GAME_OPTIONS_GUI_SCALE_TOOLTIP                              :Přetažením posuvníku změníš velikost rozhraní. Drž Ctrl pro plynulé přizpůsobení
+STR_GAME_OPTIONS_GUI_SCALE_TOOLTIP                              :Přetažením posuvníku změníš velikost rozhraní. Rozsah je omezen velikostí okna. Drž Ctrl pro plynulé přizpůsobení
 STR_GAME_OPTIONS_GUI_SCALE_AUTO                                 :Automaticky detekovat velikost
 STR_GAME_OPTIONS_GUI_SCALE_AUTO_TOOLTIP                         :Zaškrtni pro automatické nastavení velikosti uživatelského rozhraní
 
@@ -2040,9 +2049,10 @@ STR_CONFIG_SETTING_NEWS_INDUSTRY_OPEN                           :Otevírání pr
 STR_CONFIG_SETTING_NEWS_INDUSTRY_OPEN_HELPTEXT                  :Zobrazovat noviny o otevírání průmyslu
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY                  :Uzavírání průmyslu obsluhovaného společností: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY_HELPTEXT         :Zobrazovat noviny o uzavření průmyslu, který jo obsluhován společností
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY_HELPTEXT         :Zobrazovat noviny o uzavření průmyslu, který je obsluhován společností
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER                    :Uzavírání průmyslu obsluhovaného soupeřem/soupeři: {STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER_HELPTEXT           :Zobrazovat noviny o uzavření průmyslu, který je obsluhován konkurencí
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED                 :Uzavírání průmyslu který není obsluhován žádnou společností: {STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED_HELPTEXT        :Zobrazovat noviny o uzavření průmyslu, který není nikým obsluhován
@@ -2051,13 +2061,13 @@ STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES                         :Změny v ekonom
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES_HELPTEXT                :Zobrazovat noviny o globálních změnách v ekonomice
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY                :Změny produkce průmyslu obsluhovaného společností: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY_HELPTEXT       :Zobrazovat noviny o změně produkce u průmyslu, který je obsluhován touto společností
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY_HELPTEXT       :Zobrazovat noviny o změně produkce u průmyslu obsluhovaného touto společností
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER                  :Změny produkce průmyslu obsluhovaného konkurencí: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER_HELPTEXT         :Zobrazovat noviny o změně produkce u průmyslu, který je obsluhován konkurencí
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER_HELPTEXT         :Zobrazovat noviny o změně produkce u průmyslu obsluhovaného konkurencí
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED               :Jiné změny produkce průmyslu: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED_HELPTEXT      :Zobrazovat noviny o změně produkce u průmyslu, který není nikým obsluhován
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED_HELPTEXT      :Zobrazovat noviny o změně produkce u nikým neobsluhovaného průmyslu
 
 STR_CONFIG_SETTING_NEWS_ADVICE                                  :Rady a informace k vozidlům společnosti: {STRING}
 STR_CONFIG_SETTING_NEWS_ADVICE_HELPTEXT                         :Zobrazovat zprávy o vozidlech vyžadujících pozornost
@@ -4037,6 +4047,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Dodávka
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Dodávka za minutu a místní hodnocení:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Graf
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Zobraz graf historie nákladu stanice
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Seskupit podle
 STR_STATION_VIEW_WAITING_STATION                                :Stanice: Čekající
@@ -4461,10 +4473,10 @@ STR_DEPOT_VEHICLE_TOOLTIP_CHAIN                                 :{BLACK}{NUM} vo
 STR_DEPOT_VEHICLE_TOOLTIP_CARGO                                 :{}{CARGO_LONG} ({CARGO_SHORT})
 
 ###length VEHICLE_TYPES
-STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Vlaky - přetáhněte vozidlo levým tlačítkem myši pro přidání/odebrání z vlaku, klikněte pravým tlačítkem pro zobrazení informací. Při stisknutí Ctrl+Kliku aplikujte tuto funkci na následující řetězec
-STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Vozidla - klikni pravým na vozidlo pro informace
-STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Lodě - klepni pravým naloď pro informace
-STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Letadlo - klepni pravým na letadlo pro informace
+STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Vlaky - přetáhněte vozidlo levým tlačítkem myši pro přidání/odebrání z vlaku, klikněte pravým tlačítkem pro zobrazení informací. Při stisknutí Ctrl+Kliku aplikujte tuto funkci na následující řetězec. Podrž Ctrl+Shift pro překrytí druhu nákladu
+STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Vozidla - klikni pravým na vozidlo pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
+STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Lodě - klepni pravým naloď pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
+STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Letadlo - klepni pravým na letadlo pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
 
 ###length VEHICLE_TYPES
 STR_DEPOT_TRAIN_SELL_TOOLTIP                                    :{BLACK}Přesuň sem vagon pro prodej
@@ -4711,8 +4723,8 @@ STR_VEHICLE_DETAILS_ROAD_VEHICLE_RENAME                         :{BLACK}Pojmenov
 STR_VEHICLE_DETAILS_SHIP_RENAME                                 :{BLACK}Pojmenovat loď
 STR_VEHICLE_DETAILS_AIRCRAFT_RENAME                             :{BLACK}Pojmenovat letadlo
 
-STR_VEHICLE_INFO_AGE                                            :{COMMA} {P rok roky let} ({COMMA})
-STR_VEHICLE_INFO_AGE_RED                                        :{RED}{COMMA} {P rok roky let} ({COMMA})
+STR_VEHICLE_INFO_AGE                                            :{COMMA} {P rok roky let} (životnost: {COMMA} {P rok roky let})
+STR_VEHICLE_INFO_AGE_RED                                        :{RED}{COMMA} {P rok roky let} (životnost: {COMMA} {P rok roky let})
 STR_VEHICLE_INFO_AGE_RUNNING_COST_YR                            :{BLACK}Stáří: {LTBLUE}{STRING}{BLACK}   Provozní náklady: {LTBLUE}{CURRENCY_LONG}/rok
 STR_VEHICLE_INFO_AGE_RUNNING_COST_PERIOD                        :{BLACK}Stáří: {LTBLUE}{STRING}{BLACK}   Provozní náklady: {LTBLUE}{CURRENCY_LONG}/období
 
@@ -4762,6 +4774,7 @@ STR_QUERY_RENAME_AIRCRAFT_CAPTION                               :{WHITE}Přejmen
 STR_VEHICLE_DETAILS_TRAIN_ENGINE_BUILT_AND_VALUE                :{LTBLUE}{ENGINE}{BLACK}   Koupeno: {LTBLUE}{NUM}{BLACK} Hodnota: {LTBLUE}{CURRENCY_LONG}
 STR_VEHICLE_DETAILS_TRAIN_WAGON_VALUE                           :{LTBLUE}{ENGINE}{BLACK}   Hodnota: {LTBLUE}{CURRENCY_LONG}
 
+STR_VEHICLE_DETAILS_TRAIN_LENGTH                                :{BLACK}Délka vlaku: {LTBLUE}{DECIMAL} {P políčko políčka políček}
 
 STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY_TEXT                   :{BLACK}Celková kapacita tohoto vlaku:
 STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY                        :{LTBLUE}{CARGO_LONG} ({CARGO_SHORT})
@@ -5476,14 +5489,16 @@ STR_ERROR_START_AND_END_MUST_BE_IN                              :začátek a kon
 STR_ERROR_ENDS_OF_BRIDGE_MUST_BOTH                              :oba konce mostu musí být na zemi
 STR_ERROR_BRIDGE_TOO_LONG                                       :most je příliš dlouhý
 STR_ERROR_BRIDGE_THROUGH_MAP_BORDER                             :most by končil mimo mapu
-STR_ERROR_BRIDGE_TOO_LOW_FOR_STATION                            :{WHITE}Most je o {HEIGHT} moc nízko pro stanici
-STR_ERROR_BRIDGE_TOO_LOW_FOR_ROADSTOP                           :{WHITE}Most je o {HEIGHT} moc nízký pro konec silnice
+STR_ERROR_BRIDGE_TOO_LOW_FOR_STATION                            :most je o {HEIGHT} moc nízko pro stanici
+STR_ERROR_BRIDGE_TOO_LOW_FOR_ROADSTOP                           :Most je o {HEIGHT} moc nízký pro konec silnice
 STR_ERROR_BRIDGE_TOO_LOW_FOR_DOCK                               :most je o {HEIGHT} moc nízko pro přístav
 STR_ERROR_BRIDGE_TOO_LOW_FOR_BUOY                               :most s výškou {HEIGHT} je moc nízko pro bójku
-STR_ERROR_BRIDGE_TOO_LOW_FOR_RAIL_WAYPOINT                      :{WHITE}Most je o {HEIGHT} moc nízko pro směřování
-STR_ERROR_BRIDGE_TOO_LOW_FOR_ROAD_WAYPOINT                      :{WHITE}Most je o {HEIGHT} moc nízko pro směřování
-STR_ERROR_BRIDGE_TOO_LOW_FOR_LOCK                               :{WHITE}Most je o {HEIGHT} moc nízko pro zdymadlo
+STR_ERROR_BRIDGE_TOO_LOW_FOR_RAIL_WAYPOINT                      :Most je o {HEIGHT} moc nízko pro směřování
+STR_ERROR_BRIDGE_TOO_LOW_FOR_ROAD_WAYPOINT                      :most je o {HEIGHT} moc nízko pro směřování
+STR_ERROR_BRIDGE_TOO_LOW_FOR_LOCK                               :Most je o {HEIGHT} moc nízko pro zdymadlo
+STR_ERROR_BRIDGE_TOO_LOW_FOR_TRAIN_DEPOT                        :most je o {HEIGHT} moc nízko pro vlakové depo
 STR_ERROR_BRIDGE_TOO_LOW_FOR_ROADVEH_DEPOT                      :most s výškou {HEIGHT} je moc nízký pro umístění garáží
+STR_ERROR_BRIDGE_TOO_LOW_FOR_SHIP_DEPOT                         :most je o {HEIGHT} moc nízko pro lodní depo
 STR_ERROR_BRIDGE_TOO_LOW_FOR_OBJECT                             :most s výškou {HEIGHT} je moc nízký pro umístění objektu
 
 # Tunnel related errors

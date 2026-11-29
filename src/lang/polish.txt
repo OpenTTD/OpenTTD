@@ -1042,6 +1042,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Przełącz wyś
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Dostarczony
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Przełącz wyświetlanie wykresu ładunku dostarczonego do tego miasta
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Historia Ładunków
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Zaakceptowany
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Przełącz wyświetlanie wykresu ładunku zaakceptowanego na tej stacji
+STR_GRAPH_STATION_RANGE_WAITING                                 :Czekający
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Przełącz wyświetlanie wykresu ładunku czekającego na tej stacji
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Dostępny
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Przełącz wyświetlanie wykresu ładunku dostępnego na tej stacji
+STR_GRAPH_STATION_RANGE_LOST                                    :Zmarnowany
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Przełącz wyświetlanie wykresu ładunku zmarnowanego na tej stacji
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Pokaż szczegóły oceny wydajności
 
@@ -4325,6 +4334,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Miesięc
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Dostawa w ciągu minuty i lokalna ocena:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Wykres
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Wyświetl na wykresie historię stanu ładunków na tej stacji
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Grupuj według
 STR_STATION_VIEW_WAITING_STATION                                :Stacja: W oczekiwaniu

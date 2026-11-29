@@ -756,6 +756,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Εναλλαγ�
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Παραδόθηκε
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Εναλλαγή γραφήματος φορτίου που μεταφέρεται σε αυτή την πόλη
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Ιστορικό Εμπορευμάτων
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Αποδεκτό
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Εναλλαγή γραφήματος αποδεκτού φορτίου από αυτόν το σταθμό
+STR_GRAPH_STATION_RANGE_WAITING                                 :Αναμονή
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Εναλλαγή γραφήματος φορτίου που περιμένει σε αυτόν το σταθμό
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Προμήθεια
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Εναλλαγή γραφήματος φορτίου που μεταφέρεται από αυτόν το σταθμό
+STR_GRAPH_STATION_RANGE_LOST                                    :Χάθηκε
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Εναλλαγή γραφήματος φορτίου που χάθηκε από αυτόν το σταθμό
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Εμφάνιση λεπτομεριών αποδόσεων
 
@@ -4038,6 +4047,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Προμ
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Προμήθεια ανά λεπτό και τοπική βαθμολογία:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Γράφημα
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Εμφανίζει το γράφημα του ιστορικού των εμπορευμάτων του σταθμού
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Ομαδοποίηση από
 STR_STATION_VIEW_WAITING_STATION                                :Σταθμός: Σε αναμονή

@@ -664,6 +664,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Mostrar/Ocultar
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Entregue
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Mostrar/Ocultar gráfico das cargas entregues a esta localidade
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Histórico de Carga
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Aceitas
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Mostrar/Ocultar gráfico das cargas aceitas por esta estação
+STR_GRAPH_STATION_RANGE_WAITING                                 :Aguardando
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Mostrar/Ocultar gráfico das cargas aguardando nesta estação
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Fornecimento
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Mostrar/Ocultar gráfico das cargas fornecidas por esta estação
+STR_GRAPH_STATION_RANGE_LOST                                    :Perdida
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Mostrar/Ocultar gráfico das cargas perdidas nesta estação
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Mostrar avaliações detalhadas de desempenho
 
@@ -3946,6 +3955,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Fornecim
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Fornecimento por minuto e avaliação local:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Gráfico
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Mostrar o gráfico do histórico de carga da estação
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Agrupar por
 STR_STATION_VIEW_WAITING_STATION                                :Estação: Aguardando

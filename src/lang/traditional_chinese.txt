@@ -663,6 +663,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :切換顯示從
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :已交付
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :切換顯示運往該市鎮的貨物圖表
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - 貨物記錄
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :已接收
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :切換顯示該車站的貨物交付圖表
+STR_GRAPH_STATION_RANGE_WAITING                                 :庫存
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :切換顯示該車站的待運貨物圖表
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :供應
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :切換顯示該車站的貨物供應圖表
+STR_GRAPH_STATION_RANGE_LOST                                    :流失
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :切換顯示該車站的貨物流失圖表
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}顯示詳細營運評比
 
@@ -3797,7 +3806,7 @@ STR_TOWN_VIEW_LOCAL_AUTHORITY_BUTTON                            :{BLACK}地方�
 STR_TOWN_VIEW_LOCAL_AUTHORITY_TOOLTIP                           :{BLACK}顯示地方政府資訊
 STR_TOWN_VIEW_RENAME_TOOLTIP                                    :{BLACK}修改市鎮名稱
 STR_TOWN_VIEW_CARGO_GRAPH                                       :貨物圖表
-STR_TOWN_VIEW_CARGO_GRAPH_TOOLTIP                               :檢視市鎮貨物運送記錄圖表
+STR_TOWN_VIEW_CARGO_GRAPH_TOOLTIP                               :檢視市鎮貨物記錄圖表
 
 STR_TOWN_VIEW_EXPAND_BUTTON                                     :{BLACK}擴展
 STR_TOWN_VIEW_EXPAND_TOOLTIP                                    :{BLACK}擴大市鎮大小
@@ -3945,6 +3954,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}每月�
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}每分鐘供應量和本地評價︰
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}：{YELLOW}{COMMA} / {STRING}（{COMMA}%）
 
+STR_STATION_VIEW_GRAPH                                          :圖表
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :檢視車站貨物記錄圖表
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}群組方式
 STR_STATION_VIEW_WAITING_STATION                                :車站名：等候中
@@ -4133,7 +4144,7 @@ STR_INDUSTRY_VIEW_PRODUCTION_LAST_MINUTE_TITLE                  :{BLACK}上分�
 STR_INDUSTRY_VIEW_TRANSPORTED                                   :{YELLOW}{CARGO_LONG}{STRING}{BLACK} (運送了 {COMMA}%)
 STR_INDUSTRY_VIEW_LOCATION_TOOLTIP                              :{BLACK}將工業置於畫面正中央。按住 <Ctrl> 點選可於工業位置開啟新檢視視窗
 STR_INDUSTRY_VIEW_CARGO_GRAPH                                   :{BLACK}貨物圖表
-STR_INDUSTRY_VIEW_CARGO_GRAPH_TOOLTIP                           :{BLACK}檢視工業貨物運送記錄圖表
+STR_INDUSTRY_VIEW_CARGO_GRAPH_TOOLTIP                           :{BLACK}檢視工業貨物記錄圖表
 STR_INDUSTRY_VIEW_PRODUCTION_LEVEL                              :{BLACK}產出等級：{YELLOW}{COMMA}%
 STR_INDUSTRY_VIEW_INDUSTRY_ANNOUNCED_CLOSURE                    :{YELLOW}該工業已宣佈關閉！
 

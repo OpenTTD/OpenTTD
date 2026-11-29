@@ -663,6 +663,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Valitse, näyte
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Toimitettu
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Valitse, näytetäänkö tähän kuntaan toimitetun rahdin kuvaaja
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} – rahtihistoria
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Vastaanotettu
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Valitse, näytetäänkö tämän aseman vastaanottaman rahdin kuvaaja
+STR_GRAPH_STATION_RANGE_WAITING                                 :Odottava
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Valitse, näytetäänkö tällä asemalla odottavan rahdin kuvaaja
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Tarjonta
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Valitse, näytetäänkö tämän aseman rahtitarjonnan kuvaaja
+STR_GRAPH_STATION_RANGE_LOST                                    :Menetetty
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Valitse, näytetäänkö tällä asemalla menetetyn rahdin kuvaaja
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Näytä tarkat suorituskykyarviot
 
@@ -3945,6 +3954,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Kuukausi
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Minuutittainen tarjonta ja paikallinen arvio:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}{NBSP}%)
 
+STR_STATION_VIEW_GRAPH                                          :Kuvaaja
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Näyttää aseman rahtihistorian kuvaajana
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Ryhmittele
 STR_STATION_VIEW_WAITING_STATION                                :Asema: Odottaa

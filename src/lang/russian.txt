@@ -801,6 +801,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Переклю�
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Доставлено
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Переключить отображение графика грузов, доставленных в город
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - График грузоперевозок
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Принимаемый
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Груз, принимаемый этой станцией
+STR_GRAPH_STATION_RANGE_WAITING                                 :В ожидании
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Груз, ожидающий отправки с этой станции
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Поставленный
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Объёмы груза, поставленного на эту станцию
+STR_GRAPH_STATION_RANGE_LOST                                    :Потери
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Количество груза, потерянного на этой станции
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Показать составляющие части рейтинга
 
@@ -4120,6 +4129,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Прих
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Приход за минуту и рейтинг:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :График
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Показать графики грузов, проходящих через эту станцию
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Группировать
 STR_STATION_VIEW_WAITING_STATION                                :по станции (ожидающие)
