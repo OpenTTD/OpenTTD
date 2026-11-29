@@ -14,6 +14,7 @@
 #include "network/network.h"
 #include "strings_func.h"
 #include "window_func.h"
+#include "window_gui.h"
 #include "textbuf_gui.h"
 #include "timer/timer_game_calendar.h"
 #include "sound_func.h"
@@ -497,6 +498,38 @@ struct GenerateLandscapeWindow : public Window {
 
 			default:
 				return this->Window::GetWidgetString(widget, stringid);
+		}
+	}
+
+	/**
+	 * Explain why landscape options are disabled with the original generator.
+	 * @param pt Unused.
+	 * @param widget The hovered widget.
+	 * @param close_cond When the tooltip should be closed.
+	 * @return True if a tooltip was shown.
+	 */
+	bool OnTooltip([[maybe_unused]] Point pt, WidgetID widget, TooltipCloseCondition close_cond) override
+	{
+		if (this->mode != GLWM_GENERATE) return false;
+		if (_settings_newgame.game_creation.land_generator != LG_ORIGINAL) return false;
+		if (!this->IsWidgetDisabled(widget)) return false;
+
+		switch (widget) {
+			case WID_GL_AVERAGE_HEIGHT_PULLDOWN:
+			case WID_GL_SMOOTHNESS_PULLDOWN:
+			case WID_GL_VARIETY_PULLDOWN:
+			case WID_GL_BORDERS_PULLDOWN:
+			case WID_GL_WATER_NW:
+			case WID_GL_WATER_NE:
+			case WID_GL_WATER_SE:
+			case WID_GL_WATER_SW:
+			case WID_GL_MAX_HEIGHT_PULLDOWN:
+			case WID_GL_WATER_PULLDOWN:
+				GuiShowTooltips(this, GetEncodedString(STR_MAPGEN_ORIGINAL_GENERATOR_TOOLTIP), close_cond);
+				return true;
+
+			default:
+				return false;
 		}
 	}
 
