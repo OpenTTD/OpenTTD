@@ -326,10 +326,10 @@ public:
 		bool rtl = (_current_text_dir == TD_RTL);
 		int w = SETTING_BUTTON_WIDTH;
 
-		int state = 0;
+		DrawUpDownButtonState state{};
 		if (sel && click_result != 0) {
-			if (click_result == this->click_up) state = 1;
-			if (click_result == this->click_down) state = 2;
+			if (click_result == this->click_up) state = DrawUpDownButtonState::UpLowered;
+			if (click_result == this->click_down) state = DrawUpDownButtonState::DownLowered;
 		}
 
 		Rect br = r.WithWidth(w, TEnd ^ rtl).CentreToHeight(SETTING_BUTTON_HEIGHT);

@@ -1899,11 +1899,11 @@ void DrawArrowButtons(int x, int y, Colours button_colour, uint8_t state, bool c
  * @param x the x position to draw
  * @param y the y position to draw
  * @param button_colour the colour of the button
- * @param state 0 = none clicked, 1 = first clicked, 2 = second clicked
+ * @param state The (lowered) state of the buttons.
  * @param clickable_up is the up button clickable?
  * @param clickable_down is the down button clickable?
  */
-void DrawUpDownButtons(int x, int y, Colours button_colour, uint8_t state, bool clickable_up, bool clickable_down)
+void DrawUpDownButtons(int x, int y, Colours button_colour, DrawUpDownButtonState state, bool clickable_up, bool clickable_down)
 {
 	PixelColour colour = GetColourGradient(button_colour, Shade::Darker);
 
@@ -1911,8 +1911,8 @@ void DrawUpDownButtons(int x, int y, Colours button_colour, uint8_t state, bool 
 	Rect ur = r.WithWidth(SETTING_BUTTON_WIDTH / 2, (_current_text_dir == TD_RTL));
 	Rect dr = r.WithWidth(SETTING_BUTTON_WIDTH / 2, (_current_text_dir != TD_RTL));
 
-	DrawFrameRect(ur, button_colour, (state == 1) ? FrameFlag::Lowered : FrameFlags{});
-	DrawFrameRect(dr, button_colour, (state == 2) ? FrameFlag::Lowered : FrameFlags{});
+	DrawFrameRect(ur, button_colour, state == DrawUpDownButtonState::UpLowered ? FrameFlag::Lowered : FrameFlags{});
+	DrawFrameRect(dr, button_colour, state == DrawUpDownButtonState::DownLowered ? FrameFlag::Lowered : FrameFlags{});
 	DrawSpriteIgnorePadding(SPR_ARROW_UP, PAL_NONE, ur, {AlignmentH::Centre, AlignmentV::Middle});
 	DrawSpriteIgnorePadding(SPR_ARROW_DOWN, PAL_NONE, dr, {AlignmentH::Centre, AlignmentV::Middle});
 

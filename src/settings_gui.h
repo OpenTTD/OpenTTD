@@ -18,8 +18,15 @@
 /** Height of setting buttons */
 #define SETTING_BUTTON_HEIGHT ((int)NWidgetScrollbar::GetHorizontalDimension().height)
 
+/** State enumeration of #DrawUpDownButtons. */
+enum class DrawUpDownButtonState : uint8_t {
+	NoneLowered, ///< Neither of the buttons is lowered.
+	UpLowered, ///< The up button is lowered.
+	DownLowered, ///< The down button is lowered.
+};
+
 void DrawArrowButtons(int x, int y, Colours button_colour, uint8_t state, bool clickable_left, bool clickable_right);
-void DrawUpDownButtons(int x, int y, Colours button_colour, uint8_t state, bool clickable_up, bool clickable_down);
+void DrawUpDownButtons(int x, int y, Colours button_colour, DrawUpDownButtonState state, bool clickable_up, bool clickable_down);
 void DrawDropDownButton(int x, int y, Colours button_colour, bool state, bool clickable);
 void DrawBoolButton(int x, int y, Colours button_colour, Colours background, bool state, bool clickable);
 
