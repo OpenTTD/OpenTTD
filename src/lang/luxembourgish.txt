@@ -655,6 +655,14 @@ STR_GRAPH_TOWN_RANGE_PRODUCED                                   :Produzéiert
 STR_GRAPH_TOWN_RANGE_TRANSPORTED                                :Transportéiert
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Geliwwert
 
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Akzeptéiert
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Schalt d'Grafik em fir d'Wueren déi vun deser Statioun akzeptéiert ginn
+STR_GRAPH_STATION_RANGE_WAITING                                 :Warden
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Schalt d'Grafik em fir d'Wueren déi op deser Statioun warden
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Liwwerung
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Schalt d'Grafik em fir d'Wueren déi vun deser Statioun geliwwert ginn
+STR_GRAPH_STATION_RANGE_LOST                                    :Verluer
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Schalt d'Grafik em fir d'Wueren déi op deser Statioun verluer goufen
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Weis detailléiert Leeschtungsastellungen
 
@@ -1806,7 +1814,9 @@ STR_CONFIG_SETTING_TIMETABLE_SHOW_ARRIVAL_DEPARTURE_HELPTEXT    :Weis d'geplangt
 STR_CONFIG_SETTING_QUICKGOTO                                    :Schnellkreatioun vu Gefieropträg: {STRING}
 STR_CONFIG_SETTING_QUICKGOTO_HELPTEXT                           :Wiel den 'géi op Zeiger' un, wann d'Optragsfënster opgemeet gëtt
 
+STR_CONFIG_SETTING_DEFAULT_RAIL_ROAD_TYPE                       :Standard Zuch, Stroossen an Tramtyp (no engem Neie Spill/Spill lueden): {STRING}
 ###length 3
+STR_CONFIG_SETTING_DEFAULT_RAIL_ROAD_TYPE_FIRST                 :Eischtbeschten
 
 STR_CONFIG_SETTING_SHOW_TRACK_RESERVATION                       :Weis de reservéierte Wee op de Schinnen: {STRING}
 STR_CONFIG_SETTING_SHOW_TRACK_RESERVATION_HELPTEXT              :Fierf reservéiert Schinnen an enger anerer Faarf fir engem ze hëllefen wann Zich refuséieren fir an Wee-baséiert Bléck ze fueren
@@ -4637,10 +4647,13 @@ STR_QUERY_RENAME_AIRCRAFT_CAPTION                               :{WHITE}Fliger b
 STR_VEHICLE_DETAILS_TRAIN_ENGINE_BUILT_AND_VALUE                :{LTBLUE}{ENGINE}{BLACK}   Gebaut: {LTBLUE}{NUM}{BLACK} Wäert: {LTBLUE}{CURRENCY_LONG}
 STR_VEHICLE_DETAILS_TRAIN_WAGON_VALUE                           :{LTBLUE}{ENGINE}{BLACK}   Wäert: {LTBLUE}{CURRENCY_LONG}
 
+STR_VEHICLE_DETAILS_TRAIN_LENGTH                                :{BLACK}Zuchlängt: {LTBLUE}{DECIMAL} Feld{P "" er}
 
-STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY_TEXT                   :{BLACK}Total Kapazitéit fir dësen Zuch:
+STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY_TEXT                   :{BLACK}Total Wueren vun dësem Zuch:
 STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY                        :{LTBLUE}{CARGO_LONG} ({CARGO_SHORT})
 
+STR_VEHICLE_DETAILS_TRAIN_CARGO_EMPTY                           :{LTBLUE}Eidel ({CARGO_LONG}){STRING}
+STR_VEHICLE_DETAILS_TRAIN_CARGO_FROM                            :{LTBLUE}{CARGO_LONG} ({CARGO_SHORT}) vun {STATION}{STRING}
 
 STR_VEHICLE_DETAILS_CARGO_EMPTY                                 :{LTBLUE}Eidel
 STR_VEHICLE_DETAILS_CARGO_FROM                                  :{LTBLUE}{CARGO_LONG} vun {STATION}
@@ -4649,6 +4662,7 @@ STR_VEHICLE_DETAIL_TAB_CARGO                                    :{BLACK}Luedung
 STR_VEHICLE_DETAILS_TRAIN_CARGO_TOOLTIP                         :{BLACK}Weis d'Detailer vun der Luedung
 STR_VEHICLE_DETAIL_TAB_INFORMATION                              :{BLACK}Informatioun
 STR_VEHICLE_DETAILS_TRAIN_INFORMATION_TOOLTIP                   :{BLACK}Weist d'Detailer vun de Waggonen
+STR_VEHICLE_DETAILS_TRAIN_TOTALS_TOOLTIP                        :{BLACK}Weis total Wueren, Kapazitéit an Zuchlängt un
 
 STR_VEHICLE_DETAILS_TRAIN_ARTICULATED_RV_CAPACITY               :{BLACK}Kapazitéit: {LTBLUE}{STRING}
 

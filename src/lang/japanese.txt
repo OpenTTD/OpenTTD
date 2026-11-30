@@ -4888,18 +4888,19 @@ STR_TIMETABLE_ORDER_VIEW_TOOLTIP                                :{BLACK}指令�
 STR_TIMETABLE_TOOLTIP                                           :{BLACK}ダイヤ - 指令を選択するにはクリックします
 
 STR_TIMETABLE_NO_TRAVEL                                         :運行計画無
-STR_TIMETABLE_NOT_TIMETABLEABLE                                 :該当区間を運行 (次の手動指令により自動設定)
-STR_TIMETABLE_TRAVEL_NOT_TIMETABLED                             :該当区間を運行 (ダイヤ設定無)
-STR_TIMETABLE_TRAVEL_NOT_TIMETABLED_SPEED                       :最高速度{VELOCITY}で該当区間を運行 (ダイヤ設定無)
-STR_TIMETABLE_TRAVEL_FOR                                        :{STRING}で該当区間を運行
-STR_TIMETABLE_TRAVEL_FOR_SPEED                                  :{STRING}で該当区間を運行(最高速度{VELOCITY})
-STR_TIMETABLE_TRAVEL_FOR_ESTIMATED                              :運行({0:STRING}・ダイヤ設定無)
-STR_TIMETABLE_TRAVEL_FOR_SPEED_ESTIMATED                        :最高速度{1:VELOCITY}で運行({0:STRING}・ダイヤ設定無)
-STR_TIMETABLE_STAY_FOR_ESTIMATED                                :({STRING}停車・ダイヤ設定無)
-STR_TIMETABLE_AND_TRAVEL_FOR_ESTIMATED                          :({STRING}で運行・ダイヤ設定無)
-STR_TIMETABLE_STAY_FOR                                          :して{STRING}停車
-STR_TIMETABLE_AND_TRAVEL_FOR                                    :して{STRING}運行
+STR_TIMETABLE_NOT_TIMETABLEABLE                                 :運行 (次の手動指令により自動設定)
+STR_TIMETABLE_TRAVEL_NOT_TIMETABLED                             :運行 (ダイヤ設定無)
+STR_TIMETABLE_TRAVEL_NOT_TIMETABLED_SPEED                       :運行 (ダイヤ設定無), 最高速度{VELOCITY}
+STR_TIMETABLE_TRAVEL_FOR                                        :運行 {STRING}
+STR_TIMETABLE_TRAVEL_FOR_SPEED                                  :運行 {STRING}, 最高速度{VELOCITY}
+STR_TIMETABLE_TRAVEL_FOR_ESTIMATED                              :運行 ({STRING}・ダイヤ設定無)
+STR_TIMETABLE_TRAVEL_FOR_SPEED_ESTIMATED                        :運行 ({STRING}・ダイヤ設定無), 最高速度{VELOCITY}
+STR_TIMETABLE_STAY_FOR_ESTIMATED                                :{SPACE}({STRING}停車・ダイヤ設定無)
+STR_TIMETABLE_AND_TRAVEL_FOR_ESTIMATED                          :{SPACE}(運行 {STRING}・ダイヤ設定無)
+STR_TIMETABLE_STAY_FOR                                          :{SPACE}で{STRING}停車
+STR_TIMETABLE_AND_TRAVEL_FOR                                    :{SPACE}で運行 {STRING}
 
+STR_TIMETABLE_APPROX_TIME                                       :{BLACK}このダイヤは完了までにおよそ{STRING}かかります
 STR_TIMETABLE_TOTAL_TIME                                        :{BLACK}このダイヤを実行するには{STRING}必要です
 STR_TIMETABLE_TOTAL_TIME_INCOMPLETE                             :{BLACK}このダイヤを実行するには少なくとも{STRING}必要です(ダイヤが組まれていない区間があります)
 
@@ -4907,16 +4908,23 @@ STR_TIMETABLE_STATUS_ON_TIME                                    :{BLACK}この�
 STR_TIMETABLE_STATUS_LATE                                       :{BLACK}この輸送機器は現在{STRING}遅延しています
 STR_TIMETABLE_STATUS_EARLY                                      :{BLACK}この輸送機器は現在{STRING}早着しています
 STR_TIMETABLE_STATUS_NOT_STARTED                                :{BLACK}このダイヤはまだ始まってません
+STR_TIMETABLE_STATUS_START_AT_DATE                              :{BLACK}このダイヤは{STRING}から始まります
+STR_TIMETABLE_STATUS_START_IN_SECONDS                           :{BLACK}このダイヤは{COMMA} 秒後に始まります
 
+STR_TIMETABLE_START                                             :{BLACK}ダイヤの開始
+STR_TIMETABLE_START_TOOLTIP                                     :{BLACK}このダイヤの開始タイミングを選択してください。この運行計画が完全にダイヤ設定されている場合、Ctrlを押しながらクリックすると、同じ運行計画を共有するすべての輸送機器が、それぞれの順序に基づいて開始タイミングが均等に分散されます
+STR_TIMETABLE_START_SECONDS_QUERY                               :ダイヤ開始までの秒数
 
 STR_TIMETABLE_CHANGE_TIME                                       :{BLACK}時間を変更
 STR_TIMETABLE_WAIT_TIME_TOOLTIP                                 :{BLACK}選択した指令の行程時間を変更します。Ctrl+クリックで全指令に適用します
+STR_TIMETABLE_CHANGE_TIME_QUERY                                 :時間を変更
 
 STR_TIMETABLE_CLEAR_TIME                                        :{BLACK}時刻を消去
 STR_TIMETABLE_CLEAR_TIME_TOOLTIP                                :{BLACK}選択した指令の行程時間を消去します。Ctrl+クリックで全指令に適用します
 
 STR_TIMETABLE_CHANGE_SPEED                                      :{BLACK}制限速度を変更
 STR_TIMETABLE_CHANGE_SPEED_TOOLTIP                              :{BLACK}選択した移動区間での最高速度を変更します。Ctrl+クリックですべての移動区間に適用します
+STR_TIMETABLE_CHANGE_SPEED_QUERY                                :制限速度を変更
 
 STR_TIMETABLE_CLEAR_SPEED                                       :{BLACK}制限速度を撤廃
 STR_TIMETABLE_CLEAR_SPEED_TOOLTIP                               :{BLACK}選択した移動区間にある最高速度を撤廃します。Ctrl+クリックですべての移動区間に適用します
@@ -4931,6 +4939,10 @@ STR_TIMETABLE_EXPECTED                                          :{BLACK}予想�
 STR_TIMETABLE_SCHEDULED                                         :{BLACK}定刻日時
 STR_TIMETABLE_EXPECTED_TOOLTIP                                  :{BLACK}予想日時(現状の運転時刻から推定される今後の発着日時)と定刻日時(ダイヤから割り出される定刻の発着日時)の表示を切り返えます
 
+STR_TIMETABLE_ARRIVAL_DATE                                      :着: {COLOUR}{DATE_TINY}
+STR_TIMETABLE_DEPARTURE_DATE                                    :発: {COLOUR}{DATE_TINY}
+STR_TIMETABLE_ARRIVAL_SECONDS_IN_FUTURE                         :着: {COLOUR}{COMMA}秒
+STR_TIMETABLE_DEPARTURE_SECONDS_IN_FUTURE                       :発: {COLOUR}{COMMA}秒
 
 
 # Date window (for timetable)
@@ -5010,7 +5022,7 @@ STR_SCREENSHOT_CAPTION                                          :{WHITE}スク�
 STR_SCREENSHOT_SCREENSHOT                                       :{BLACK}通常のスクリーンショット
 STR_SCREENSHOT_ZOOMIN_SCREENSHOT                                :{BLACK}スクリーンショットを完全に拡大
 STR_SCREENSHOT_DEFAULTZOOM_SCREENSHOT                           :{BLACK}デフォルトの拡大率のスクリーンショット
-STR_SCREENSHOT_WORLD_SCREENSHOT                                 :{BLACK}地図全体のスクリーンショット
+STR_SCREENSHOT_WORLD_SCREENSHOT                                 :{BLACK}マップ全体のスクリーンショット
 STR_SCREENSHOT_HEIGHTMAP_SCREENSHOT                             :{BLACK}ハイトマップスクリーンショット
 STR_SCREENSHOT_MINIMAP_SCREENSHOT                               :{BLACK}ミニマップのスクリーンショット
 
@@ -5023,15 +5035,23 @@ STR_AI_SETTINGS_SETTING                                         :{STRING}: {ORAN
 
 # Textfile window
 STR_TEXTFILE_JUMPLIST                                           :{WHITE}目次
+STR_TEXTFILE_JUMPLIST_TOOLTIP                                   :{BLACK}このリストから、表示中のファイルの各項目へ素早く移動できます
+STR_TEXTFILE_JUMPLIST_ITEM                                      :{WHITE}{STRING}
+STR_TEXTFILE_NAVBACK_TOOLTIP                                    :{BLACK}ナビゲーション履歴を戻る
+STR_TEXTFILE_NAVFORWARD_TOOLTIP                                 :{BLACK}ナビゲーション履歴を進む
 STR_TEXTFILE_WRAP_TEXT                                          :{WHITE}テキストのラップ
 STR_TEXTFILE_WRAP_TEXT_TOOLTIP                                  :{BLACK}ウィンドウ内のテキストをラップするだけでスクロールなしで領域に合うようになります
 STR_TEXTFILE_VIEW_README                                        :{BLACK}Readmeを見る
+STR_TEXTFILE_VIEW_README_TOOLTIP                                :このコンテンツのReadmeを見ます
 STR_TEXTFILE_VIEW_CHANGELOG                                     :{BLACK}変更履歴を見る
+STR_TEXTFILE_VIEW_CHANGELOG_TOOLTIP                             :このコンテンツの変更履歴を見ます
 STR_TEXTFILE_VIEW_LICENCE                                       :{BLACK}ライセンス
+STR_TEXTFILE_VIEW_LICENCE_TOOLTIP                               :このコンテンツのライセンスを見ます
 ###length 5
 STR_TEXTFILE_README_CAPTION                                     :{WHITE}{STRING} {STRING}のReadme
 STR_TEXTFILE_CHANGELOG_CAPTION                                  :{WHITE}{STRING} {STRING}の変更履歴
 STR_TEXTFILE_LICENCE_CAPTION                                    :{WHITE}{STRING} {STRING}のライセンス
+STR_TEXTFILE_SURVEY_RESULT_CAPTION                              :{WHITE}調査データのプレビュー
 STR_TEXTFILE_GAME_MANUAL_CAPTION                                :{WHITE}OpenTTD のドキュメント '{STRING}'
 
 
@@ -5051,12 +5071,17 @@ STR_MESSAGE_ESTIMATED_COST                                      :{WHITE}費用(�
 STR_MESSAGE_ESTIMATED_INCOME                                    :{WHITE}収益(見積): {CURRENCY_LONG}
 
 # Saveload messages
-STR_ERROR_SAVE_STILL_IN_PROGRESS                                :{WHITE}ゲームを保存しています{}完了までしばらくお待ちください!
-STR_ERROR_AUTOSAVE_FAILED                                       :{WHITE}自動保存に失敗しました
+STR_ERROR_SAVE_STILL_IN_PROGRESS                                :ゲームを保存しています{}完了までしばらくお待ちください!
+STR_ERROR_AUTOSAVE_FAILED                                       :自動保存に失敗しました
 STR_ERROR_UNABLE_TO_READ_DRIVE                                  :{BLACK}ドライブを読み込めません
-STR_ERROR_GAME_SAVE_FAILED                                      :{WHITE}ゲームの保存に失敗しました...
-STR_ERROR_UNABLE_TO_DELETE_FILE                                 :{WHITE}ファイルを削除できません
-STR_ERROR_GAME_LOAD_FAILED                                      :{WHITE}ゲームの読み込みに失敗しました...
+STR_ERROR_GAME_SAVE_FAILED                                      :ゲームの保存に失敗しました...
+STR_ERROR_UNABLE_TO_DELETE_FILE                                 :ファイルを削除できません
+STR_ERROR_CANNOT_CREATE_DIRECTORY                               :フォルダを作成できません...
+STR_ERROR_DIRECTORY_NAME_IN_USE                                 :その名前のファイルまたはフォルダはすでに存在します
+STR_ERROR_DIRECTORY_ILLEGAL_NAME                                :フォルダ名に特殊文字を含めることはできません
+STR_ERROR_DIRECTORY_LEADING_DOT                                 :フォルダ名をドットで始めることはできません
+STR_ERROR_DIRECTORY_PERMISSION_DENIED                           :ここにフォルダを作成する権限がありません
+STR_ERROR_GAME_LOAD_FAILED                                      :ゲームの読み込みに失敗しました...
 STR_GAME_SAVELOAD_ERROR_BROKEN_INTERNAL_ERROR                   :内部エラー: {STRING}
 STR_GAME_SAVELOAD_ERROR_BROKEN_SAVEGAME                         :破損したセーブゲーム: {STRING}
 STR_GAME_SAVELOAD_ERROR_TOO_NEW_SAVEGAME                        :このファイルは上位のバージョンによって保存されたものです
@@ -5068,18 +5093,18 @@ STR_GAME_SAVELOAD_NOT_AVAILABLE                                 :<使用不能>
 STR_WARNING_LOADGAME_REMOVED_TRAMS                              :{WHITE}このゲームは路面電車に対応していないバージョンで保存されましたので、すべての路面電車が削除されました。
 
 # Map generation messages
-STR_ERROR_COULD_NOT_CREATE_TOWN                                 :{WHITE}マップ生成中止{}街を配置するスペースがありません
-STR_ERROR_NO_TOWN_IN_SCENARIO                                   :{WHITE}このシナリオには街がありません
+STR_ERROR_COULD_NOT_CREATE_TOWN                                 :マップ生成中止{}{}街を配置するスペースがありません
+STR_ERROR_NO_TOWN_IN_SCENARIO                                   :このシナリオには街がありません
 
-STR_ERROR_PNGMAP                                                :{WHITE}PNGファイルから地形が読み込めません
-STR_ERROR_PNGMAP_FILE_NOT_FOUND                                 :{WHITE}ファイルが見つかりません
-STR_ERROR_PNGMAP_IMAGE_TYPE                                     :{WHITE}イメージのフォーマットを変換できませんでした。8ビットもしくは24ビットのPNGファイルにのみ対応しています
-STR_ERROR_PNGMAP_MISC                                           :{WHITE}不明なエラーが発生しました。ファイルが破損している可能性があります
+STR_ERROR_PNGMAP                                                :PNGファイルから地形が読み込めません
+STR_ERROR_PNGMAP_FILE_NOT_FOUND                                 :ファイルが見つかりません
+STR_ERROR_PNGMAP_IMAGE_TYPE                                     :イメージのフォーマットを変換できませんでした。8ビットもしくは24ビットのPNGファイルにのみ対応しています
+STR_ERROR_PNGMAP_MISC                                           :不明なエラーが発生しました。ファイルが破損している可能性があります
 
-STR_ERROR_BMPMAP                                                :{WHITE}BMPファイルから地形が読み込めません
-STR_ERROR_BMPMAP_IMAGE_TYPE                                     :{WHITE}イメージのフォーマットを変換できませんでした
+STR_ERROR_BMPMAP                                                :BMPファイルから地形が読み込めません
+STR_ERROR_BMPMAP_IMAGE_TYPE                                     :イメージのフォーマットを変換できませんでした
 
-STR_ERROR_HEIGHTMAP_TOO_LARGE                                   :{WHITE}イメージが大きすぎます
+STR_ERROR_HEIGHTMAP_TOO_LARGE                                   :イメージが大きすぎます
 
 STR_WARNING_HEIGHTMAP_SCALE_CAPTION                             :{WHITE}リサイズ警告
 STR_WARNING_HEIGHTMAP_SCALE_MESSAGE                             :{YELLOW}ソース地図をリサイズしすぎることはお勧めしません。地形作成を続けてもよろしいですか？
@@ -5091,191 +5116,205 @@ STR_WARNING_FALLBACK_SOUNDSET                                   :{WHITE}フォ�
 STR_WARNING_SCREENSHOT_SIZE_CAPTION                             :{WHITE}巨大なスクリーンショット
 STR_WARNING_SCREENSHOT_SIZE_MESSAGE                             :{YELLOW}このスクリーンショットのサイズは {COMMA}×{COMMA} ピクセルになります。このまま続行してもよろしいですか?
 
-STR_MESSAGE_HEIGHTMAP_SUCCESSFULLY                              :{WHITE}ハイトマップは正常に '{STRING}' として保存されました。最高峰は {NUM} です。
-STR_MESSAGE_SCREENSHOT_SUCCESSFULLY                             :{WHITE}スクリーンショットを'{STRING}'に正常に保存しました
-STR_ERROR_SCREENSHOT_FAILED                                     :{WHITE}スクリーンショットの保存に失敗しました!
+STR_MESSAGE_HEIGHTMAP_SUCCESSFULLY                              :ハイトマップは正常に '{STRING}' として保存されました。最高高度は {NUM} です。
+STR_MESSAGE_SCREENSHOT_SUCCESSFULLY                             :スクリーンショットを'{STRING}'に正常に保存しました
+STR_ERROR_SCREENSHOT_FAILED                                     :スクリーンショットの保存に失敗しました!
 
 # Error message titles
 STR_ERROR_MESSAGE_CAPTION                                       :{YELLOW}メッセージ
 STR_ERROR_MESSAGE_CAPTION_OTHER_COMPANY                         :{YELLOW}{COMPANY}からのメッセージ
 
 # Generic construction errors
-STR_ERROR_OFF_EDGE_OF_MAP                                       :{WHITE}マップからはみ出します
-STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :{WHITE}}マップ端に近すぎます
-STR_ERROR_NOT_ENOUGH_CASH_REQUIRES_CURRENCY                     :{WHITE}資金が足りません。{CURRENCY_LONG}必要です
-STR_ERROR_FLAT_LAND_REQUIRED                                    :{WHITE}平地が必要です
-STR_ERROR_LAND_SLOPED_IN_WRONG_DIRECTION                        :{WHITE}土地の傾きが違います
-STR_ERROR_CAN_T_DO_THIS                                         :{WHITE}それをすることはできません
-STR_ERROR_BUILDING_MUST_BE_DEMOLISHED                           :{WHITE}先に建物を撤去しなければなりません
-STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :{WHITE}この範囲を撤去することはできません
-STR_ERROR_SITE_UNSUITABLE                                       :{WHITE}地形が不適当です
-STR_ERROR_ALREADY_BUILT                                         :{WHITE}既に設置されています
-STR_ERROR_OWNED_BY                                              :{WHITE}{STRING}の所有設備です
-STR_ERROR_AREA_IS_OWNED_BY_ANOTHER                              :{WHITE}この土地は他の会社に所有されています
-STR_ERROR_TERRAFORM_LIMIT_REACHED                               :{WHITE}一度にできる整地量を越えています
-STR_ERROR_CLEARING_LIMIT_REACHED                                :{WHITE}一度にできる撤去量を越えています
-STR_ERROR_TREE_PLANT_LIMIT_REACHED                              :{WHITE}木の本数が多すぎます
-STR_ERROR_NAME_MUST_BE_UNIQUE                                   :{WHITE}名前は重複してはいけません
-STR_ERROR_GENERIC_OBJECT_IN_THE_WAY                             :{WHITE}{STRING}があります
-STR_ERROR_NOT_ALLOWED_WHILE_PAUSED                              :{WHITE}ポーズ中にはできない行動です
+STR_ERROR_OFF_EDGE_OF_MAP                                       :マップからはみ出します
+STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :マップ端に近すぎます
+STR_ERROR_NOT_ENOUGH_CASH_REQUIRES_CURRENCY                     :資金が足りません。{CURRENCY_LONG}必要です
+STR_ERROR_FLAT_LAND_REQUIRED                                    :平地が必要です
+STR_ERROR_LAND_SLOPED_IN_WRONG_DIRECTION                        :土地の傾きが違います
+STR_ERROR_CAN_T_DO_THIS                                         :それをすることはできません
+STR_ERROR_BUILDING_MUST_BE_DEMOLISHED                           :先に建物を撤去しなければなりません
+STR_ERROR_BUILDING_IS_PROTECTED                                 :この建物は保護されています
+STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :この範囲を撤去することはできません
+STR_ERROR_SITE_UNSUITABLE                                       :地形が不適当です
+STR_ERROR_ALREADY_BUILT                                         :既に設置されています
+STR_ERROR_OWNED_BY                                              :{STRING}の所有設備です
+STR_ERROR_AREA_IS_OWNED_BY_ANOTHER                              :この土地は他の会社に所有されています
+STR_ERROR_TERRAFORM_LIMIT_REACHED                               :一度にできる整地量を超えています
+STR_ERROR_CLEARING_LIMIT_REACHED                                :一度にできる撤去量を超えています
+STR_ERROR_TREE_PLANT_LIMIT_REACHED                              :木の本数が多すぎます
+STR_ERROR_NAME_MUST_BE_UNIQUE                                   :名前は重複してはいけません
+STR_ERROR_GENERIC_OBJECT_IN_THE_WAY                             :{STRING}があります
+STR_ERROR_NOT_ALLOWED_WHILE_PAUSED                              :ポーズ中にはできない行動です
 
 # Local authority errors
-STR_ERROR_LOCAL_AUTHORITY_REFUSES_TO_ALLOW_THIS                 :{WHITE}{TOWN}の地方自治体が反対しています
-STR_ERROR_LOCAL_AUTHORITY_REFUSES_AIRPORT                       :{WHITE}{TOWN}の地方自治体はこれ以上の空港建設を許可しません
-STR_ERROR_LOCAL_AUTHORITY_REFUSES_NOISE                         :{WHITE}{TOWN}の地方自治体は騒音公害の懸念から空港建設を許可しません
-STR_ERROR_BRIBE_FAILED                                          :{WHITE}あなたの行った贈収賄が地元当局に露見しました!
+STR_ERROR_LOCAL_AUTHORITY_REFUSES_TO_ALLOW_THIS                 :{TOWN}の地方自治体が反対しています
+STR_ERROR_LOCAL_AUTHORITY_REFUSES_AIRPORT                       :{TOWN}の地方自治体はこれ以上の空港建設を許可しません
+STR_ERROR_LOCAL_AUTHORITY_REFUSES_NOISE                         :{TOWN}の地方自治体は騒音公害の懸念から空港建設を許可しません
+STR_ERROR_BRIBE_FAILED                                          :あなたの行った贈収賄が地元当局に露見しました!
 
 # Levelling errors
-STR_ERROR_CAN_T_RAISE_LAND_HERE                                 :{WHITE}この土地を上げられません
-STR_ERROR_CAN_T_LOWER_LAND_HERE                                 :{WHITE}この土地を下げられません
-STR_ERROR_CAN_T_LEVEL_LAND_HERE                                 :{WHITE}この土地を平坦にできません...
-STR_ERROR_EXCAVATION_WOULD_DAMAGE                               :{WHITE}ここを掘削するとトンネルが破壊されます
-STR_ERROR_ALREADY_AT_SEA_LEVEL                                  :{WHITE}すでに海水位です
-STR_ERROR_TOO_HIGH                                              :{WHITE}高すぎます
-STR_ERROR_ALREADY_LEVELLED                                      :{WHITE}すでに平坦になっています
-STR_ERROR_BRIDGE_TOO_HIGH_AFTER_LOWER_LAND                      :{WHITE}地形を変更すると上を走る橋梁を支えられなくなります
+STR_ERROR_CAN_T_RAISE_LAND_HERE                                 :この土地を上げられません
+STR_ERROR_CAN_T_LOWER_LAND_HERE                                 :この土地を下げられません
+STR_ERROR_CAN_T_LEVEL_LAND_HERE                                 :この土地を平坦にできません
+STR_ERROR_EXCAVATION_WOULD_DAMAGE                               :ここを掘削するとトンネルが破壊されます
+STR_ERROR_ALREADY_AT_SEA_LEVEL                                  :すでに海水位です
+STR_ERROR_TOO_HIGH                                              :高すぎます
+STR_ERROR_ALREADY_LEVELLED                                      :すでに平坦になっています
+STR_ERROR_BRIDGE_TOO_HIGH_AFTER_LOWER_LAND                      :地形を変更すると橋の高さが高くなりすぎます
+STR_ERROR_MUST_DEMOLISH_RIVER_FIRST                             :先に川を撤去しなければなりません
 
 # Company related errors
-STR_ERROR_CAN_T_CHANGE_COMPANY_NAME                             :{WHITE}会社名を変更できません
-STR_ERROR_CAN_T_CHANGE_PRESIDENT                                :{WHITE}社長名を変更できません
+STR_ERROR_CAN_T_CHANGE_COMPANY_NAME                             :会社名を変更できません
+STR_ERROR_CAN_T_CHANGE_PRESIDENT                                :社長名を変更できません
 
-STR_ERROR_MAXIMUM_PERMITTED_LOAN                                :{WHITE}最高借入金は{CURRENCY_LONG}です
-STR_ERROR_CAN_T_BORROW_ANY_MORE_MONEY                           :{WHITE}これ以上は借入できません
-STR_ERROR_LOAN_ALREADY_REPAID                                   :{WHITE}全額返済済みです
-STR_ERROR_CURRENCY_REQUIRED                                     :{WHITE}{CURRENCY_LONG}が必要です
-STR_ERROR_CAN_T_REPAY_LOAN                                      :{WHITE}借入金を返済できません
-STR_ERROR_INSUFFICIENT_FUNDS                                    :{WHITE}借入金を送金することはできません
-STR_ERROR_CAN_T_GIVE_MONEY                                      :{WHITE}この会社にお金を渡すことはできません...
-STR_ERROR_CAN_T_BUY_COMPANY                                     :{WHITE}会社を買収できません
-STR_ERROR_CAN_T_BUILD_COMPANY_HEADQUARTERS                      :{WHITE}会社の本社ビルを建設できません
+STR_ERROR_MAXIMUM_PERMITTED_LOAN                                :最高借入金は{CURRENCY_LONG}です
+STR_ERROR_CAN_T_BORROW_ANY_MORE_MONEY                           :これ以上は借入できません
+STR_ERROR_LOAN_ALREADY_REPAID                                   :全額返済済みです
+STR_ERROR_CURRENCY_REQUIRED                                     :{CURRENCY_LONG}が必要です
+STR_ERROR_CAN_T_REPAY_LOAN                                      :借入金を返済できません
+STR_ERROR_INSUFFICIENT_FUNDS                                    :借入金を送金することはできません
+STR_ERROR_CAN_T_GIVE_MONEY                                      :この会社にお金を渡すことはできません
+STR_ERROR_CAN_T_BUY_COMPANY                                     :会社を買収できません
+STR_ERROR_CAN_T_BUILD_COMPANY_HEADQUARTERS                      :会社の本社ビルを建設できません
 
 # Town related errors
-STR_ERROR_CAN_T_GENERATE_TOWN                                   :{WHITE}街を設置できません...
-STR_ERROR_CAN_T_RENAME_TOWN                                     :{WHITE}街名を変更できません
-STR_ERROR_CAN_T_FOUND_TOWN_HERE                                 :{WHITE}ここには街を建設できません
-STR_ERROR_CAN_T_EXPAND_TOWN                                     :{WHITE}街を拡大できません
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN                             :{WHITE}他の街に近すぎます
-STR_ERROR_TOO_MANY_TOWNS                                        :{WHITE}街数の制限を超えています
-STR_ERROR_NO_SPACE_FOR_TOWN                                     :{WHITE}マップに空きスペースがありません
-STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :{WHITE}道路補修工事中です
-STR_ERROR_TOWN_CAN_T_DELETE                                     :{WHITE}街を削除できません{}この街名を参照する停留施設・車庫か、街が所有するタイルが除去できません
-STR_ERROR_STATUE_NO_SUITABLE_PLACE                              :{WHITE}街の中心部に像を建てるのに適した場所がありません
-STR_ERROR_CAN_T_BUILD_HOUSE                                     :{WHITE}本社ビルを建築できません...
+STR_ERROR_CAN_T_GENERATE_TOWN                                   :街を設置できません
+STR_ERROR_CAN_T_RENAME_TOWN                                     :街名を変更できません
+STR_ERROR_CAN_T_FOUND_TOWN_HERE                                 :ここには街を建設できません
+STR_ERROR_CAN_T_EXPAND_TOWN                                     :街を拡大できません
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN                             :他の街に近すぎます
+STR_ERROR_TOO_MANY_TOWNS                                        :街数の制限を超えています
+STR_ERROR_NO_SPACE_FOR_TOWN                                     :マップに空きスペースがありません
+STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :道路補修工事中です
+STR_ERROR_TOWN_CAN_T_DELETE                                     :街を削除できません{}{}この街名を参照する停留施設・車庫か、街が所有するタイルが除去できません
+STR_ERROR_STATUE_NO_SUITABLE_PLACE                              :街の中心部に像を建てるのに適した場所がありません
+STR_ERROR_CAN_T_BUILD_HOUSE                                     :建物を建設できません
 
 # Industry related errors
-STR_ERROR_TOO_MANY_INDUSTRIES                                   :{WHITE}産業の制限軒数を超えています
-STR_ERROR_CAN_T_GENERATE_INDUSTRIES                             :{WHITE}産業拠点を建設できません
-STR_ERROR_CAN_T_BUILD_HERE                                      :{WHITE}ここに{STRING}を建設できません
-STR_ERROR_CAN_T_CONSTRUCT_THIS_INDUSTRY                         :{WHITE}この産業拠点はここには建設できません
-STR_ERROR_CAN_T_PROSPECT_INDUSTRY                               :{WHITE}調査/探鉱できませんでした…
-STR_ERROR_INDUSTRY_TOO_CLOSE                                    :{WHITE}他の産業に近すぎます
-STR_ERROR_MUST_FOUND_TOWN_FIRST                                 :{WHITE}先に街を開設しなければなりません
-STR_ERROR_ONLY_ONE_ALLOWED_PER_TOWN                             :{WHITE}街に一つしか建設できません
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS_WITH_POPULATION_OF_1200    :{WHITE}人口が1200人以上の街のみに建設できます
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_RAINFOREST                       :{WHITE}熱帯雨林地域のみに建設できます
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_DESERT                           :{WHITE}砂漠地域のみに建設できます
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS                            :{WHITE}街内のみに建設できます
-STR_ERROR_CAN_ONLY_BE_BUILT_NEAR_TOWN_CENTER                    :{WHITE}街の中心部にのみ建設できます
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_LOW_AREAS                        :{WHITE}高度が低い地域にのみ建設できます
-STR_ERROR_CAN_ONLY_BE_POSITIONED                                :{WHITE}マップ端部のみに設置できます
-STR_ERROR_FOREST_CAN_ONLY_BE_PLANTED                            :{WHITE}雪線上のみに植林できます
-STR_ERROR_CAN_ONLY_BE_BUILT_ABOVE_SNOW_LINE                     :{WHITE}降雪線より上にのみ建設できます
-STR_ERROR_CAN_ONLY_BE_BUILT_BELOW_SNOW_LINE                     :{WHITE}降雪線より下にのみ建設できます
+STR_ERROR_TOO_MANY_INDUSTRIES                                   :産業数の制限を超えています
+STR_ERROR_CAN_T_GENERATE_INDUSTRIES                             :産業拠点を建設できません
+STR_ERROR_CAN_T_BUILD_HERE                                      :ここに{STRING}を建設できません
+STR_ERROR_CAN_T_CONSTRUCT_THIS_INDUSTRY                         :この産業拠点はここには建設できません
+STR_ERROR_CAN_T_PROSPECT_INDUSTRY                               :調査/探鉱できませんでした…
+STR_ERROR_INDUSTRY_TOO_CLOSE                                    :他の産業に近すぎます
+STR_ERROR_MUST_FOUND_TOWN_FIRST                                 :先に街を開設しなければなりません
+STR_ERROR_ONLY_ONE_ALLOWED_PER_TOWN                             :街に一つしか建設できません
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS_WITH_POPULATION_OF_1200    :人口が1200人以上の街のみに建設できます
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_RAINFOREST                       :熱帯雨林地域のみに建設できます
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_DESERT                           :砂漠地域のみに建設できます
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS                            :街内の建物がある場所のみに建設できます
+STR_ERROR_CAN_ONLY_BE_BUILT_NEAR_TOWN_CENTER                    :街の中心部のみに建設できます
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_LOW_AREAS                        :高度が低い地域のみに建設できます
+STR_ERROR_CAN_ONLY_BE_POSITIONED                                :マップ端部のみに設置できます
+STR_ERROR_FOREST_CAN_ONLY_BE_PLANTED                            :雪線上のみに植林できます
+STR_ERROR_CAN_ONLY_BE_BUILT_ABOVE_SNOW_LINE                     :降雪線より上のみに建設できます
+STR_ERROR_CAN_ONLY_BE_BUILT_BELOW_SNOW_LINE                     :降雪線より下のみに建設できます
 
-STR_ERROR_PROSPECTING_WAS_UNLUCKY                               :{WHITE}運が悪かったため、資金調達が見込めませんでした。再試行してください
-STR_ERROR_NO_SUITABLE_PLACES_FOR_PROSPECTING                    :{WHITE}この産業で期待できる土地がありませんでした
-STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES                     :{WHITE}産業「{STRING}」を建設するのに適切な土地がありません
-STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES_EXPLANATION         :{WHITE}よりよいマップを作成するため、生成パラメーターを変更します
+STR_ERROR_PROSPECTING_WAS_UNLUCKY                               :不運にも産業の開発に失敗しました。再挑戦してください
+STR_ERROR_NO_SUITABLE_PLACES_FOR_PROSPECTING                    :この産業に適した土地がありませんでした
+STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES                     :産業「{STRING}」を建設するのに適切な土地がありません
+STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES_EXPLANATION         :よりよいマップを作成するため、パラメーターを変更してみてください
 
 # Station construction related errors
-STR_ERROR_CAN_T_BUILD_RAILROAD_STATION                          :{WHITE}ここには駅を建設できません
-STR_ERROR_CAN_T_BUILD_BUS_STATION                               :{WHITE}ここにはバス停を建設できません
-STR_ERROR_CAN_T_BUILD_TRUCK_STATION                             :{WHITE}ここには荷役所を建設できません
-STR_ERROR_CAN_T_BUILD_PASSENGER_TRAM_STATION                    :{WHITE}ここには乗客用電停を建設できません
-STR_ERROR_CAN_T_BUILD_CARGO_TRAM_STATION                        :{WHITE}ここには貨物用電停を建設できません
-STR_ERROR_CAN_T_BUILD_DOCK_HERE                                 :{WHITE}ここには埠頭を建設できません
-STR_ERROR_CAN_T_BUILD_AIRPORT_HERE                              :{WHITE}ここには空港を建設できません
+STR_ERROR_CAN_T_BUILD_RAILROAD_STATION                          :ここには鉄道駅を建設できません
+STR_ERROR_CAN_T_BUILD_BUS_STATION                               :ここにはバス停を建設できません
+STR_ERROR_CAN_T_BUILD_TRUCK_STATION                             :ここには荷役所を建設できません
+STR_ERROR_CAN_T_BUILD_PASSENGER_TRAM_STATION                    :ここには旅客用電停を建設できません
+STR_ERROR_CAN_T_BUILD_CARGO_TRAM_STATION                        :ここには貨物用電停を建設できません
+STR_ERROR_CAN_T_BUILD_DOCK_HERE                                 :ここには埠頭を建設できません
+STR_ERROR_CAN_T_BUILD_AIRPORT_HERE                              :ここには空港を建設できません
 
-STR_ERROR_ADJOINS_MORE_THAN_ONE_EXISTING                        :{WHITE}複数の既存停留施設に接しています
-STR_ERROR_STATION_TOO_SPREAD_OUT                                :{WHITE}駅が広すぎます
-STR_ERROR_TOO_MANY_STATIONS_LOADING                             :{WHITE}停留施設が多すぎます
-STR_ERROR_TOO_MANY_STATION_SPECS                                :{WHITE}駅の部分が多すぎます
-STR_ERROR_TOO_MANY_BUS_STOPS                                    :{WHITE}バス停が多すぎます
-STR_ERROR_TOO_MANY_TRUCK_STOPS                                  :{WHITE}荷役所が多すぎます
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_DOCK                             :{WHITE}他の埠頭に近すぎます
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_AIRPORT                          :{WHITE}他の空港に近すぎます
-STR_ERROR_CAN_T_RENAME_STATION                                  :{WHITE}駅名を変更できません
-STR_ERROR_DRIVE_THROUGH_ON_TOWN_ROAD                            :{WHITE}... 道路は街が所有しています
-STR_ERROR_DRIVE_THROUGH_DIRECTION                               :{WHITE}道の向きが違います
-STR_ERROR_DRIVE_THROUGH_CORNER                                  :{WHITE}路側型停留所は曲がり角には設置できません
-STR_ERROR_DRIVE_THROUGH_JUNCTION                                :{WHITE}路側型停留所は交差点には設置できません
+STR_ERROR_ADJOINS_MORE_THAN_ONE_EXISTING                        :複数の既存停留施設に接しています
+STR_ERROR_STATION_TOO_SPREAD_OUT                                :駅が広すぎます
+STR_ERROR_STATION_DISALLOWED_NUMBER_TRACKS                      :サポートされていないホーム数です
+STR_ERROR_STATION_DISALLOWED_LENGTH                             :サポートされていないホームの長さです
+STR_ERROR_TOO_MANY_STATIONS_LOADING                             :停留施設が多すぎます
+STR_ERROR_TOO_MANY_STATION_SPECS                                :駅の部分が多すぎます
+STR_ERROR_TOO_MANY_BUS_STOPS                                    :バス停が多すぎます
+STR_ERROR_TOO_MANY_TRUCK_STOPS                                  :荷役所が多すぎます
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_DOCK                             :他の埠頭に近すぎます
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_AIRPORT                          :他の空港に近すぎます
+STR_ERROR_CAN_T_RENAME_STATION                                  :駅名を変更できません
+STR_ERROR_CAN_T_MOVE_STATION_NAME                               :駅の標識を移動できません
+STR_ERROR_DRIVE_THROUGH_ON_TOWN_ROAD                            :道路は街が所有しています
+STR_ERROR_DRIVE_THROUGH_DIRECTION                               :道路の向きが違います
+STR_ERROR_DRIVE_THROUGH_CORNER                                  :路側型停留所は曲がり角には設置できません
+STR_ERROR_DRIVE_THROUGH_JUNCTION                                :路側型停留所は交差点には設置できません
 
 # Station destruction related errors
-STR_ERROR_CAN_T_REMOVE_PART_OF_STATION                          :{WHITE}駅のこの部分を撤去できません
-STR_ERROR_MUST_REMOVE_RAILWAY_STATION_FIRST                     :{WHITE}先に駅を撤去しなければなりません
-STR_ERROR_CAN_T_REMOVE_BUS_STATION                              :{WHITE}バス停を撤去できません
-STR_ERROR_CAN_T_REMOVE_TRUCK_STATION                            :{WHITE}荷役所を撤去できません
-STR_ERROR_CAN_T_REMOVE_PASSENGER_TRAM_STATION                   :{WHITE}旅客用電停を撤去できません
-STR_ERROR_CAN_T_REMOVE_CARGO_TRAM_STATION                       :{WHITE}貨物用電停を撤去できません
-STR_ERROR_MUST_REMOVE_ROAD_STOP_FIRST                           :{WHITE}先にバス停を撤去しなければなりません
-STR_ERROR_THERE_IS_NO_STATION                                   :{WHITE}ここには駅がありません
+STR_ERROR_CAN_T_REMOVE_PART_OF_STATION                          :駅のこの部分を撤去できません
+STR_ERROR_MUST_REMOVE_RAILWAY_STATION_FIRST                     :先に駅を撤去しなければなりません
+STR_ERROR_CAN_T_REMOVE_BUS_STATION                              :バス停を撤去できません
+STR_ERROR_CAN_T_REMOVE_TRUCK_STATION                            :荷役所を撤去できません
+STR_ERROR_CAN_T_REMOVE_PASSENGER_TRAM_STATION                   :旅客用電停を撤去できません
+STR_ERROR_CAN_T_REMOVE_CARGO_TRAM_STATION                       :貨物用電停を撤去できません
+STR_ERROR_MUST_REMOVE_ROAD_STOP_FIRST                           :先にバス停を撤去しなければなりません
+STR_ERROR_THERE_IS_NO_STATION                                   :ここには駅がありません
 
-STR_ERROR_MUST_DEMOLISH_RAILROAD                                :{WHITE}先に駅を撤去しなければなりません
-STR_ERROR_MUST_DEMOLISH_BUS_STATION_FIRST                       :{WHITE}先にバス停を撤去しなければなりません
-STR_ERROR_MUST_DEMOLISH_TRUCK_STATION_FIRST                     :{WHITE}先にバス停を撤去しなければなりません
-STR_ERROR_MUST_DEMOLISH_PASSENGER_TRAM_STATION_FIRST            :{WHITE}先に旅客用電停を撤去しなければなりません
-STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :{WHITE}先に貨物用電停を撤去しなければなりません
-STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :{WHITE}先に埠頭を撤去しなければなりません
-STR_ERROR_MUST_DEMOLISH_AIRPORT_FIRST                           :{WHITE}先に空港を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_RAILROAD                                :先に駅を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_BUS_STATION_FIRST                       :先にバス停を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_TRUCK_STATION_FIRST                     :先に荷役所を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_PASSENGER_TRAM_STATION_FIRST            :先に旅客用電停を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :先に貨物用電停を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :先に埠頭を撤去しなければなりません
+STR_ERROR_MUST_DEMOLISH_AIRPORT_FIRST                           :先に空港を撤去しなければなりません
 
 # Waypoint related errors
-STR_ERROR_WAYPOINT_ADJOINS_MORE_THAN_ONE_EXISTING               :{WHITE}複数の既存中継駅と隣接しています
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_WAYPOINT                         :{WHITE}他の中継駅に近すぎます
+STR_ERROR_WAYPOINT_ADJOINS_MORE_THAN_ONE_EXISTING               :複数の既存中継点に接しています
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_WAYPOINT                         :他の中継点に近すぎます
 
-STR_ERROR_CAN_T_BUILD_RAIL_WAYPOINT                             :{WHITE}ここには中継駅を建設できません
-STR_ERROR_CAN_T_BUILD_ROAD_WAYPOINT                             :{WHITE}ここには中継点を建設できません...
-STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :{WHITE}ここにはブイを設置できません
+STR_ERROR_CAN_T_BUILD_RAIL_WAYPOINT                             :ここには中継駅を建設できません
+STR_ERROR_CAN_T_BUILD_ROAD_WAYPOINT                             :ここには中継点を建設できません
+STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :ここにはブイを設置できません
 STR_ERROR_CAN_T_CHANGE_WAYPOINT_NAME                            :{WHITE}中継駅名を変更できません
+STR_ERROR_CAN_T_MOVE_WAYPOINT_NAME                              :中継点の標識を移動できません
 
-STR_ERROR_CAN_T_REMOVE_RAIL_WAYPOINT                            :{WHITE}この中継駅を撤去できません
-STR_ERROR_MUST_REMOVE_RAILWAYPOINT_FIRST                        :{WHITE}中継駅を先に撤去してください
-STR_ERROR_BUOY_IN_THE_WAY                                       :{WHITE}ブイがあります
-STR_ERROR_BUOY_IS_IN_USE                                        :{WHITE}このブイは他社のものです!
+STR_ERROR_CAN_T_REMOVE_RAIL_WAYPOINT                            :この中継駅を撤去できません
+STR_ERROR_CAN_T_REMOVE_ROAD_WAYPOINT                            :この中継点を撤去できません
+STR_ERROR_MUST_REMOVE_RAILWAYPOINT_FIRST                        :先に中継駅を撤去しなければなりません
+STR_ERROR_MUST_REMOVE_ROADWAYPOINT_FIRST                        :先に中継点を撤去しなければなりません
+STR_ERROR_BUOY_IN_THE_WAY                                       :ブイがあります
+STR_ERROR_BUOY_IS_IN_USE                                        :このブイは他社のものです
 
 # Depot related errors
-STR_ERROR_CAN_T_BUILD_TRAIN_DEPOT                               :{WHITE}ここには列車庫を建設できません
-STR_ERROR_CAN_T_BUILD_ROAD_DEPOT                                :{WHITE}ここには車庫を建設できません
-STR_ERROR_CAN_T_BUILD_TRAM_DEPOT                                :{WHITE}ここには路面車両庫を建設できません
-STR_ERROR_CAN_T_BUILD_SHIP_DEPOT                                :{WHITE}ここには造船所を建設できません
+STR_ERROR_CAN_T_BUILD_TRAIN_DEPOT                               :ここには列車庫を建設できません
+STR_ERROR_CAN_T_BUILD_ROAD_DEPOT                                :ここには車庫を建設できません
+STR_ERROR_CAN_T_BUILD_TRAM_DEPOT                                :ここには路面車両庫を建設できません
+STR_ERROR_CAN_T_BUILD_SHIP_DEPOT                                :ここには造船所を建設できません
 
-STR_ERROR_CAN_T_RENAME_DEPOT                                    :{WHITE}車庫の名前を変更できません...
+STR_ERROR_CAN_T_RENAME_DEPOT                                    :車庫の名前を変更できません
 
-STR_ERROR_TRAIN_MUST_BE_STOPPED_INSIDE_DEPOT                    :{WHITE}列車庫に戻って運用を停止する必要があります
-STR_ERROR_ROAD_VEHICLE_MUST_BE_STOPPED_INSIDE_DEPOT             :{WHITE}車庫に戻って運用を停止する必要があります
-STR_ERROR_SHIP_MUST_BE_STOPPED_INSIDE_DEPOT                     :{WHITE}造船所に戻って運用を停止する必要があります
-STR_ERROR_AIRCRAFT_MUST_BE_STOPPED_INSIDE_HANGAR                :{WHITE}格納庫に戻って運用を停止する必要があります
+STR_ERROR_TRAIN_MUST_BE_STOPPED_INSIDE_DEPOT                    :列車庫に戻って運用を停止する必要があります
+STR_ERROR_ROAD_VEHICLE_MUST_BE_STOPPED_INSIDE_DEPOT             :車庫に戻って運用を停止する必要があります
+STR_ERROR_SHIP_MUST_BE_STOPPED_INSIDE_DEPOT                     :造船所に戻って運用を停止する必要があります
+STR_ERROR_AIRCRAFT_MUST_BE_STOPPED_INSIDE_HANGAR                :格納庫に戻って運用を停止する必要があります
 
-STR_ERROR_TRAINS_CAN_ONLY_BE_ALTERED_INSIDE_A_DEPOT             :{WHITE}列車の編成変更は列車庫内でのみ行えます
-STR_ERROR_TRAIN_TOO_LONG                                        :{WHITE}列車が長過ぎます
-STR_ERROR_CAN_T_REVERSE_DIRECTION_RAIL_VEHICLE                  :{WHITE}進行方向を反転できません
-STR_ERROR_CAN_T_REVERSE_DIRECTION_RAIL_VEHICLE_MULTIPLE_UNITS   :{WHITE}重連車両を単体で反転させることはできません
+STR_ERROR_TRAINS_CAN_ONLY_BE_ALTERED_INSIDE_A_DEPOT             :列車の編成変更は列車庫内でのみ行えます
+STR_ERROR_TRAIN_TOO_LONG                                        :列車が長過ぎます
+STR_ERROR_CAN_T_REVERSE_DIRECTION_RAIL_VEHICLE                  :進行方向を反転できません
+STR_ERROR_CAN_T_REVERSE_DIRECTION_RAIL_VEHICLE_MULTIPLE_UNITS   :重連車両を単体で反転させることはできません
 STR_ERROR_INCOMPATIBLE_RAIL_TYPES                               :線路に互換性がありません
 
-STR_ERROR_CAN_T_MOVE_VEHICLE                                    :{WHITE}この輸送機器を移動できません
-STR_ERROR_REAR_ENGINE_FOLLOW_FRONT                              :{WHITE}重連の後部車両のみを操作することはできません
-STR_ERROR_UNABLE_TO_FIND_ROUTE_TO                               :{WHITE}付近の車庫への経路が見つかりません
-STR_ERROR_UNABLE_TO_FIND_LOCAL_DEPOT                            :{WHITE}付近に車庫が見つかりません
+STR_ERROR_CAN_T_MOVE_VEHICLE                                    :この輸送機器を移動できません
+STR_ERROR_REAR_ENGINE_FOLLOW_FRONT                              :重連の後部車両のみを操作することはできません
+STR_ERROR_UNABLE_TO_FIND_ROUTE_TO                               :付近の車庫への経路が見つかりません
+STR_ERROR_UNABLE_TO_FIND_LOCAL_DEPOT                            :付近に車庫が見つかりません
+STR_ERROR_UNABLE_TO_FIND_LOCAL_HANGAR                           :付近に格納庫が見つかりません
 
 STR_ERROR_DEPOT_WRONG_DEPOT_TYPE                                :車庫の種類が一致しません
 
 # Depot unbunching related errors
+STR_ERROR_UNBUNCHING_ONLY_ONE_ALLOWED                           :運転間隔調整の指令は一つしか設定できません
+STR_ERROR_UNBUNCHING_NO_FULL_LOAD                               :輸送機器に運転間隔調整の指令を設定している場合、満載の指令は使用できません
+STR_ERROR_UNBUNCHING_NO_UNBUNCHING_FULL_LOAD                    :満載の指令を設定している輸送機器には、運転間隔調整の指令は使用できません
+STR_ERROR_UNBUNCHING_NO_CONDITIONAL                             :輸送機器に運転間隔調整の指令を設定している場合、条件分岐は使用できません
+STR_ERROR_UNBUNCHING_NO_UNBUNCHING_CONDITIONAL                  :条件分岐を設定している輸送機器には、運転間隔調整の指令は使用できません
 
 # Autoreplace related errors
-STR_ERROR_TRAIN_TOO_LONG_AFTER_REPLACEMENT                      :{WHITE}{VEHICLE}は置換後では長すぎます
-STR_ERROR_AUTOREPLACE_NOTHING_TO_DO                             :{WHITE}この輸送機器の自動置換/更新は行われませんでした
+STR_ERROR_TRAIN_TOO_LONG_AFTER_REPLACEMENT                      :{VEHICLE}は置換後では長すぎます
+STR_ERROR_AUTOREPLACE_NOTHING_TO_DO                             :この輸送機器の自動置換/更新は行われませんでした
 STR_ERROR_AUTOREPLACE_MONEY_LIMIT                               :(最低資金が確保できていません)
-STR_ERROR_AUTOREPLACE_INCOMPATIBLE_CARGO                        :{WHITE}新しい車両は{STRING}を運ぶことができません
-STR_ERROR_AUTOREPLACE_INCOMPATIBLE_REFIT                        :{WHITE}新しい車両は順番に修理できません{NUM}
+STR_ERROR_AUTOREPLACE_INCOMPATIBLE_CARGO                        :新しい輸送機器は{STRING}を運ぶことができません
+STR_ERROR_AUTOREPLACE_INCOMPATIBLE_REFIT                        :新しい輸送機器は指令{NUM}において改造することができません
 
 # Rail construction errors
 STR_ERROR_IMPOSSIBLE_TRACK_COMBINATION                          :{WHITE}不可能な線路の組み合わせです
