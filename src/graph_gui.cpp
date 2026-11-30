@@ -2125,7 +2125,7 @@ struct StationGraphWindow : BaseCargoGraphWindow {
 		this->draw_dates = !TimerGameEconomy::UsingWallclockUnits();
 		this->ranges = RANGE_LABELS;
 
-		this->InitializeWindow(window_number, STR_GRAPH_LAST_24_MINUTES_TIME_LABEL);
+		this->InitializeWindow(window_number);
 	}
 
 	void OnInit() override
@@ -2153,6 +2153,7 @@ struct StationGraphWindow : BaseCargoGraphWindow {
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
 	{
 		if (widget == WID_GRAPH_CAPTION) return GetString(STR_GRAPH_STATION_CAPTION, this->window_number);
+		if (widget == WID_GRAPH_FOOTER && !this->draw_dates) return GetString(this->scales[this->selected_scale].label);
 
 		return this->Window::GetWidgetString(widget, stringid);
 	}
