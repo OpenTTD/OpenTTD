@@ -285,7 +285,7 @@ std::string_view VideoDriver_Win32D3D11::InitD3D()
 		.zoom = 0.0f,
 		.rgb = TRUE,
 		.crash = FALSE,
-		.pad = 0
+		.pad = {}
 	};
 
 	D3D11_SUBRESOURCE_DATA data{
