@@ -1028,7 +1028,7 @@ void VideoDriver_Win32Base::Stop()
 {
 	DestroyWindow(this->main_wnd);
 
-	if (this->fullscreen && MinimiseRestoreWithToggleFullscreen()) ChangeDisplaySettings(nullptr, 0);
+	if (this->fullscreen && !MinimiseRestoreWithToggleFullscreen()) ChangeDisplaySettings(nullptr, 0);
 	MyShowCursor(true);
 }
 void VideoDriver_Win32Base::MakeDirty(int left, int top, int width, int height)
