@@ -1248,7 +1248,7 @@ STR_GAME_OPTIONS_SOCIAL_PLUGIN_STATE_INVALID_SIGNATURE          :{RED}Neplatný 
 STR_BASESET_STATUS                                              :{STRING} {RED}({NUM} chybějící{P "" "" ch}/poškozen{P ý é ých} soubor{P "" y ů})
 
 STR_ERROR_RESOLUTION_LIST_FAILED                                :Nepodařilo se získat seznam podporovaných rozlišení obrazovky
-STR_ERROR_FULLSCREEN_FAILED                                     :Přepnutí na celou obrazovku selhalo
+STR_ERROR_FULLSCREEN_FAILED                                     :Nepodařilo se přepnout zobrazení na celou obrazovku
 
 # Custom currency window
 
@@ -2497,7 +2497,7 @@ STR_FACE_SIMPLE_TOOLTIP                                         :{BLACK}Základn
 STR_FACE_LOAD                                                   :{BLACK}Nahrát
 STR_FACE_LOAD_TOOLTIP                                           :{BLACK}Nahrát oblíbený obličej
 STR_FACE_LOAD_DONE                                              :Tvůj oblíbený obličej se nahrál z konfiguračního souboru
-STR_FACE_FACECODE                                               :{BLACK}Kód tváře hráče
+STR_FACE_FACECODE                                               :{BLACK}Kód tváře prezidenta
 STR_FACE_FACECODE_TOOLTIP                                       :{BLACK}Zobrazit a/nebo nastavit číslo tváře prezidenta
 STR_FACE_FACECODE_CAPTION                                       :{WHITE}Zobrazit nebo nastavit kód tváře prezidenta
 STR_FACE_FACECODE_SET                                           :Nová tvář prezidenta byla nastavena
@@ -3246,7 +3246,7 @@ STR_FOUND_TOWN_INITIAL_SIZE_SMALL_BUTTON                        :{BLACK}Malé
 STR_FOUND_TOWN_INITIAL_SIZE_MEDIUM_BUTTON                       :{BLACK}Středni
 STR_FOUND_TOWN_INITIAL_SIZE_LARGE_BUTTON                        :{BLACK}Velké
 STR_FOUND_TOWN_SIZE_RANDOM                                      :{BLACK}Náhodná
-STR_FOUND_TOWN_INITIAL_SIZE_TOOLTIP                             :{BLACK}Zvolte velikost města
+STR_FOUND_TOWN_INITIAL_SIZE_TOOLTIP                             :{BLACK}Zvol velikost města
 STR_FOUND_TOWN_CITY                                             :{BLACK}Velkoměsto
 STR_FOUND_TOWN_CITY_TOOLTIP                                     :{BLACK}Velkoměsta rostou rychleji než běžná města. V závislosti na nastavení jsou při založení větší
 
@@ -3257,7 +3257,7 @@ STR_FOUND_TOWN_EXPAND_ROADS                                     :Silnice
 STR_FOUND_TOWN_EXPAND_ROADS_TOOLTIP                             :Rozšířit silnice měst
 
 STR_FOUND_TOWN_ROAD_LAYOUT                                      :{YELLOW}Silniční síť města:
-STR_FOUND_TOWN_SELECT_LAYOUT_TOOLTIP                            :{BLACK}Zvolte rozvržení silniční sítě v tomto městě
+STR_FOUND_TOWN_SELECT_LAYOUT_TOOLTIP                            :{BLACK}Zvol rozložení silniční sítě v tomto městě
 STR_FOUND_TOWN_SELECT_LAYOUT_ORIGINAL                           :{BLACK}Původní
 STR_FOUND_TOWN_SELECT_LAYOUT_BETTER_ROADS                       :{BLACK}Lepší silnice
 STR_FOUND_TOWN_SELECT_LAYOUT_2X2_GRID                           :{BLACK}Mřížka 2x2
@@ -4473,9 +4473,9 @@ STR_DEPOT_VEHICLE_TOOLTIP_CHAIN                                 :{BLACK}{NUM} vo
 STR_DEPOT_VEHICLE_TOOLTIP_CARGO                                 :{}{CARGO_LONG} ({CARGO_SHORT})
 
 ###length VEHICLE_TYPES
-STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Vlaky - přetáhněte vozidlo levým tlačítkem myši pro přidání/odebrání z vlaku, klikněte pravým tlačítkem pro zobrazení informací. Při stisknutí Ctrl+Kliku aplikujte tuto funkci na následující řetězec. Podrž Ctrl+Shift pro překrytí druhu nákladu
+STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Vlaky - přetáhni vozidlo levým tlačítkem myši pro přidání/odebrání z vlaku, klikni pravým tlačítkem pro zobrazení informací. Podrž Ctrl pro aplikování této funkce na následující řetězec. Podrž Ctrl+Shift pro překrytí druhu nákladu
 STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Vozidla - klikni pravým na vozidlo pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
-STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Lodě - klepni pravým naloď pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
+STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Lodě - klikni pravým na loď pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
 STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Letadlo - klepni pravým na letadlo pro informace. Podrž Ctrl+Shift pro překrytí druhu nákladu
 
 ###length VEHICLE_TYPES
@@ -4624,7 +4624,7 @@ STR_REPLACE_ROADTYPE_TOOLTIP                                    :{BLACK}Vyber ty
 ###next-name-looks-similar
 
 STR_REPLACE_REPLACE_INFO_TAB_TOOLTIP                            :{BLACK}Tady je zobrazeno, za jakou lokomotivu se ta v levém seznamu vyměňuje
-STR_REPLACE_RAIL_VEHICLES                                       :Železniční lokomotivy
+STR_REPLACE_RAIL_VEHICLES                                       :Železniční vozidla
 STR_REPLACE_ELRAIL_VEHICLES                                     :Elektrické lokomotivy
 STR_REPLACE_MONORAIL_VEHICLES                                   :Lokomotivy pro monorail
 STR_REPLACE_MAGLEV_VEHICLES                                     :Lokomotivy Maglev
@@ -4801,7 +4801,7 @@ STR_REFIT_NEW_CAPACITY_COST_OF_REFIT                            :{BLACK}Nová ka
 STR_REFIT_NEW_CAPACITY_INCOME_FROM_REFIT                        :{BLACK}Nová kapacita: {GOLD}{CARGO_LONG}{}{BLACK}Příjem za přestavbu: {GREEN}{CURRENCY_LONG}
 STR_REFIT_NEW_CAPACITY_COST_OF_AIRCRAFT_REFIT                   :{BLACK}Nová kapacita: {GOLD}{CARGO_LONG}, {GOLD}{CARGO_LONG}{}{BLACK}Cena přestavby: {RED}{CURRENCY_LONG}
 STR_REFIT_NEW_CAPACITY_INCOME_FROM_AIRCRAFT_REFIT               :{BLACK}Nová kapacita: {GOLD}{CARGO_LONG}, {GOLD}{CARGO_LONG}{}{BLACK}Výnos z přestavby: {GREEN}{CURRENCY_LONG}
-STR_REFIT_SELECT_VEHICLES_TOOLTIP                               :{BLACK}Vyberte vozidla k přestavbě. Klepněte a přetáhněte myší pro výběr více vozidel. Klikněte na prázdné místo pro výběr celého vozidla. Při stisknutí Ctrl+Kliku vyberte vozidlo a následující řetězec
+STR_REFIT_SELECT_VEHICLES_TOOLTIP                               :{BLACK}Vyberte vozidla k přestavbě. Klikni a přetáhni myší pro výběr více vozidel. Klikni na prázdné místo pro výběr celého vozidla. Při stisknutí Ctrl+Kliku vyberte vozidlo a následující řetězec
 
 ###length VEHICLE_TYPES
 STR_REFIT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Zvolit typ nákladu, na který vlak přestavět
@@ -5239,7 +5239,7 @@ STR_ERROR_MESSAGE_CAPTION_OTHER_COMPANY                         :{YELLOW}Zpráva
 
 # Generic construction errors
 STR_ERROR_OFF_EDGE_OF_MAP                                       :mimo okraj mapy
-STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :moc blízko k okraji mapy
+STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :příliš blízko k okraji mapy
 STR_ERROR_NOT_ENOUGH_CASH_REQUIRES_CURRENCY                     :Nedostatek peněz - je potřeba {CURRENCY_LONG}
 STR_ERROR_FLAT_LAND_REQUIRED                                    :je potřeba plochá země
 STR_ERROR_LAND_SLOPED_IN_WRONG_DIRECTION                        :země skloněna nesprávným směrem
@@ -5252,7 +5252,7 @@ STR_ERROR_ALREADY_BUILT                                         :již vystavěno
 STR_ERROR_OWNED_BY                                              :vlastněno {STRING}
 STR_ERROR_AREA_IS_OWNED_BY_ANOTHER                              :území je vlastněno jinou společností
 STR_ERROR_TERRAFORM_LIMIT_REACHED                               :dosažen limit pro úpravy terénu
-STR_ERROR_CLEARING_LIMIT_REACHED                                :dosažen limit pro čištění dláždic
+STR_ERROR_CLEARING_LIMIT_REACHED                                :dosažen limit pro čištění dlaždic
 STR_ERROR_TREE_PLANT_LIMIT_REACHED                              :bylo disaženo limitů výsadby stromů
 STR_ERROR_NAME_MUST_BE_UNIQUE                                   :jméno musí být jedinečné
 STR_ERROR_GENERIC_OBJECT_IN_THE_WAY                             :v cestě stojí {STRING}
@@ -5297,7 +5297,7 @@ STR_ERROR_CAN_T_EXPAND_TOWN                                     :Město nemůže
 STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN                             :příliš blízko k jinému městu
 STR_ERROR_TOO_MANY_TOWNS                                        :příliš mnoho měst
 STR_ERROR_NO_SPACE_FOR_TOWN                                     :na mapě už není místo
-STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :silnice je v rekonstrukci
+STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :probíhá rekonstrukce silnice
 STR_ERROR_TOWN_CAN_T_DELETE                                     :Město nelze smazat...{}{}Některá stanice nebo depo na toto město odkazuje, nebo nelze odstranit dlaždici vlastněnou městem.
 STR_ERROR_STATUE_NO_SUITABLE_PLACE                              :v tomto městě není žádné místo vhodné pro umístění sochy
 STR_ERROR_CAN_T_BUILD_HOUSE                                     :Zde nelze postavit dům...
@@ -5348,7 +5348,7 @@ STR_ERROR_TOO_CLOSE_TO_ANOTHER_DOCK                             :příliš blíz
 STR_ERROR_TOO_CLOSE_TO_ANOTHER_AIRPORT                          :příliš blízko k jinému letišti
 STR_ERROR_CAN_T_RENAME_STATION                                  :Nelze přejmenovat stanici...
 STR_ERROR_CAN_T_MOVE_STATION_NAME                               :Nelze přesunout značku stanice...
-STR_ERROR_DRIVE_THROUGH_ON_TOWN_ROAD                            :silnice vlastněná obcí
+STR_ERROR_DRIVE_THROUGH_ON_TOWN_ROAD                            :silnice je vlastněná obcí
 STR_ERROR_DRIVE_THROUGH_DIRECTION                               :silnice je otočena nesprávným směrem
 STR_ERROR_DRIVE_THROUGH_CORNER                                  :průjezdné zastávky se nemohou necházet v zatáčce
 STR_ERROR_DRIVE_THROUGH_JUNCTION                                :průjezdné zastávky se nemohou nacházet na křižovatce
@@ -5363,12 +5363,12 @@ STR_ERROR_CAN_T_REMOVE_CARGO_TRAM_STATION                       :Nelze odstranit
 STR_ERROR_MUST_REMOVE_ROAD_STOP_FIRST                           :je nutné nejprve odstranit konec silnice
 STR_ERROR_THERE_IS_NO_STATION                                   :není zde žádná stanice
 
-STR_ERROR_MUST_DEMOLISH_RAILROAD                                :je nutné nejprve zničit stanici
+STR_ERROR_MUST_DEMOLISH_RAILROAD                                :je nutné nejprve odstranit stanici
 STR_ERROR_MUST_DEMOLISH_BUS_STATION_FIRST                       :je nutné nejprve odstranit autobusovou zastávku
 STR_ERROR_MUST_DEMOLISH_TRUCK_STATION_FIRST                     :je nutné nejprve zničit nákladovou rampu
 STR_ERROR_MUST_DEMOLISH_PASSENGER_TRAM_STATION_FIRST            :Je nutné nejdříve zbourat tramvajovou zastávku
 STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :je nutné nejprve odstranit nákladní tramvajovou stanici
-STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :je nutné nejprve zničit dok
+STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :je nutné nejprve odstranit dok
 STR_ERROR_MUST_DEMOLISH_AIRPORT_FIRST                           :je nutné nejprve zničit letiště
 
 # Waypoint related errors
@@ -5431,7 +5431,7 @@ STR_ERROR_AUTOREPLACE_INCOMPATIBLE_REFIT                        :Nové vozidlo n
 
 # Rail construction errors
 STR_ERROR_IMPOSSIBLE_TRACK_COMBINATION                          :nemožná kombinace kolejí
-STR_ERROR_MUST_REMOVE_SIGNALS_FIRST                             :{WHITE}Je nutné nejprve odstranit návěstidlo
+STR_ERROR_MUST_REMOVE_SIGNALS_FIRST                             :je nutné nejprve odstranit návěstidlo
 STR_ERROR_NO_SUITABLE_RAILROAD_TRACK                            :žádné použitelné koleje
 STR_ERROR_MUST_REMOVE_RAILROAD_TRACK                            :Je nutné nejprve odstranit koleje
 STR_ERROR_CROSSING_ON_ONEWAY_ROAD                               :silnice je jednosměrná nebo zablokovaná
@@ -5528,10 +5528,10 @@ STR_ERROR_BUILD_OBJECT_LIMIT_REACHED                            :byl dosažen li
 
 # Group related errors
 STR_ERROR_GROUP_CAN_T_CREATE                                    :Nelze vytvořit skupinu…
-STR_ERROR_GROUP_CAN_T_DELETE                                    :Nelze vymazat skupinu…
+STR_ERROR_GROUP_CAN_T_DELETE                                    :Nelze smazat skupinu…
 STR_ERROR_GROUP_CAN_T_RENAME                                    :Nelze přejmenovat skupinu...
 STR_ERROR_GROUP_CAN_T_SET_PARENT                                :Nelze nastavit nadřazenou skupinu
-STR_ERROR_GROUP_CAN_T_SET_PARENT_RECURSION                      :skupina nemůže patřit do skupiny, která patří pod ní
+STR_ERROR_GROUP_CAN_T_SET_PARENT_RECURSION                      :skupina nemůže být členem svého potomka
 STR_ERROR_GROUP_CAN_T_REMOVE_ALL_VEHICLES                       :Nelze odstranit všechna vozidla ze skupiny…
 STR_ERROR_GROUP_CAN_T_ADD_VEHICLE                               :Nelze přidat vozidlo do skupiny…
 STR_ERROR_GROUP_CAN_T_ADD_SHARED_VEHICLE                        :Nelze přidat sdílená vozidla do skupiny…
@@ -5611,7 +5611,7 @@ STR_ERROR_VEHICLE_IS_DESTROYED                                  :vozidlo bylo zn
 
 STR_ERROR_CAN_T_CLONE_VEHICLE_LIST                              :všechna vozidla nejsou stajná
 
-STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :Žádná vozidla nejsou dostupná
+STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :Nejsou dostupná žádná vozidla
 STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL_EXPLANATION              :Zmeň nastavení NewGRF
 STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :Zatím nejsou dostupná žádná vozidla
 STR_ERROR_NO_VEHICLES_AVAILABLE_YET_EXPLANATION                 :Začni hrát po {DATE_SHORT} nebo použij NewGRF, které zajistí dřívější vozidla
@@ -5656,21 +5656,21 @@ STR_ERROR_NO_RAIL_STATION                                       :Není zde žád
 STR_ERROR_NO_BUS_STATION                                        :Není zde žádná autobusová zastávka
 STR_ERROR_NO_TRUCK_STATION                                      :Není zde žádná nákladní rampa
 STR_ERROR_NO_DOCK                                               :Není zde žádný přístav
-STR_ERROR_NO_AIRPORT                                            :Zde není žádné letiště
+STR_ERROR_NO_AIRPORT                                            :Není zde žádné letiště
 STR_ERROR_NO_STOP_COMPATIBLE_ROAD_TYPE                          :Nejsou zde žádné zastávky kompatibilní s tímto druhem silnice
 STR_ERROR_NO_STOP_COMPATIBLE_TRAM_TYPE                          :Zde není žádná zastávka kompatibilní s tímto typem tramvaje
 STR_ERROR_NO_STOP_ARTICULATED_VEHICLE                           :Nejsou zde žádné stanice vhodné pro kloubové silniční vozidla.{}Kloubové silniční vozidla vyžadují průjezdnou zastávku.
 STR_ERROR_AIRPORT_NO_PLANES                                     :Toto letadlo nemůže přistát na tomto letišti
 STR_ERROR_AIRPORT_NO_HELICOPTERS                                :Tato helikoptéra nemůže přistát na tomto letišti
-STR_ERROR_NO_RAIL_WAYPOINT                                      :Zde není žádné směrování
-STR_ERROR_NO_ROAD_WAYPOINT                                      :Zde není žádné silniční směrování
-STR_ERROR_NO_BUOY                                               :Zde není žádná bójka
+STR_ERROR_NO_RAIL_WAYPOINT                                      :Není zde žádné směrování
+STR_ERROR_NO_ROAD_WAYPOINT                                      :Není zde žádné silniční směrování
+STR_ERROR_NO_BUOY                                               :Není zde žádná bójka
 
 # Timetable related errors
 STR_ERROR_CAN_T_TIMETABLE_VEHICLE                               :Tomuto vozidlu nejde nastavit jízdní řád...
 STR_ERROR_TIMETABLE_ONLY_WAIT_AT_STATIONS                       :vozidla mohou čekat jen ve stanicích
 STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :toto vozidlo v této stanici nezastavuje
-STR_ERROR_TIMETABLE_INCOMPLETE                                  :jízdní řád je neúplný
+STR_ERROR_TIMETABLE_INCOMPLETE                                  :jízdní řád je nekompletní
 STR_ERROR_TIMETABLE_NOT_STARTED                                 :jízdní řád ještě nezačal
 
 # Sign related errors

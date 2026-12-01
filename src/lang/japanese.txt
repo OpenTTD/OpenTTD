@@ -5317,93 +5317,104 @@ STR_ERROR_AUTOREPLACE_INCOMPATIBLE_CARGO                        :新しい輸送
 STR_ERROR_AUTOREPLACE_INCOMPATIBLE_REFIT                        :新しい輸送機器は指令{NUM}において改造することができません
 
 # Rail construction errors
-STR_ERROR_IMPOSSIBLE_TRACK_COMBINATION                          :{WHITE}不可能な線路の組み合わせです
-STR_ERROR_MUST_REMOVE_SIGNALS_FIRST                             :{WHITE}先に信号を撤去しなければなりません
-STR_ERROR_NO_SUITABLE_RAILROAD_TRACK                            :{WHITE}適当な線路がありません
-STR_ERROR_MUST_REMOVE_RAILROAD_TRACK                            :{WHITE}先に線路を撤去しなければなりません
-STR_ERROR_CROSSING_ON_ONEWAY_ROAD                               :{WHITE}道路は一方通行または進入禁止です
-STR_ERROR_CROSSING_DISALLOWED_RAIL                              :{WHITE}このレール種別との平面交差はできません
-STR_ERROR_CROSSING_DISALLOWED_ROAD                              :{WHITE}この道路では踏切は作れません
-STR_ERROR_CAN_T_BUILD_SIGNALS_HERE                              :{WHITE}ここには信号を設置できません
-STR_ERROR_CAN_T_BUILD_RAILROAD_TRACK                            :{WHITE}ここには線路を敷設できません
-STR_ERROR_CAN_T_REMOVE_RAILROAD_TRACK                           :{WHITE}ここから線路を撤去できません
-STR_ERROR_CAN_T_REMOVE_SIGNALS_FROM                             :{WHITE}ここから信号を撤去できません
-STR_ERROR_SIGNAL_CAN_T_CONVERT_SIGNALS_HERE                     :{WHITE}この信号を交換できません
-STR_ERROR_THERE_IS_NO_RAILROAD_TRACK                            :{WHITE}線路がありません
-STR_ERROR_THERE_ARE_NO_SIGNALS                                  :{WHITE}信号がありません
+STR_ERROR_IMPOSSIBLE_TRACK_COMBINATION                          :不可能な線路の組み合わせです
+STR_ERROR_MUST_REMOVE_SIGNALS_FIRST                             :先に信号を撤去しなければなりません
+STR_ERROR_NO_SUITABLE_RAILROAD_TRACK                            :適当な線路がありません
+STR_ERROR_MUST_REMOVE_RAILROAD_TRACK                            :先に線路を撤去しなければなりません
+STR_ERROR_CROSSING_ON_ONEWAY_ROAD                               :道路は一方通行または進入禁止です
+STR_ERROR_CROSSING_DISALLOWED_RAIL                              :この種類の線路には踏切を設置できません
+STR_ERROR_CROSSING_DISALLOWED_ROAD                              :この種類の道路には踏切を設置できません
+STR_ERROR_CAN_T_BUILD_SIGNALS_HERE                              :ここには信号を設置できません
+STR_ERROR_CAN_T_BUILD_RAILROAD_TRACK                            :ここには線路を敷設できません
+STR_ERROR_CAN_T_REMOVE_RAILROAD_TRACK                           :ここから線路を撤去できません
+STR_ERROR_CAN_T_REMOVE_SIGNALS_FROM                             :ここから信号を撤去できません
+STR_ERROR_SIGNAL_CAN_T_CONVERT_SIGNALS_HERE                     :この信号を交換できません
+STR_ERROR_THERE_IS_NO_RAILROAD_TRACK                            :線路がありません
+STR_ERROR_THERE_ARE_NO_SIGNALS                                  :信号がありません
 
-STR_ERROR_CAN_T_CONVERT_RAIL                                    :{WHITE}この線路の種類を変更できません
+STR_ERROR_CAN_T_CONVERT_RAIL                                    :この線路の種類を変更できません
 
 # Road construction errors
-STR_ERROR_MUST_REMOVE_ROAD_FIRST                                :{WHITE}先に道路を撤去しなければなりません
-STR_ERROR_ONEWAY_ROADS_CAN_T_HAVE_JUNCTION                      :{WHITE}一方通行路は交差できません
-STR_ERROR_CAN_T_BUILD_ROAD_HERE                                 :{WHITE}ここには道路を敷設できません
-STR_ERROR_CAN_T_BUILD_TRAMWAY_HERE                              :{WHITE}ここには軌道を敷設できません
-STR_ERROR_CAN_T_REMOVE_ROAD_FROM                                :{WHITE}ここから道路を撤去できません
-STR_ERROR_CAN_T_REMOVE_TRAMWAY_FROM                             :{WHITE}ここから軌道を撤去できません
-STR_ERROR_THERE_IS_NO_ROAD                                      :{WHITE}道路がありません
-STR_ERROR_THERE_IS_NO_TRAMWAY                                   :{WHITE}軌道がありません
-STR_ERROR_CAN_T_CONVERT_ROAD                                    :{WHITE}この道路の種類は変更できません
-STR_ERROR_CAN_T_CONVERT_TRAMWAY                                 :{WHITE}ここで路面電車の種類を変更できません...
-STR_ERROR_NO_SUITABLE_ROAD                                      :{WHITE}適当な道路がありません
-STR_ERROR_NO_SUITABLE_TRAMWAY                                   :{WHITE}有効な路面電車がありません
+STR_ERROR_MUST_REMOVE_ROAD_FIRST                                :先に道路を撤去しなければなりません
+STR_ERROR_ONEWAY_ROADS_CAN_T_HAVE_JUNCTION                      :一方通行路は交差できません
+STR_ERROR_CAN_T_BUILD_ROAD_HERE                                 :ここには道路を敷設できません
+STR_ERROR_CAN_T_BUILD_TRAMWAY_HERE                              :ここには軌道を敷設できません
+STR_ERROR_CAN_T_REMOVE_ROAD_FROM                                :ここから道路を撤去できません
+STR_ERROR_CAN_T_REMOVE_TRAMWAY_FROM                             :ここから軌道を撤去できません
+STR_ERROR_THERE_IS_NO_ROAD                                      :道路がありません
+STR_ERROR_THERE_IS_NO_TRAMWAY                                   :軌道がありません
+STR_ERROR_CAN_T_CONVERT_ROAD                                    :この道路の種類を変更できません
+STR_ERROR_CAN_T_CONVERT_TRAMWAY                                 :この軌道の種類を変更できません
+STR_ERROR_NO_SUITABLE_ROAD                                      :適当な道路がありません
+STR_ERROR_NO_SUITABLE_TRAMWAY                                   :適当な軌道がありません
 
 # Waterway construction errors
-STR_ERROR_CAN_T_BUILD_CANALS                                    :{WHITE}ここには運河を建設できません
-STR_ERROR_CAN_T_BUILD_LOCKS                                     :{WHITE}ここには水門を建設できません
-STR_ERROR_CAN_T_PLACE_RIVERS                                    :{WHITE}ここには川を設置できません
-STR_ERROR_MUST_BE_BUILT_ON_WATER                                :{WHITE}水上に建設しなければなりません
-STR_ERROR_CAN_T_BUILD_ON_WATER                                  :{WHITE}水上には建設できません
-STR_ERROR_CAN_T_BUILD_ON_SEA                                    :{WHITE}海上には建設できません
-STR_ERROR_CAN_T_BUILD_ON_CANAL                                  :{WHITE}運河上には建設できません
-STR_ERROR_CAN_T_BUILD_ON_RIVER                                  :{WHITE}河川上には建設できません
-STR_ERROR_MUST_DEMOLISH_CANAL_FIRST                             :{WHITE}先に運河を撤去しなければなりません
-STR_ERROR_CAN_T_BUILD_AQUEDUCT_HERE                             :{WHITE}ここには水路橋を建設できません
+STR_ERROR_CAN_T_BUILD_CANALS                                    :ここには運河を建設できません
+STR_ERROR_CAN_T_BUILD_LOCKS                                     :ここには水門を建設できません
+STR_ERROR_CAN_T_PLACE_RIVERS                                    :ここには川を設置できません
+STR_ERROR_MUST_BE_BUILT_ON_WATER                                :水上に建設しなければなりません
+STR_ERROR_CAN_T_BUILD_ON_WATER                                  :水上には建設できません
+STR_ERROR_CAN_T_BUILD_ON_SEA                                    :海上には建設できません
+STR_ERROR_CAN_T_BUILD_ON_CANAL                                  :運河上には建設できません
+STR_ERROR_CAN_T_BUILD_ON_RIVER                                  :河川上には建設できません
+STR_ERROR_MUST_DEMOLISH_CANAL_FIRST                             :先に運河を撤去しなければなりません
+STR_ERROR_CAN_T_BUILD_AQUEDUCT_HERE                             :ここには水路橋を建設できません
 
 # Tree related errors
-STR_ERROR_TREE_ALREADY_HERE                                     :{WHITE}既に木が生えています
-STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE                      :{WHITE}この樹種はこの地形に植林できまん
-STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :{WHITE}ここには植林できません
+STR_ERROR_TREE_ALREADY_HERE                                     :既に木が生えています
+STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE                      :この樹類はこの地形には植林できません
+STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :ここには植林できません
 
 # Bridge related errors
-STR_ERROR_CAN_T_BUILD_BRIDGE_HERE                               :{WHITE}ここには橋を建設できません
-STR_ERROR_MUST_DEMOLISH_BRIDGE_FIRST                            :{WHITE}先に橋を撤去しなければなりません
-STR_ERROR_CAN_T_START_AND_END_ON                                :{WHITE}開始点と終了点が同じです
-STR_ERROR_BRIDGEHEADS_NOT_SAME_HEIGHT                           :{WHITE}橋端が同じ高さではありません
-STR_ERROR_BRIDGE_TOO_LOW_FOR_TERRAIN                            :{WHITE}橋が低く、途中の起伏を越えられません
-STR_ERROR_BRIDGE_TOO_HIGH_FOR_TERRAIN                           :{WHITE}橋が地面から高すぎます
-STR_ERROR_START_AND_END_MUST_BE_IN                              :{WHITE}橋は直線である必要があります
-STR_ERROR_ENDS_OF_BRIDGE_MUST_BOTH                              :{WHITE}橋の先端は両方地面である必要があります
-STR_ERROR_BRIDGE_TOO_LONG                                       :{WHITE}橋が長すぎます
-STR_ERROR_BRIDGE_THROUGH_MAP_BORDER                             :{WHITE}橋の反対端がマップ外です
+STR_ERROR_CAN_T_BUILD_BRIDGE_HERE                               :ここには橋を建設できません
+STR_ERROR_MUST_DEMOLISH_BRIDGE_FIRST                            :先に橋を撤去しなければなりません
+STR_ERROR_CAN_T_START_AND_END_ON                                :開始点と終了点が同じです
+STR_ERROR_BRIDGEHEADS_NOT_SAME_HEIGHT                           :橋端が同じ高さではありません
+STR_ERROR_BRIDGE_TOO_LOW_FOR_TERRAIN                            :橋が低く、途中の起伏を越えられません
+STR_ERROR_BRIDGE_TOO_HIGH_FOR_TERRAIN                           :橋が地面から高すぎます
+STR_ERROR_START_AND_END_MUST_BE_IN                              :橋は直線である必要があります
+STR_ERROR_ENDS_OF_BRIDGE_MUST_BOTH                              :橋の両端は陸上である必要があります
+STR_ERROR_BRIDGE_TOO_LONG                                       :橋が長すぎます
+STR_ERROR_BRIDGE_THROUGH_MAP_BORDER                             :橋の反対端がマップ外です
+STR_ERROR_BRIDGE_TOO_LOW_FOR_STATION                            :橋が低すぎます。鉄道駅に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_ROADSTOP                           :橋が低すぎます。バス停に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_DOCK                               :橋が低すぎます。埠頭に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_BUOY                               :橋が低すぎます。ブイに対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_RAIL_WAYPOINT                      :橋が低すぎます。中継駅に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_ROAD_WAYPOINT                      :橋が低すぎます。中継点に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_LOCK                               :橋が低すぎます。水門に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_TRAIN_DEPOT                        :橋が低すぎます。列車庫に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_ROADVEH_DEPOT                      :橋が低すぎます。車庫に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_SHIP_DEPOT                         :橋が低すぎます。造船所に対して高さが {HEIGHT}不足しています
+STR_ERROR_BRIDGE_TOO_LOW_FOR_OBJECT                             :橋が低すぎます。オブジェクトに対して高さが {HEIGHT}不足しています
 
 # Tunnel related errors
-STR_ERROR_CAN_T_BUILD_TUNNEL_HERE                               :{WHITE}ここにはトンネルを建設できません
-STR_ERROR_SITE_UNSUITABLE_FOR_TUNNEL                            :{WHITE}斜面がトンネルの入り口に不適当です
-STR_ERROR_MUST_DEMOLISH_TUNNEL_FIRST                            :{WHITE}先にトンネルを撤去しなければなりません
-STR_ERROR_ANOTHER_TUNNEL_IN_THE_WAY                             :{WHITE}他のトンネルが既にあります
-STR_ERROR_TUNNEL_THROUGH_MAP_BORDER                             :{WHITE}トンネル出口がマップ外です
-STR_ERROR_UNABLE_TO_EXCAVATE_LAND                               :{WHITE}トンネル出口を掘削できません
-STR_ERROR_TUNNEL_TOO_LONG                                       :{WHITE}トンネルが長すぎます
+STR_ERROR_CAN_T_BUILD_TUNNEL_HERE                               :ここにはトンネルを建設できません
+STR_ERROR_SITE_UNSUITABLE_FOR_TUNNEL                            :斜面がトンネルの入り口に不適当です
+STR_ERROR_MUST_DEMOLISH_TUNNEL_FIRST                            :先にトンネルを撤去しなければなりません
+STR_ERROR_ANOTHER_TUNNEL_IN_THE_WAY                             :他のトンネルが既にあります
+STR_ERROR_TUNNEL_THROUGH_MAP_BORDER                             :トンネル出口がマップ外です
+STR_ERROR_UNABLE_TO_EXCAVATE_LAND                               :トンネル出口を掘削できません
+STR_ERROR_TUNNEL_TOO_LONG                                       :トンネルが長すぎます
 
 # Object related errors
-STR_ERROR_TOO_MANY_OBJECTS                                      :{WHITE}オブジェクトが多すぎます
-STR_ERROR_CAN_T_BUILD_OBJECT                                    :{WHITE}オブジェクトを設置できません
-STR_ERROR_OBJECT_IN_THE_WAY                                     :{WHITE}灯台/電波塔があります
-STR_ERROR_COMPANY_HEADQUARTERS_IN                               :{WHITE}本社ビルがあります
-STR_ERROR_CAN_T_PURCHASE_THIS_LAND                              :{WHITE}この土地を購入できません
-STR_ERROR_YOU_ALREADY_OWN_IT                                    :{WHITE}すでに所有しています!
-STR_ERROR_BUILD_OBJECT_LIMIT_REACHED                            :{WHITE}…建設上限に達しています
+STR_ERROR_TOO_MANY_OBJECTS                                      :オブジェクトが多すぎます
+STR_ERROR_CAN_T_BUILD_OBJECT                                    :オブジェクトを設置できません
+STR_ERROR_OBJECT_IN_THE_WAY                                     :オブジェクトがあります
+STR_ERROR_COMPANY_HEADQUARTERS_IN                               :本社ビルがあります
+STR_ERROR_CAN_T_PURCHASE_THIS_LAND                              :この土地を購入できません
+STR_ERROR_YOU_ALREADY_OWN_IT                                    :すでに所有しています!
+STR_ERROR_BUILD_OBJECT_LIMIT_REACHED                            :オブジェクトの設置制限に達しました
 
 # Group related errors
-STR_ERROR_GROUP_CAN_T_CREATE                                    :{WHITE}グループを作成できません
-STR_ERROR_GROUP_CAN_T_DELETE                                    :{WHITE}グループを削除できません
-STR_ERROR_GROUP_CAN_T_RENAME                                    :{WHITE}グループ名を変更できません
-STR_ERROR_GROUP_CAN_T_SET_PARENT                                :{WHITE}親グループを設定できません
-STR_ERROR_GROUP_CAN_T_SET_PARENT_RECURSION                      :{WHITE}グループ階層のループは許可されていません
-STR_ERROR_GROUP_CAN_T_REMOVE_ALL_VEHICLES                       :{WHITE}グループ内の全車両を移動できません
-STR_ERROR_GROUP_CAN_T_ADD_VEHICLE                               :{WHITE}この車両をこのグループに追加できません
-STR_ERROR_GROUP_CAN_T_ADD_SHARED_VEHICLE                        :{WHITE}グループに共有車両を追加できません
+STR_ERROR_GROUP_CAN_T_CREATE                                    :グループを作成できません
+STR_ERROR_GROUP_CAN_T_DELETE                                    :グループを削除できません
+STR_ERROR_GROUP_CAN_T_RENAME                                    :グループ名を変更できません
+STR_ERROR_GROUP_CAN_T_SET_PARENT                                :親グループを設定できません
+STR_ERROR_GROUP_CAN_T_SET_PARENT_RECURSION                      :グループ階層のループは許可されていません
+STR_ERROR_GROUP_CAN_T_REMOVE_ALL_VEHICLES                       :グループの全輸送機器を削除することができません
+STR_ERROR_GROUP_CAN_T_ADD_VEHICLE                               :このグループに輸送機器を追加できません
+STR_ERROR_GROUP_CAN_T_ADD_SHARED_VEHICLE                        :このグループに共有指令の輸送機器を追加できません
 
 # Generic vehicle errors
 
