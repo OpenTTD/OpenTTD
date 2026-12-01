@@ -57,6 +57,7 @@
 
 /* scriptfile handling */
 static uint _script_current_depth; ///< Depth of scripts running (used to abort execution when #ConReturn is encountered).
+static bool ConExec(std::span<std::string_view> argv);
 
 /* Scheduled execution handling. */
 static std::string _scheduled_monthly_script; ///< Script scheduled to execute by the 'schedule' console command (empty if no script is scheduled).
@@ -73,7 +74,8 @@ static const IntervalTimer<TimerGameCalendar> _scheduled_monthly_timer = {{Timer
 	_scheduled_monthly_script.clear();
 
 	IConsolePrint(CC_DEFAULT, "Executing scheduled script file '{}'...", filename);
-	IConsoleCmdExec(fmt::format("exec {}", filename));
+	std::array<std::string_view, 2> args{"exec", filename};
+	ConExec(args);
 }};
 
 /**
