@@ -19,6 +19,7 @@
 #include "game_config.hpp"
 #include "game_instance.hpp"
 #include "game_info.hpp"
+#include "game_text.hpp"
 
 #include "../safeguards.h"
 
@@ -79,6 +80,16 @@
 
 	GSCapabilities used_capabilities{};
 	for (GameID id = 0; id < Game::GetCurrentCountOfInstances(); ++id) used_capabilities.Set(Game::instance[id]->GetAvailableCapabilities());
+
+	ClearGameStrings();
+	for (GameID id = Game::GetCurrentCountOfInstances(); id < _settings_newgame.script_config.game.size(); ++id) {
+		GameConfig *config = GameConfig::GetConfig(id, GameConfig::ScriptSettingSource::ForceCurrentGame);
+		GameInfo *info = config->GetInfo();
+		if (info == nullptr) break;
+		Game::info = info;
+		LoadGameTranslations();
+	}
+	CompileGameStrings();
 
 	for (GameID id = Game::GetCurrentCountOfInstances(); id < _settings_newgame.script_config.game.size(); ++id) {
 		GameConfig *config = GameConfig::GetConfig(id, GameConfig::ScriptSettingSource::ForceCurrentGame);
