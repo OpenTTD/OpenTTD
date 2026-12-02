@@ -304,7 +304,7 @@ std::string_view VideoDriver_Win32D3D11::InitD3D()
 		.Format = DXGI_FORMAT_B8G8R8A8_UNORM,
 		.Usage = D3D11_USAGE_DEFAULT,
 		.BindFlags = D3D11_BIND_SHADER_RESOURCE,
-		.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE,
+		.CPUAccessFlags = 0,
 		.MiscFlags = 0
 	};
 
