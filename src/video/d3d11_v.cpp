@@ -739,7 +739,7 @@ void VideoDriver_Win32D3D11::Paint()
 			.back = 1
 		};
 
-		device_ctx->UpdateSubresource(pal_texture.Get(), 0, &box, local_palette.palette + local_palette.first_dirty, 256, 0);
+		device_ctx->UpdateSubresource(pal_texture.Get(), 0, &box, local_palette.palette + local_palette.first_dirty, sizeof(local_palette.palette), 0);
 
 		if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
 			blitter->PaletteAnimate(local_palette);
