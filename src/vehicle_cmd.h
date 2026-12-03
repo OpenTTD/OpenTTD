@@ -44,21 +44,4 @@ DEF_CMD_TRAIT(Commands::DepotMassAutoreplace, CmdDepotMassAutoReplace, {}, Comma
 void CcBuildPrimaryVehicle(Commands, const CommandCost &result, VehicleID new_veh_id, uint, uint16_t, CargoArray);
 void CcStartStopVehicle(Commands, const CommandCost &result, VehicleID veh_id, bool);
 
-template <typename Tcont, typename Titer>
-inline EndianBufferWriter<Tcont, Titer> &operator <<(EndianBufferWriter<Tcont, Titer> &buffer, const CargoArray &cargo_array)
-{
-	for (const uint &amt : cargo_array) {
-		buffer << amt;
-	}
-	return buffer;
-}
-
-inline EndianBufferReader &operator >>(EndianBufferReader &buffer, CargoArray &cargo_array)
-{
-	for (uint &amt : cargo_array) {
-		buffer >> amt;
-	}
-	return buffer;
-}
-
 #endif /* VEHICLE_CMD_H */
