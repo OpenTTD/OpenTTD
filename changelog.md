@@ -1,5 +1,15 @@
 ## 16.x
 
+### 16.0-RC3 (2026-12-08)
+
+- Fix #16257: Update OpenTTD TTF fonts to v0.9.2 (#16258)
+- Fix #16248: [Script] Handle ScriptCompany::COMPANY_SPECTATOR in ScriptCompany::ResolveCompanyID (#16249)
+- Fix: [D3D11] Some colours were rendered as black (#16247)
+- Fix: Incorrect tooltip for town cargo scale selection (#16238)
+- Fix: [Windows] Ensure screen resolution is restored correctly when quiting OpenTTD in fullscreen mode (#16237)
+- Fix: Handle spaces in scheduled script filenames (#16236)
+- Fix: Ignore files with non digit characters between prefix and extension when numbering autosaves (#16207)
+
 ### 16.0-RC2 (2026-11-30)
 
 - Feature: D3D11 video driver (#16007⁠, #16136, #16188, #16229)
