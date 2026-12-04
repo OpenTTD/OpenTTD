@@ -45,6 +45,8 @@
 
 /* static */ ScriptCompany::CompanyID ScriptCompany::ResolveCompanyID(ScriptCompany::CompanyID company)
 {
+	if (company == ScriptCompany::COMPANY_SPECTATOR) return ScriptCompany::COMPANY_INVALID;
+
 	if (company == ScriptCompany::COMPANY_SELF) {
 		if (!::Company::IsValidID(_current_company)) return ScriptCompany::COMPANY_INVALID;
 		return ScriptCompany::ToScriptCompanyID(_current_company);
