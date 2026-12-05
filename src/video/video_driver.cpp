@@ -157,9 +157,9 @@ void VideoDriver::Tick()
 		}
 
 		this->CheckPaletteAnim();
-		this->Paint();
-
 		this->UnlockVideoBuffer();
+
+		this->Paint();
 
 		/* Wait till the first successful drawing tick before marking the driver as operational. */
 		static bool first_draw_tick = true;

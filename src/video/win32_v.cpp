@@ -1040,7 +1040,11 @@ void VideoDriver_Win32Base::MakeDirty(int left, int top, int width, int height)
 void VideoDriver_Win32Base::CheckPaletteAnim()
 {
 	if (!CopyPalette(this->local_palette)) return;
-	this->MakeDirty(0, 0, _screen.width, _screen.height);
+
+	Blitter *blitter = BlitterFactory::GetCurrentBlitter();
+	if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
+		blitter->PaletteAnimate(this->local_palette);
+	}
 }
 
 void VideoDriver_Win32Base::InputLoop()
@@ -1308,6 +1312,14 @@ void VideoDriver_Win32GDI::PaletteChanged(HWND hWnd)
 	if (nChanged != 0) this->MakeDirty(0, 0, _screen.width, _screen.height);
 }
 
+void VideoDriver_Win32GDI::CheckPaletteAnim()
+{
+	VideoDriver_Win32Base::CheckPaletteAnim();
+
+	Blitter *blitter = BlitterFactory::GetCurrentBlitter();
+	if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::VideoBackend) this->MakeDirty(0, 0, _screen.width, _screen.height);
+}
+
 void VideoDriver_Win32GDI::Paint()
 {
 	PerformanceMeasurer framerate(PerformanceElement::Video);
@@ -1317,34 +1329,19 @@ void VideoDriver_Win32GDI::Paint()
 	HDC dc = GetDC(this->main_wnd);
 	HDC dc2 = CreateCompatibleDC(dc);
 
-	HBITMAP old_bmp = (HBITMAP)SelectObject(dc2, this->dib_sect);
-	HPALETTE old_palette = SelectPalette(dc, this->gdi_palette, FALSE);
+	SelectObject(dc2, this->dib_sect);
+	SelectPalette(dc, this->gdi_palette, FALSE);
 
-	if (this->local_palette.count_dirty != 0) {
-		Blitter *blitter = BlitterFactory::GetCurrentBlitter();
-
-		switch (blitter->UsePaletteAnimation()) {
-			case Blitter::PaletteAnimation::VideoBackend:
-				this->UpdatePalette(dc2, this->local_palette.first_dirty, this->local_palette.count_dirty);
-				break;
-
-			case Blitter::PaletteAnimation::Blitter: {
-				blitter->PaletteAnimate(this->local_palette);
-				break;
-			}
-
-			case Blitter::PaletteAnimation::None:
-				break;
-
-			default:
-				NOT_REACHED();
-		}
-		this->local_palette.count_dirty = 0;
+	Blitter *blitter = BlitterFactory::GetCurrentBlitter();
+	if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::VideoBackend) {
+		this->UpdatePalette(dc2, this->local_palette.first_dirty, this->local_palette.count_dirty);
 	}
+	this->local_palette.count_dirty = 0;
 
-	BitBlt(dc, 0, 0, this->width, this->height, dc2, 0, 0, SRCCOPY);
-	SelectPalette(dc, old_palette, TRUE);
-	SelectObject(dc2, old_bmp);
+	BitBlt(dc,
+		this->dirty_rect.left, this->dirty_rect.top,
+		this->dirty_rect.right - this->dirty_rect.left, this->dirty_rect.bottom - this->dirty_rect.top, dc2,
+		this->dirty_rect.left, this->dirty_rect.top, SRCCOPY);
 	DeleteDC(dc2);
 
 	ReleaseDC(this->main_wnd, dc);
@@ -1670,13 +1667,8 @@ void VideoDriver_Win32OpenGL::Paint()
 	PerformanceMeasurer framerate(PerformanceElement::Video);
 
 	if (this->local_palette.count_dirty != 0) {
-		Blitter *blitter = BlitterFactory::GetCurrentBlitter();
-
 		/* Always push a changed palette to OpenGL. */
 		OpenGLBackend::Get()->UpdatePalette(this->local_palette.palette, this->local_palette.first_dirty, this->local_palette.count_dirty);
-		if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
-			blitter->PaletteAnimate(this->local_palette);
-		}
 
 		this->local_palette.count_dirty = 0;
 	}
