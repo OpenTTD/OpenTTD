@@ -665,6 +665,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Vis/skjul graf 
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Levert
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Vis/skjul graf for varer levert til denne byen
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Varehistorikk
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Godtatt
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Vis/skjul graf for varer godtatt av denne stasjonen
+STR_GRAPH_STATION_RANGE_WAITING                                 :Venter
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Vis/skjul graf for varer som venter på denne stasjonen
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Tilførsel
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Vis/skjul graf for varer levert til denne stasjonen
+STR_GRAPH_STATION_RANGE_LOST                                    :Tapt
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Vis/skjul graf for varer tapt på denne stasjonen
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Vis detaljerte prestasjonsmålinger
 
@@ -3947,6 +3956,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Tilførs
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Tilførsel per minutt og lokal vurdering:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Graf
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Vis/skjul graf for stasjonens varehistorikk
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Gruppér etter
 STR_STATION_VIEW_WAITING_STATION                                :Stasjon: Venter på
