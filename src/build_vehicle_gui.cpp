@@ -1107,13 +1107,8 @@ void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_li
 							total_capacity = GetTotalCapacityOfArticulatedParts(item.engine_id);
 							break;
 						case VehicleType::Ship:
+						case VehicleType::Aircraft:
 							total_capacity = e->GetDisplayDefaultCapacity();
-							break;
-						case VehicleType::Aircraft: {
-								uint16_t mail_cap;
-								int aircraft_cap = e->GetDisplayDefaultCapacity(&mail_cap);
-								total_capacity = aircraft_cap + mail_cap;
-							}
 							break;
 						default:
 							NOT_REACHED();
