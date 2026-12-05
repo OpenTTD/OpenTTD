@@ -722,6 +722,7 @@ void VideoDriver_Win32D3D11::Paint()
 	if (this->dxgi_force_resize_buffer) {
 		this->AllocateBackingStore(this->width, this->height, true);
 		MarkWholeScreenDirty();
+		this->ReleaseVideoPointer();
 	}
 
 	if (local_palette.count_dirty != 0) {
