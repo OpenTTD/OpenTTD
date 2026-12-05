@@ -115,6 +115,7 @@ protected:
 	HPALETTE gdi_palette = nullptr; ///< Palette object for 8bpp blitter.
 	void *buffer_bits = nullptr;  ///< Internal rendering buffer.
 
+	void CheckPaletteAnim() override;
 	void Paint() override;
 	void *GetVideoPointer() override { return this->buffer_bits; }
 

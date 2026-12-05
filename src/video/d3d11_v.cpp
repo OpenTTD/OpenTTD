@@ -725,8 +725,6 @@ void VideoDriver_Win32D3D11::Paint()
 	}
 
 	if (local_palette.count_dirty != 0) {
-		Blitter *blitter = BlitterFactory::GetCurrentBlitter();
-
 		/* Always push a changed palette to D3D11. */
 		assert(local_palette.first_dirty + local_palette.count_dirty <= 256);
 
@@ -740,10 +738,6 @@ void VideoDriver_Win32D3D11::Paint()
 		};
 
 		device_ctx->UpdateSubresource(pal_texture.Get(), 0, &box, local_palette.palette + local_palette.first_dirty, sizeof(local_palette.palette), 0);
-
-		if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
-			blitter->PaletteAnimate(local_palette);
-		}
 
 		local_palette.count_dirty = 0;
 	}
