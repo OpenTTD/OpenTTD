@@ -42,6 +42,7 @@ public:
 	void AllocateBackingStore(bool force = false) override;
 
 protected:
+	void CheckPaletteAnim() override;
 	void Paint() override;
 
 	void *GetVideoPointer() override;
