@@ -51,7 +51,7 @@
 
 static ScriptConfig *GetConfig(CompanyID slot)
 {
-	if (slot == OWNER_DEITY) return GameConfig::GetConfig();
+	if (slot >= OWNER_END) return GameConfig::GetConfig(slot.base() - OWNER_END.base());
 	return AIConfig::GetConfig(slot);
 }
 
@@ -75,7 +75,7 @@ struct ScriptListWindow : public Window {
 	ScriptListWindow(WindowDesc &desc, CompanyID slot, bool show_all) : Window(desc),
 		slot(slot), show_all(show_all)
 	{
-		if (this->slot == OWNER_DEITY) {
+		if (this->slot >= OWNER_END) {
 			this->info_list = this->show_all ? Game::GetInfoList() : Game::GetUniqueInfoList();
 		} else {
 			this->info_list = this->show_all ? AI::GetInfoList() : AI::GetUniqueInfoList();
@@ -106,7 +106,7 @@ struct ScriptListWindow : public Window {
 	{
 		if (widget != WID_SCRL_CAPTION) return this->Window::GetWidgetString(widget, stringid);
 
-		return GetString(STR_AI_LIST_CAPTION, (this->slot == OWNER_DEITY) ? STR_AI_LIST_CAPTION_GAMESCRIPT : STR_AI_LIST_CAPTION_AI);
+		return GetString(STR_AI_LIST_CAPTION, (this->slot >= OWNER_END) ? STR_AI_LIST_CAPTION_GAMESCRIPT : STR_AI_LIST_CAPTION_AI);
 	}
 
 	void UpdateWidgetSize(WidgetID widget, Dimension &size, [[maybe_unused]] const Dimension &padding, [[maybe_unused]] Dimension &fill, [[maybe_unused]] Dimension &resize) override
@@ -128,7 +128,7 @@ struct ScriptListWindow : public Window {
 				Rect tr = r.Shrink(WidgetDimensions::scaled.matrix);
 				/* First AI in the list is hardcoded to random */
 				if (this->vscroll->IsVisible(0)) {
-					DrawString(tr, this->slot == OWNER_DEITY ? STR_AI_CONFIG_NONE : STR_AI_CONFIG_RANDOM_AI, this->selected == -1 ? TextColour::White : TextColour::Orange);
+					DrawString(tr, this->slot >= OWNER_END ? STR_AI_CONFIG_NONE : STR_AI_CONFIG_RANDOM_AI, this->selected == -1 ? TextColour::White : TextColour::Orange);
 					tr.top += this->line_height;
 				}
 				int i = 0;
@@ -172,15 +172,23 @@ struct ScriptListWindow : public Window {
 	void ChangeScript()
 	{
 		if (this->selected == -1) {
-			GetConfig(this->slot)->Change(std::nullopt);
+			if (this->slot >= OWNER_END) {
+				/* The selected Game Script is none so we want to remove the entry from config instead of setting it to none.
+				 * This prevents the list from having empty entries and makes iterations easier. */
+				auto &config = _game_mode == GameMode::Menu ? _settings_newgame.script_config.game : _settings_game.script_config.game;
+				config.erase(config.cbegin() + (this->slot.base() - OWNER_END.base()));
+			} else {
+				GetConfig(this->slot)->Change(std::nullopt);
+			}
 		} else {
 			ScriptInfoList::const_iterator it = this->info_list->cbegin();
 			std::advance(it, this->selected);
 			GetConfig(this->slot)->Change(it->second->GetName(), it->second->GetVersion());
 		}
 		if (_game_mode == GameMode::Editor) {
-			if (this->slot == OWNER_DEITY) {
-				if (Game::GetInstance() != nullptr) Game::ResetInstance();
+			if (this->slot >= OWNER_END) {
+				assert(Game::GetCurrentCountOfInstances() >= (this->slot.base() - OWNER_END.base()));
+				if (Game::GetCurrentCountOfInstances() > (this->slot.base() - OWNER_END.base())) Game::ResetInstance(this->slot.base() - OWNER_END.base());
 				Game::StartNew();
 			} else {
 				Company *c = Company::GetIfValid(this->slot);
@@ -190,7 +198,7 @@ struct ScriptListWindow : public Window {
 				}
 			}
 		}
-		InvalidateWindowData(WindowClass::GameOptions, this->slot == OWNER_DEITY ? GameOptionsWindowNumber::GS : GameOptionsWindowNumber::AI);
+		InvalidateWindowData(WindowClass::GameOptions, this->slot >= OWNER_END ? GameOptionsWindowNumber::GS : GameOptionsWindowNumber::AI, this->selected != -1);
 		InvalidateWindowClassesData(WindowClass::ScriptSettings);
 		InvalidateWindowClassesData(WindowClass::ScriptDebug, -1);
 		CloseWindowByClass(WindowClass::QueryString);
@@ -339,7 +347,7 @@ struct ScriptSettingsWindow : public Window {
 	{
 		if (widget != WID_SCRS_CAPTION) return this->Window::GetWidgetString(widget, stringid);
 
-		return GetString((this->slot == OWNER_DEITY) ? STR_AI_SETTINGS_CAPTION_GAMESCRIPT : STR_AI_SETTINGS_CAPTION_AI);
+		return GetString((this->slot >= OWNER_END) ? STR_AI_SETTINGS_CAPTION_GAMESCRIPT : STR_AI_SETTINGS_CAPTION_AI);
 	}
 
 	void UpdateWidgetSize(WidgetID widget, Dimension &size, [[maybe_unused]] const Dimension &padding, [[maybe_unused]] Dimension &fill, [[maybe_unused]] Dimension &resize) override
@@ -481,7 +489,7 @@ struct ScriptSettingsWindow : public Window {
 			}
 
 			case WID_SCRS_RESET:
-				this->script_config->ResetEditableSettings(_game_mode == GameMode::Menu || ((this->slot != OWNER_DEITY) && !Company::IsValidID(this->slot)));
+				this->script_config->ResetEditableSettings(_game_mode == GameMode::Menu || ((this->slot < OWNER_END) && !Company::IsValidID(this->slot)));
 				this->SetDirty();
 				break;
 		}
@@ -544,7 +552,7 @@ private:
 	{
 		return _game_mode == GameMode::Menu
 			|| _game_mode == GameMode::Editor
-			|| ((this->slot != OWNER_DEITY) && !Company::IsValidID(this->slot))
+			|| ((this->slot < OWNER_END) && !Company::IsValidID(this->slot))
 			|| config_item.flags.Test(ScriptConfigFlag::InGame)
 			|| _settings_client.gui.ai_developer_tools;
 	}
@@ -552,7 +560,7 @@ private:
 	void SetValue(int value)
 	{
 		const ScriptConfigItem &config_item = *this->visible_settings[this->clicked_row];
-		if (_game_mode == GameMode::Normal && ((this->slot == OWNER_DEITY) || Company::IsValidID(this->slot)) && !config_item.flags.Test(ScriptConfigFlag::InGame)) return;
+		if (_game_mode == GameMode::Normal && ((this->slot >= OWNER_END) || Company::IsValidID(this->slot)) && !config_item.flags.Test(ScriptConfigFlag::InGame)) return;
 		this->script_config->SetSetting(config_item.name, value);
 		this->SetDirty();
 	}
@@ -610,7 +618,7 @@ struct ScriptTextfileWindow : public TextfileWindow {
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
 	{
 		if (widget == WID_TF_CAPTION) {
-			return GetString(stringid, (this->slot == OWNER_DEITY) ? STR_CONTENT_TYPE_GAME_SCRIPT : STR_CONTENT_TYPE_AI, GetConfig(this->slot)->GetInfo()->GetName());
+			return GetString(stringid, (this->slot >= OWNER_END) ? STR_CONTENT_TYPE_GAME_SCRIPT : STR_CONTENT_TYPE_AI, GetConfig(this->slot)->GetInfo()->GetName());
 		}
 
 		return this->Window::GetWidgetString(widget, stringid);
@@ -622,7 +630,7 @@ struct ScriptTextfileWindow : public TextfileWindow {
 		if (!textfile.has_value()) {
 			this->Close();
 		} else {
-			this->LoadTextfile(textfile.value(), (this->slot == OWNER_DEITY) ? Subdirectory::Gs : Subdirectory::Ai);
+			this->LoadTextfile(textfile.value(), (this->slot >= OWNER_END) ? Subdirectory::Gs : Subdirectory::Ai);
 		}
 	}
 };
@@ -693,7 +701,7 @@ struct ScriptDebugWindow : public Window {
 
 	ScriptLogTypes::LogData &GetLogData() const
 	{
-		if (this->filter.script_debug_company == OWNER_DEITY) return Game::GetInstance()->GetLogData();
+		if (this->filter.script_debug_company >= OWNER_END) return Game::GetInstance(this->filter.script_debug_company.base() - OWNER_END.base())->GetLogData();
 		return Company::Get(this->filter.script_debug_company)->ai_instance->GetLogData();
 	}
 
@@ -703,8 +711,8 @@ struct ScriptDebugWindow : public Window {
 	 */
 	bool IsDead() const
 	{
-		if (this->filter.script_debug_company == OWNER_DEITY) {
-			GameInstance *game = Game::GetInstance();
+		if (this->filter.script_debug_company >= OWNER_END) {
+			GameInstance *game = Game::GetInstance(this->filter.script_debug_company.base() - OWNER_END.base());
 			return game == nullptr || game->IsDead();
 		}
 		return !Company::IsValidAiID(this->filter.script_debug_company) || Company::Get(this->filter.script_debug_company)->ai_instance->IsDead();
@@ -717,11 +725,9 @@ struct ScriptDebugWindow : public Window {
 	 */
 	bool IsValidDebugCompany(CompanyID company) const
 	{
-		switch (company.base()) {
-			case CompanyID::Invalid().base(): return false;
-			case OWNER_DEITY.base(): return Game::GetInstance() != nullptr;
-			default:              return Company::IsValidAiID(company);
-		}
+		if (company == CompanyID::Invalid()) return false;
+		if (company < OWNER_END) return Company::IsValidAiID(company);
+		return company.base() - OWNER_END.base() < Game::GetCurrentCountOfInstances();
 	}
 
 	/**
@@ -743,7 +749,7 @@ struct ScriptDebugWindow : public Window {
 		}
 
 		/* If no AI is available, see if there is a game script. */
-		if (Game::GetInstance() != nullptr) this->ChangeToScript(OWNER_DEITY);
+		if (Game::GetCurrentCountOfInstances() != 0) this->ChangeToScript(OWNER_END);
 	}
 
 	/**
@@ -814,8 +820,8 @@ struct ScriptDebugWindow : public Window {
 	{
 		if (widget != WID_SCRD_NAME_TEXT) return this->Window::GetWidgetString(widget, stringid);
 
-		if (this->filter.script_debug_company == OWNER_DEITY) {
-			const GameInfo *info = Game::GetInfo();
+		if (this->filter.script_debug_company >= OWNER_END) {
+			const ScriptInfo *info = GetConfig(this->filter.script_debug_company)->GetInfo();
 			assert(info != nullptr);
 			return GetString(STR_AI_DEBUG_NAME_AND_VERSION, info->GetName(), info->GetVersion());
 		}
@@ -964,15 +970,17 @@ struct ScriptDebugWindow : public Window {
 	 */
 	void UpdateGSButtonState()
 	{
-		GameInstance *game = Game::GetInstance();
-		bool valid = game != nullptr;
-		bool dead = valid && game->IsDead();
-		bool paused = valid && game->IsPaused();
+		for (GameID id = 0; id < MAX_COUNT_OF_GAME_SCRIPTS; ++id) {
+			bool valid = id < Game::GetCurrentCountOfInstances();
+			GameInstance *game = valid ? Game::GetInstance(id) : nullptr;
+			bool dead = valid && game->IsDead();
+			bool paused = valid && game->IsPaused();
 
-		NWidgetCore *button = this->GetWidget<NWidgetCore>(WID_SCRD_SCRIPT_GAME);
-		button->SetDisabled(!valid);
-		button->SetLowered(this->filter.script_debug_company == OWNER_DEITY);
-		SetScriptButtonColour(*button, dead, paused);
+			NWidgetCore *button = this->GetWidget<NWidgetCore>(WID_SCRD_GAME_SCRIPT_BUTTON_START + id);
+			button->SetDisabled(!valid);
+			button->SetLowered(this->filter.script_debug_company == static_cast<CompanyID>(OWNER_END.base() + id));
+			SetScriptButtonColour(*button, dead, paused);
+		}
 	}
 
 	/**
@@ -1013,13 +1021,13 @@ struct ScriptDebugWindow : public Window {
 			this->ChangeToScript(static_cast<CompanyID>(widget - WID_SCRD_COMPANY_BUTTON_START), IsCtrlPressed());
 		}
 
-		switch (widget) {
-			case WID_SCRD_SCRIPT_GAME:
-				this->ChangeToScript(OWNER_DEITY, IsCtrlPressed());
-				break;
+		if (IsInsideMM(widget, WID_SCRD_GAME_SCRIPT_BUTTON_START, WID_SCRD_GAME_SCRIPT_BUTTON_END + 1)) {
+			this->ChangeToScript(static_cast<CompanyID>(widget - WID_SCRD_GAME_SCRIPT_BUTTON_START + OWNER_END.base()), IsCtrlPressed());
+		}
 
+		switch (widget) {
 			case WID_SCRD_RELOAD_TOGGLE:
-				if (this->filter.script_debug_company == OWNER_DEITY) break;
+				if (this->filter.script_debug_company >= OWNER_END) break;
 				/* First kill the company of the AI, then start a new one. This should start the current AI again */
 				Command<Commands::CompanyControl>::Post(CompanyCtrlAction::Delete, this->filter.script_debug_company, CompanyRemoveReason::Manual, ClientID::Invalid);
 				Command<Commands::CompanyControl>::Post(CompanyCtrlAction::NewAI, this->filter.script_debug_company, CompanyRemoveReason::None, ClientID::Invalid);
@@ -1042,8 +1050,8 @@ struct ScriptDebugWindow : public Window {
 			case WID_SCRD_CONTINUE_BTN:
 				/* Unpause current AI / game script and mark the corresponding script button dirty. */
 				if (!this->IsDead()) {
-					if (this->filter.script_debug_company == OWNER_DEITY) {
-						Game::Unpause();
+					if (this->filter.script_debug_company >= OWNER_END) {
+						Game::Unpause(this->filter.script_debug_company.base() - OWNER_END.base());
 					} else {
 						AI::Unpause(this->filter.script_debug_company);
 					}
@@ -1051,7 +1059,13 @@ struct ScriptDebugWindow : public Window {
 
 				/* If the last AI/Game Script is unpaused, unpause the game too. */
 				if (_pause_mode.Test(PauseMode::Normal)) {
-					bool all_unpaused = !Game::IsPaused();
+					bool all_unpaused = true;
+					for (GameID id = 0; id < Game::GetCurrentCountOfInstances(); ++id) {
+						if (Game::IsPaused(id)) {
+							all_unpaused = false;
+							break;
+						}
+					}
 					if (all_unpaused) {
 						for (const Company *c : Company::Iterate()) {
 							if (c->is_ai && AI::IsPaused(c->index)) {
@@ -1105,8 +1119,8 @@ struct ScriptDebugWindow : public Window {
 				if (this->break_string_filter.GetState()) {
 					/* Pause execution of script. */
 					if (!this->IsDead()) {
-						if (this->filter.script_debug_company == OWNER_DEITY) {
-							Game::Pause();
+						if (this->filter.script_debug_company >= OWNER_END) {
+							Game::Pause(this->filter.script_debug_company.base() - OWNER_END.base());
 						} else {
 							AI::Pause(this->filter.script_debug_company);
 						}
@@ -1149,10 +1163,10 @@ struct ScriptDebugWindow : public Window {
 		extern CompanyID _local_company;
 		this->SetWidgetDisabledState(WID_SCRD_RELOAD_TOGGLE,
 				this->filter.script_debug_company == CompanyID::Invalid() ||
-				this->filter.script_debug_company == OWNER_DEITY ||
+				this->filter.script_debug_company >= OWNER_END ||
 				this->filter.script_debug_company == _local_company);
 		this->SetWidgetDisabledState(WID_SCRD_CONTINUE_BTN, this->filter.script_debug_company == CompanyID::Invalid() ||
-			(this->filter.script_debug_company == OWNER_DEITY ? !Game::IsPaused() : !AI::IsPaused(this->filter.script_debug_company)));
+			(this->filter.script_debug_company >= OWNER_END ? !Game::IsPaused(this->filter.script_debug_company.base() - OWNER_END.base()) : !AI::IsPaused(this->filter.script_debug_company)));
 	}
 
 	void OnResize() override
@@ -1191,7 +1205,7 @@ struct ScriptDebugWindow : public Window {
 		Hotkey(0, "company_14", WID_SCRD_COMPANY_BUTTON_START + 13),
 		Hotkey(0, "company_15", WID_SCRD_COMPANY_BUTTON_START + 14),
 		Hotkey('S', "settings", WID_SCRD_SETTINGS),
-		Hotkey('0', "game_script", WID_SCRD_SCRIPT_GAME),
+		Hotkey('0', "game_script", WID_SCRD_GAME_SCRIPT_BUTTON_START),
 		Hotkey(0, "reload", WID_SCRD_RELOAD_TOGGLE),
 		Hotkey('B', "break_toggle", WID_SCRD_BREAK_STR_ON_OFF_BTN),
 		Hotkey('F', "break_string", WID_SCRD_BREAK_STR_EDIT_BOX),
@@ -1204,6 +1218,12 @@ struct ScriptDebugWindow : public Window {
 std::unique_ptr<NWidgetBase> MakeCompanyButtonRowsScriptDebug()
 {
 	return MakeCompanyButtonRows(WID_SCRD_COMPANY_BUTTON_START, WID_SCRD_COMPANY_BUTTON_END, Colours::Grey, 5, STR_AI_DEBUG_SELECT_AI_TOOLTIP, false);
+}
+
+/** Make a number of rows with buttons for each Game Script for the Script debug window. @copydoc NWidgetFunctionType */
+std::unique_ptr<NWidgetBase> MakeGSButtonRowsScriptDebug()
+{
+	return MakeCompanyButtonRows(WID_SCRD_GAME_SCRIPT_BUTTON_START, WID_SCRD_GAME_SCRIPT_BUTTON_END, Colours::Grey, 11, STR_AI_GAME_SCRIPT_TOOLTIP, false);
 }
 
 /** Widgets for the Script debug window. */
@@ -1219,7 +1239,9 @@ static constexpr std::initializer_list<NWidgetPart> _nested_script_debug_widgets
 		NWidget(WWT_PANEL, Colours::Grey, WID_SCRD_VIEW),
 			NWidgetFunction(MakeCompanyButtonRowsScriptDebug), SetPadding(0, 2, 1, 2),
 		EndContainer(),
-		NWidget(WWT_TEXTBTN, Colours::Grey, WID_SCRD_SCRIPT_GAME), SetMinimalSize(100, 20), SetStringTip(STR_AI_GAME_SCRIPT, STR_AI_GAME_SCRIPT_TOOLTIP),
+		NWidget(WWT_PANEL, Colours::Grey, WID_SCRD_VIEW),
+			NWidgetFunction(MakeGSButtonRowsScriptDebug), SetPadding(0, 2, 1, 2),
+		EndContainer(),
 		NWidget(WWT_TEXTBTN, Colours::Grey, WID_SCRD_NAME_TEXT), SetResize(1, 0), SetToolTip(STR_AI_DEBUG_NAME_TOOLTIP),
 		NWidget(NWID_VERTICAL),
 			NWidget(WWT_PUSHTXTBTN, Colours::Grey, WID_SCRD_SETTINGS), SetMinimalSize(100, 20), SetFill(0, 1), SetStringTip(STR_AI_DEBUG_SETTINGS, STR_AI_DEBUG_SETTINGS_TOOLTIP),
@@ -1321,8 +1343,7 @@ void ShowScriptDebugWindowIfScriptError()
 		}
 	}
 
-	GameInstance *g = Game::GetInstance();
-	if (g != nullptr && g->IsDead()) {
-		ShowScriptDebugWindow(OWNER_DEITY);
+	for (GameID id = 0; id < Game::GetCurrentCountOfInstances(); ++id) {
+		if (Game::GetInstance(id)->IsDead()) ShowScriptDebugWindow(static_cast<CompanyID>(OWNER_END.base() + id));
 	}
 }

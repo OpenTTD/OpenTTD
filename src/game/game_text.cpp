@@ -192,7 +192,12 @@ public:
 		if (!ls.IsValid()) return false;
 
 		if (auto sp = this->gs.lock()) {
-			sp->raw_strings.push_back(std::move(ls));
+			auto it = std::find_if(sp->raw_strings.begin(), sp->raw_strings.end(), [ls](LanguageStrings &p_ls){ return ls.language == p_ls.language; });
+			if (it == sp->raw_strings.end()) {
+				sp->raw_strings.push_back(std::move(ls));
+			} else {
+				std::move(ls.lines.begin(), ls.lines.end(), std::back_inserter(it->lines));
+			}
 			return true;
 		}
 
@@ -202,29 +207,34 @@ public:
 
 /**
  * Load all translations that we know of.
- * @return Container with all (compiled) translations.
+ * @param[in,out] game_strings Container with all (compiled) translations.
  */
-static std::shared_ptr<GameStrings> LoadTranslations()
+static void LoadTranslations(std::shared_ptr<GameStrings> &game_strings)
 {
 	const GameInfo *info = Game::GetInfo();
 	assert(info != nullptr);
 	std::string basename(info->GetMainScript());
 	auto e = basename.rfind(PATHSEPCHAR);
-	if (e == std::string::npos) return nullptr;
+	if (e == std::string::npos) return;
 	basename.erase(e + 1);
 
 	std::string filename = basename + "lang" PATHSEP "english.txt";
-	if (!FioCheckFileExists(filename, Subdirectory::Gs)) return nullptr;
+	if (!FioCheckFileExists(filename, Subdirectory::Gs)) return;
 
 	auto ls = ReadRawLanguageStrings(filename);
-	if (!ls.IsValid()) return nullptr;
+	if (!ls.IsValid()) return;
 
-	auto gs = std::make_shared<GameStrings>();
 	try {
-		gs->raw_strings.push_back(std::move(ls));
+		if (game_strings == nullptr) {
+			game_strings = std::make_shared<GameStrings>();
+			game_strings->raw_strings.push_back(std::move(ls));
+		} else {
+			assert(game_strings->raw_strings[0].language == ls.language);
+			std::move(ls.lines.begin(), ls.lines.end(), std::back_inserter(game_strings->raw_strings[0].lines));
+		}
 
 		/* Scan for other language files */
-		LanguageScanner scanner(gs, filename);
+		LanguageScanner scanner(game_strings, filename);
 		std::string ldir = basename + "lang" PATHSEP;
 
 		const std::string tar_filename = info->GetTarFile();
@@ -246,12 +256,7 @@ static std::shared_ptr<GameStrings> LoadTranslations()
 			/* Scan filesystem */
 			scanner.Scan(ldir);
 		}
-
-		gs->Compile();
-		return gs;
-	} catch (...) {
-		return nullptr;
-	}
+	} catch (...) {}
 }
 
 static StringParam::ParamType GetParamType(const CmdStruct *cs)
@@ -314,6 +319,28 @@ void GameStrings::Compile()
 /** The currently loaded game strings. */
 std::shared_ptr<GameStrings> _current_gamestrings_data = nullptr;
 
+/** Clears cache for all Game Script strings. */
+void ClearGameStrings()
+{
+	_current_gamestrings_data = nullptr;
+}
+
+/** Loads translations for currently selected game script. */
+void LoadGameTranslations()
+{
+	LoadTranslations(_current_gamestrings_data);
+}
+
+/** Compiles loaded strings for all Game Scripts. */
+void CompileGameStrings()
+{
+	try {
+		_current_gamestrings_data->Compile();
+	} catch (...) {
+		ClearGameStrings();
+	}
+}
+
 /**
  * Get the string pointer of a particular game string.
  * @param id The ID of the game string.
@@ -359,7 +386,6 @@ const std::string &GetGameStringName(StringIndexInTab id)
  */
 void RegisterGameTranslation(Squirrel &engine)
 {
-	_current_gamestrings_data = LoadTranslations();
 	if (_current_gamestrings_data == nullptr) return;
 
 	HSQUIRRELVM vm = engine.GetVM();
