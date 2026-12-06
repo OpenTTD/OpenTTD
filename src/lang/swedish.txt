@@ -651,7 +651,7 @@ STR_GRAPH_INDUSTRY_RANGE_PRODUCED_TOOLTIP                       :Slå på/av gra
 STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED                            :Transporterat
 STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED_TOOLTIP                    :Slå på/av grafen för transport av gods från denna industri
 STR_GRAPH_INDUSTRY_RANGE_DELIVERED                              :Levererat
-STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :Slå på/av grafen för leverans av gods till denna industri
+STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :Slå på/av grafen över leverans av gods till denna industri
 STR_GRAPH_INDUSTRY_RANGE_WAITING                                :Väntande
 STR_GRAPH_INDUSTRY_RANGE_WAITING_TOOLTIP                        :Slå på/av grafen för väntande gods vid denna industri
 
