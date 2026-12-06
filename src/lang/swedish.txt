@@ -651,7 +651,7 @@ STR_GRAPH_INDUSTRY_RANGE_PRODUCED_TOOLTIP                       :Slå på/av gra
 STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED                            :Transporterat
 STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED_TOOLTIP                    :Slå på/av grafen för transport av gods från denna industri
 STR_GRAPH_INDUSTRY_RANGE_DELIVERED                              :Levererat
-STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :Slå på/av grafen för leverans av gods till denna industri
+STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :Slå på/av grafen över leverans av gods till denna industri
 STR_GRAPH_INDUSTRY_RANGE_WAITING                                :Väntande
 STR_GRAPH_INDUSTRY_RANGE_WAITING_TOOLTIP                        :Slå på/av grafen för väntande gods vid denna industri
 
@@ -663,6 +663,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Slå på/av gra
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Levererad
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Slå på/av grafen för leverans av gods till denna stad
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Godshistorik
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Accepterad
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Slå på/av grafen över gods som accepteras av denna station
+STR_GRAPH_STATION_RANGE_WAITING                                 :Väntande
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Slå på/av grafen över gods som väntar på denna station
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Tillgång
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Slå på/av grafen över godstillgång för denna station
+STR_GRAPH_STATION_RANGE_LOST                                    :Förlorat
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Slå på/av grafen över förlorat gods vid denna station
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Visa detaljerad prestationsgradering
 
@@ -3945,6 +3954,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Resurser
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Resurser per minut och lokal gradering:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Graf
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Visar graf över stationens godshistorik
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Gruppera med hänsyn till
 STR_STATION_VIEW_WAITING_STATION                                :Station: väntar
