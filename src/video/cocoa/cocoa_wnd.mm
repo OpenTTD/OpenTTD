@@ -339,7 +339,10 @@ bool CocoaSetupApplication()
 
 	/* Tell the dock about us */
 	OSStatus returnCode = TransformProcessType(&psn, kProcessTransformToForegroundApplication);
-	if (returnCode != 0) Debug(Facility::Driver, Severity::Critical, "Could not change to foreground application. Error {}", (int)returnCode);
+	if (returnCode != 0) {
+		Debug(Facility::Driver, Severity::Critical, "Could not change to foreground application. Error {}", (int)returnCode);
+		return false;
+	}
 
 	/* Disable the system-wide tab feature as we only have one window. */
 	if ([ NSWindow respondsToSelector:@selector(setAllowsAutomaticWindowTabbing:) ]) {
@@ -386,10 +389,16 @@ void CocoaDialog(std::string_view title, std::string_view message, std::string_v
 	_cocoa_video_dialog = true;
 
 	bool wasstarted = _cocoa_video_started;
+	bool startup_failed = false;
 	if (VideoDriver::GetInstance() == nullptr) {
-		CocoaSetupApplication(); // Setup application before showing dialog
+		startup_failed = !CocoaSetupApplication(); // Setup application before showing dialog
 	} else if (!_cocoa_video_started && VideoDriver::GetInstance()->Start({}).has_value()) {
+		startup_failed = true;
+	}
+
+	if (startup_failed) {
 		fmt::print(stderr, "{}: {}\n", title, message);
+		_cocoa_video_dialog = false;
 		return;
 	}
 
