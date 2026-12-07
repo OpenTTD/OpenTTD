@@ -377,8 +377,15 @@ static const SpriteID SPR_BRIDGE_DECKS_MGLV = SPR_BRIDGE_DECKS_BASE + 12;
 static const SpriteID SPR_BRIDGE_DECKS_ROAD = SPR_BRIDGE_DECKS_BASE + 18;
 /** @} */
 
+/** @{
+ * Snowy variants of base sprites. */
+static constexpr SpriteID SPR_SNOWY_VARIANTS_BASE = SPR_BRIDGE_DECKS_BASE + BRIDGE_DECKS_SPRITE_COUNT;
+static constexpr uint16_t SNOWY_VARIANTS_SPRITE_COUNT = 1;
+static constexpr SpriteID SPR_ROADSIDE_TREE_SNOW = SPR_SNOWY_VARIANTS_BASE + 0;
+/** @} */
+
 /** From where can we start putting NewGRFs. */
-static const SpriteID SPR_NEWGRFS_BASE = SPR_BRIDGE_DECKS_BASE + BRIDGE_DECKS_SPRITE_COUNT;
+static const SpriteID SPR_NEWGRFS_BASE = SPR_SNOWY_VARIANTS_BASE + SNOWY_VARIANTS_SPRITE_COUNT;
 
 /** Manager face sprites.
  * @{ */
