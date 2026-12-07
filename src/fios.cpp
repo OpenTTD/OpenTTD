@@ -294,25 +294,25 @@ bool FiosFileScanner::AddFile(const std::string &filename, size_t, const std::st
 		if (filename == fios.name) return false;
 	}
 
-	FiosItem *fios = &file_list.emplace_back();
+	FiosItem &fios = file_list.emplace_back();
 
 	std::error_code error_code;
 	auto write_time = std::filesystem::last_write_time(OTTD2FS(filename), error_code);
 	if (error_code) {
-		fios->mtime = 0;
+		fios.mtime = 0;
 	} else {
-		fios->mtime = std::chrono::duration_cast<std::chrono::milliseconds>(write_time.time_since_epoch()).count();
+		fios.mtime = std::chrono::duration_cast<std::chrono::milliseconds>(write_time.time_since_epoch()).count();
 	}
 
-	fios->type = type;
-	fios->name = filename;
+	fios.type = type;
+	fios.name = filename;
 
 	/* If the file doesn't have a title, use its filename */
 	if (title.empty()) {
 		auto ps = filename.rfind(PATHSEPCHAR);
-		fios->title = GetEncodedString(STR_JUST_RAW_STRING, StrMakeValid(filename.substr((ps == std::string::npos ? 0 : ps + 1))));
+		fios.title = GetEncodedString(STR_JUST_RAW_STRING, StrMakeValid(filename.substr((ps == std::string::npos ? 0 : ps + 1))));
 	} else {
-		fios->title = GetEncodedString(STR_JUST_RAW_STRING, StrMakeValid(title));
+		fios.title = GetEncodedString(STR_JUST_RAW_STRING, StrMakeValid(title));
 	};
 
 	return true;

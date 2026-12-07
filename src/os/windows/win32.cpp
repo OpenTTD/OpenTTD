@@ -74,12 +74,12 @@ void FiosGetDrives(FileList &file_list)
 
 	GetLogicalDriveStrings(static_cast<DWORD>(std::size(drives)), drives);
 	for (s = drives; *s != '\0';) {
-		FiosItem *fios = &file_list.emplace_back();
-		fios->type = FIOS_TYPE_DRIVE;
-		fios->mtime = 0;
-		fios->name += (char)(s[0] & 0xFF);
-		fios->name += ':';
-		fios->title = GetEncodedString(STR_JUST_RAW_STRING, fios->name);
+		FiosItem &fios = file_list.emplace_back();
+		fios.type = FIOS_TYPE_DRIVE;
+		fios.mtime = 0;
+		fios.name += static_cast<char>(s[0] & 0xFF);
+		fios.name += ':';
+		fios.title = GetEncodedString(STR_JUST_RAW_STRING, fios.name);
 		while (*s++ != '\0') { /* Nothing */ }
 	}
 }
