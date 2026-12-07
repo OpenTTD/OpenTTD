@@ -432,6 +432,7 @@ static bool ConSave(std::span<std::string_view> argv)
 			IConsolePrint(CC_ERROR, "Saving map failed.");
 		} else {
 			IConsolePrint(CC_INFO, "Map successfully saved to '{}'.", filename);
+			_console_file_list_savegame.InvalidateFileList();
 		}
 		return true;
 	}
