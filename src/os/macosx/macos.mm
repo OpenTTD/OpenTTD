@@ -44,28 +44,24 @@ extern void CocoaDialog(std::string_view title, std::string_view message, std::s
  * @param title Window title.
  * @param message Message text.
  * @param buttonLabel Button text.
+ * @param has_gui Whether the user will be able to respond to popup window or not.
  */
-void ShowMacDialog(std::string_view title, std::string_view message, std::string_view buttonLabel)
+void ShowMacDialog(std::string_view title, std::string_view message, std::string_view buttonLabel, [[maybe_unused]] bool has_gui)
 {
-#ifdef WITH_COCOA
-	CocoaDialog(title, message, buttonLabel);
-#else
 	fmt::print(stderr, "{}: {}\n", title, message);
+#ifdef WITH_COCOA
+	if (has_gui) CocoaDialog(title, message, buttonLabel);
 #endif
 }
 
-/**
- * Show an error message.
- * @param buf Text with error message.
- * @param system Whether message text originates from OS.
- */
-void ShowOSErrorBox(std::string_view buf, bool system)
+/* Doxygen comment in openttd.h. */
+void ShowOSErrorBox(std::string_view buf, bool system, bool has_gui)
 {
 	/* Display the error in the best way possible. */
 	if (system) {
-		ShowMacDialog("OpenTTD has encountered an error", buf, "Quit");
+		ShowMacDialog("OpenTTD has encountered an error", buf, "Quit", has_gui);
 	} else {
-		ShowMacDialog(buf, "See the readme for more info.", "Quit");
+		ShowMacDialog(buf, "See the readme for more info.", "Quit", has_gui);
 	}
 }
 
