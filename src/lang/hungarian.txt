@@ -726,6 +726,9 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Az ebből a vá
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Leszállítva
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Az ebbe a városba szállított rakomány grafikonja be/ki
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Rakománytörténet
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Fogadott
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Ellátás
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Részletes teljesítményértékelés megjelenítése
 
@@ -4009,6 +4012,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Havi ell
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Percenkénti ellátás és helyi minősítés:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Grafikon
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Állomás rakománytörténeti grafikonjának megjelenítése
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Csoportosítás
 STR_STATION_VIEW_WAITING_STATION                                :Állomás: várakozik
