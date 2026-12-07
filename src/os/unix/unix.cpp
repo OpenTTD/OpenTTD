@@ -190,7 +190,13 @@ void ShowInfoI(std::string_view str)
 }
 
 #if !defined(__APPLE__)
-void ShowOSErrorBox(std::string_view buf, bool)
+/**
+ * Show an error message.
+ * @param buf Text with error message.
+ * @param system Whether message text originates from OS.
+ * @param dedicated Whether we are a dedicated server.
+ */
+void ShowOSErrorBox(std::string_view buf, [[maybe_unused]] bool system, [[maybe_unused]] bool dedicated)
 {
 	/* All unix systems, except OSX. Only use escape codes on a TTY. */
 	if (isatty(fileno(stderr))) {
