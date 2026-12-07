@@ -35,10 +35,10 @@ void SetWagonOverrideSprites(EngineID engine, CargoType cargo, const SpriteGroup
 
 	assert(cargo < NUM_CARGO + 2); // Include SpriteGroupCargo::SG_DEFAULT and SpriteGroupCargo::SG_PURCHASE pseudo cargoes.
 
-	WagonOverride *wo = &e->overrides.emplace_back();
-	wo->group = group;
-	wo->cargo = cargo;
-	wo->engines.assign(engine_ids.begin(), engine_ids.end());
+	WagonOverride &wo = e->overrides.emplace_back();
+	wo.group = group;
+	wo.cargo = cargo;
+	wo.engines.assign(engine_ids.begin(), engine_ids.end());
 }
 
 const SpriteGroup *GetWagonOverrideSpriteSet(EngineID engine, CargoType cargo, EngineID overriding_engine)

@@ -196,10 +196,10 @@ struct CHKPChunkHandler : ChunkHandler {
 		int index;
 
 		while ((index = SlIterateArray()) != -1) {
-			OldWaypoint *wp = &_old_waypoints.emplace_back();
+			OldWaypoint &wp = _old_waypoints.emplace_back();
 
-			wp->index = static_cast<OldWaypointID>(index);
-			SlObject(wp, _old_waypoint_desc);
+			wp.index = static_cast<OldWaypointID>(index);
+			SlObject(&wp, _old_waypoint_desc);
 		}
 	}
 
