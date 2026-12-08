@@ -56,8 +56,6 @@ bool FiosItemModificationDateSorter(const FiosItem &a, const FiosItem &b)
  */
 void FileList::BuildFileList(AbstractFileType abstract_filetype, SaveLoadOperation fop, bool show_dirs)
 {
-	this->clear();
-
 	assert(fop == SaveLoadOperation::Load || fop == SaveLoadOperation::Save);
 	switch (abstract_filetype) {
 		case AbstractFileType::None:
@@ -114,6 +112,17 @@ const FiosItem *FileList::FindItem(std::string_view file)
 	}
 
 	return nullptr;
+}
+
+/**
+ * Test if the given item exists.
+ * @param type The type of the item.
+ * @param name The name of the item.
+ * @return \c true iff the item exists in the list.
+ */
+bool FileList::ItemExists(FiosType type, const std::string &name)
+{
+	return std::ranges::any_of(*this, [type, &name](const FiosItem &fios) { return fios.type == type && fios.name == name; });
 }
 
 /**
@@ -285,14 +294,11 @@ bool FiosFileScanner::AddFile(const std::string &filename, size_t, const std::st
 {
 	auto sep = filename.rfind('.');
 	if (sep == std::string::npos) return false;
-	std::string ext = filename.substr(sep);
+	std::string_view ext = std::string_view{filename}.substr(sep);
 
 	auto [type, title] = this->callback_proc(this->fop, filename, ext);
 	if (type == FIOS_TYPE_INVALID) return false;
-
-	for (const auto &fios : file_list) {
-		if (filename == fios.name) return false;
-	}
+	if (this->file_list.ItemExists(type, filename)) return false;
 
 	FiosItem &fios = file_list.emplace_back();
 
@@ -329,21 +335,22 @@ bool FiosFileScanner::AddFile(const std::string &filename, size_t, const std::st
  */
 static void FiosGetFileList(SaveLoadOperation fop, bool show_dirs, FiosGetTypeAndNameProc *callback_proc, Subdirectory subdir, FileList &file_list)
 {
-	size_t sort_start = 0;
-
-	file_list.clear();
+	/* We only want to sort items added to the list to preserve existing order. */
+	size_t sort_start = file_list.size();
 
 	assert(_fios_path != nullptr);
 
 	if (show_dirs) {
 		/* A parent directory link exists if we are not in the root directory */
 		if (!FiosIsRoot(*_fios_path)) {
-			FiosItem &fios = file_list.emplace_back();
-			fios.type = FIOS_TYPE_PARENT;
-			fios.mtime = 0;
-			fios.name = "..";
-			fios.title = GetEncodedString(STR_SAVELOAD_PARENT_DIRECTORY, ".."sv);
-			sort_start = file_list.size();
+			if (!file_list.ItemExists(FIOS_TYPE_PARENT, "..")) {
+				FiosItem &fios = file_list.emplace_back();
+				fios.type = FIOS_TYPE_PARENT;
+				fios.mtime = 0;
+				fios.name = "..";
+				fios.title = GetEncodedString(STR_SAVELOAD_PARENT_DIRECTORY, ".."sv);
+				sort_start = file_list.size();
+			}
 		}
 
 		/* Show subdirectories */
@@ -352,11 +359,14 @@ static void FiosGetFileList(SaveLoadOperation fop, bool show_dirs, FiosGetTypeAn
 			if (!dir_entry.is_directory()) continue;
 			if (FiosIsHiddenFile(dir_entry) && dir_entry.path().filename() != PERSONAL_DIR) continue;
 
-			FiosItem &fios = file_list.emplace_back();
-			fios.type = FIOS_TYPE_DIR;
-			fios.mtime = 0;
-			fios.name = FS2OTTD(dir_entry.path().filename().native());
-			fios.title = GetEncodedString(STR_SAVELOAD_DIRECTORY, fios.name + PATHSEP);
+			std::string name = FS2OTTD(dir_entry.path().filename().native());
+			if (!file_list.ItemExists(FIOS_TYPE_DIR, name)) {
+				FiosItem &fios = file_list.emplace_back();
+				fios.type = FIOS_TYPE_DIR;
+				fios.mtime = 0;
+				fios.name = std::move(name);
+				fios.title = GetEncodedString(STR_SAVELOAD_DIRECTORY, fios.name + PATHSEP);
+			}
 		}
 
 		/* Sort the subdirs always ascending by name. */

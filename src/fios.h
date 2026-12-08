@@ -94,6 +94,7 @@ class FileList : public std::vector<FiosItem> {
 public:
 	void BuildFileList(AbstractFileType abstract_filetype, SaveLoadOperation fop, bool show_dirs);
 	const FiosItem *FindItem(std::string_view file);
+	bool ItemExists(FiosType type, const std::string &name);
 };
 bool FiosItemSorter(const FiosItem &a, const FiosItem &b);
 bool FiosItemNameSorter(const FiosItem &a, const FiosItem &b);
