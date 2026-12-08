@@ -95,7 +95,7 @@ CommandCost CmdDecreaseLoan(DoCommandFlags flags, LoanCommand cmd, Money amount)
 			loan = std::min(c->current_loan, Money{LOAN_INTERVAL});
 			break;
 		case LoanCommand::Max: // Pay back as much as possible
-			loan = Clamp(c->current_loan, Money{LOAN_INTERVAL}, GetAvailableMoneyForCommand());
+			loan = std::max(std::min(c->current_loan, GetAvailableMoneyForCommand()), Money{LOAN_INTERVAL});
 			loan -= loan % LOAN_INTERVAL;
 			break;
 		case LoanCommand::Amount: // Repay the given amount of loan
