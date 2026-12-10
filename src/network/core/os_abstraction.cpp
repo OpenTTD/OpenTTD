@@ -166,8 +166,8 @@ bool SetNoDelay([[maybe_unused]] SOCKET d)
  */
 bool SetReusePort(SOCKET d)
 {
-#ifdef _WIN32
-	/* Windows has no SO_REUSEPORT, but for our usecases SO_REUSEADDR does the same job. */
+#if defined(_WIN32) || !defined(SO_REUSEPORT)
+	/* Windows and illumos have no SO_REUSEPORT, but for our usecases SO_REUSEADDR does the same job. */
 	int reuse_port = 1;
 	return setsockopt(d, SOL_SOCKET, SO_REUSEADDR, (const char *)&reuse_port, sizeof(reuse_port)) == 0;
 #else
