@@ -300,6 +300,10 @@ if(HAIKU)
     target_link_libraries(openttd_lib "be" "network" "midi")
 endif()
 
+if(CMAKE_SYSTEM_NAME STREQUAL "SunOS")
+    target_link_libraries(openttd_lib "socket")
+endif()
+
 if(IPO_FOUND)
     set_target_properties(openttd PROPERTIES INTERPROCEDURAL_OPTIMIZATION_RELEASE True)
     set_target_properties(openttd PROPERTIES INTERPROCEDURAL_OPTIMIZATION_MINSIZEREL True)
