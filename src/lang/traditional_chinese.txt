@@ -1909,7 +1909,7 @@ STR_CONFIG_SETTING_SCRIPT_MAX_MEMORY                            :每個腳本的
 STR_CONFIG_SETTING_SCRIPT_MAX_MEMORY_HELPTEXT                   :單一腳本可使用的最大記憶體量。在遊玩大型地圖時可能需要增加
 STR_CONFIG_SETTING_SCRIPT_MAX_MEMORY_VALUE                      :{COMMA} MiB
 
-STR_CONFIG_SETTING_SERVINT_ISPERCENT                            :維護間隔以百分比 (%) 計算：{STRING}
+STR_CONFIG_SETTING_SERVINT_ISPERCENT                            :維護間隔以百分比（%）計算：{STRING}
 STR_CONFIG_SETTING_SERVINT_ISPERCENT_HELPTEXT                   :啟用後，當車輛的可靠度下降到其最大可靠度的一定的百分比時，車輛會自動前往維修設施進行維護。{}{}例如，如果車輛的最大可靠度為 90%，維護間隔為 20%，則車輛在達到 72% 可靠度時將前往維護
 
 STR_CONFIG_SETTING_SERVINT_TRAINS                               :預設的列車維護作業時距：{STRING}
@@ -1961,26 +1961,26 @@ STR_CONFIG_SETTING_NEWS_COMPANY_INFORMATION_HELPTEXT            :當一所公司
 STR_CONFIG_SETTING_NEWS_INDUSTRY_OPEN                           :工業開業：{STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_OPEN_HELPTEXT                  :當有新工業開張時顯示報紙訊息。
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY                  :由自家所服務的工業設施關閉：{STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY                  :自家公司服務的工業設施關閉：{STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY_HELPTEXT         :當自家所服務的工業設施關閉時顯示報紙訊息
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER                    :由對手所服務的工業設施關閉：{STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER                    :競爭對手服務的工業設施關閉：{STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER_HELPTEXT           :當對手所服務的工業設施關閉時顯示報紙訊息
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED                 :由無任何人服務的工業設施關閉：{STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED_HELPTEXT        :當無任何人服務的工業設施關閉時顯示報紙訊息
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED                 :閒置的工業設施關閉：{STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED_HELPTEXT        :當閒置的工業設施關閉時顯示報紙訊息
 
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES                         :經濟變動：{STRING}
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES_HELPTEXT                :顯示關於經濟總體變動的報紙訊息。
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY                :由自家公司提供服務的工業產量變動：{STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY                :自家公司服務的工業產量變動：{STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY_HELPTEXT       :當自家所服務的工業設施改變產量時顯示報紙訊息
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER                  :由競爭對手提供服務的工業產量變動：{STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER                  :競爭對手服務的工業產量變動：{STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER_HELPTEXT         :當對手所服務的工業設施改變產量時顯示報紙訊息
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED               :其他工業產量變更：{STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED_HELPTEXT      :當無任何人服務的工業設施改變產量時顯示報紙訊息
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED_HELPTEXT      :當閒置的工業設施改變產量時顯示報紙訊息
 
 STR_CONFIG_SETTING_NEWS_ADVICE                                  :有關自家公司車輛的建議或資訊：{STRING}
 STR_CONFIG_SETTING_NEWS_ADVICE_HELPTEXT                         :顯示需要注意的車輛的訊息。
@@ -2050,8 +2050,8 @@ STR_CONFIG_SETTING_TOWN_LAYOUT_HELPTEXT                         :設定市鎮的
 ###length 5
 STR_CONFIG_SETTING_TOWN_LAYOUT_DEFAULT                          :原版
 STR_CONFIG_SETTING_TOWN_LAYOUT_BETTER_ROADS                     :較佳道路
-STR_CONFIG_SETTING_TOWN_LAYOUT_2X2_GRID                         :２x２網格
-STR_CONFIG_SETTING_TOWN_LAYOUT_3X3_GRID                         :３x３網格
+STR_CONFIG_SETTING_TOWN_LAYOUT_2X2_GRID                         :2x2 網格
+STR_CONFIG_SETTING_TOWN_LAYOUT_3X3_GRID                         :3x3 網格
 STR_CONFIG_SETTING_TOWN_LAYOUT_RANDOM                           :隨機
 
 STR_CONFIG_SETTING_ALLOW_TOWN_ROADS                             :市鎮可以興建道路：{STRING}
@@ -2686,13 +2686,13 @@ STR_NETWORK_ERROR_CLIENT_INVALID_CLIENT_NAME                    :無效的使用
 STR_NETWORK_SERVER_MESSAGE                                      :*** {STRING}
 
 ###length 12
-STR_NETWORK_SERVER_MESSAGE_GAME_PAUSED                          :遊戲暫停中 ({STRING})
-STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_1                  :遊戲暫停中 ({STRING})
-STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_2                  :遊戲暫停中 ({STRING}, {STRING})
-STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_3                  :遊戲暫停中 ({STRING}, {STRING}, {STRING})
-STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_4                  :遊戲暫停中({STRING}, {STRING}, {STRING}, {STRING})
-STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_5                  :遊戲暫停中 ({STRING}, {STRING}, {STRING}, {STRING}, {STRING})
-STR_NETWORK_SERVER_MESSAGE_GAME_UNPAUSED                        :遊戲取消暫停 ({STRING})
+STR_NETWORK_SERVER_MESSAGE_GAME_PAUSED                          :遊戲暫停中（{STRING}）
+STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_1                  :遊戲暫停中（{STRING}）
+STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_2                  :遊戲暫停中（{STRING}，{STRING}）
+STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_3                  :遊戲暫停中（{STRING}，{STRING}，{STRING}）
+STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_4                  :遊戲暫停中（{STRING}，{STRING}，{STRING}，{STRING}）
+STR_NETWORK_SERVER_MESSAGE_GAME_STILL_PAUSED_5                  :遊戲暫停中（{STRING}，{STRING}，{STRING}，{STRING}，{STRING}）
+STR_NETWORK_SERVER_MESSAGE_GAME_UNPAUSED                        :遊戲取消暫停（{STRING}）
 STR_NETWORK_SERVER_MESSAGE_GAME_REASON_NOT_ENOUGH_PLAYERS       :玩家數量
 STR_NETWORK_SERVER_MESSAGE_GAME_REASON_CONNECTING_CLIENTS       :連線用戶端中
 STR_NETWORK_SERVER_MESSAGE_GAME_REASON_MANUAL                   :手動
@@ -2701,10 +2701,10 @@ STR_NETWORK_SERVER_MESSAGE_GAME_REASON_LINK_GRAPH               :等待連結圖
 
 STR_NETWORK_MESSAGE_CLIENT_LEAVING                              :離開中
 STR_NETWORK_MESSAGE_CLIENT_JOINED                               :*** {STRING} 已加入遊戲
-STR_NETWORK_MESSAGE_CLIENT_JOINED_ID                            :*** {STRING} 已加入此遊戲 (用戶端 #{NUM})
+STR_NETWORK_MESSAGE_CLIENT_JOINED_ID                            :*** {STRING} 已加入此遊戲（用戶端 #{NUM}）
 STR_NETWORK_MESSAGE_CLIENT_COMPANY_JOIN                         :*** {STRING} 已加入 {STRING}
 STR_NETWORK_MESSAGE_CLIENT_COMPANY_SPECTATE                     :*** {STRING} 已加入為觀眾
-STR_NETWORK_MESSAGE_CLIENT_COMPANY_NEW                          :*** {STRING} 已建立新公司 (#{NUM})
+STR_NETWORK_MESSAGE_CLIENT_COMPANY_NEW                          :*** {STRING} 已建立新公司（#{NUM}）
 STR_NETWORK_MESSAGE_CLIENT_LEFT                                 :*** {STRING} 已離開遊戲 ({STRING})
 STR_NETWORK_MESSAGE_NAME_CHANGE                                 :*** {STRING} 已修改其名稱為 {STRING}
 STR_NETWORK_MESSAGE_GIVE_MONEY                                  :*** {0:STRING} 付給{2:STRING} {1:CURRENCY_LONG}
@@ -2726,14 +2726,14 @@ STR_CONTENT_NAME_CAPTION_TOOLTIP                                :{BLACK}內容�
 STR_CONTENT_MATRIX_TOOLTIP                                      :{BLACK}按一下項目查看詳細資訊{}勾選前面的方塊可選擇是否下載
 STR_CONTENT_SELECT_ALL_CAPTION                                  :{BLACK}全選
 STR_CONTENT_SELECT_ALL_CAPTION_TOOLTIP                          :{BLACK}將所有內容標示為要下載
-STR_CONTENT_SELECT_UPDATES_CAPTION                              :{BLACK}選擇擴充檔
-STR_CONTENT_SELECT_UPDATES_CAPTION_TOOLTIP                      :{BLACK}將所有已下載項目的升級檔標示為要下載
+STR_CONTENT_SELECT_UPDATES_CAPTION                              :{BLACK}選取所有更新
+STR_CONTENT_SELECT_UPDATES_CAPTION_TOOLTIP                      :{BLACK}將所有已下載項目的更新檔標示為要下載
 STR_CONTENT_UNSELECT_ALL_CAPTION                                :{BLACK}取消全選
 STR_CONTENT_UNSELECT_ALL_CAPTION_TOOLTIP                        :{BLACK}將所有內容標示為不要下載
 STR_CONTENT_SEARCH_EXTERNAL                                     :{BLACK}尋找外面的網站
-STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}在與OpenTTD無聯繫的網站搜尋沒有納入OpenTTD內容服務的內容
+STR_CONTENT_SEARCH_EXTERNAL_TOOLTIP                             :{BLACK}在與 OpenTTD 無聯繫的網站搜尋沒有納入 OpenTTD 內容服務的內容
 STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER_CAPTION                  :{WHITE}您正在離開 OpenTTD!
-STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}在外部網站下載內容的規則及條款可能跟OpenTTD引用的規則及條款不同。{}您需要參照有關網站以取得在OpenTTD安裝有關內容的資訊。{}您要繼續嗎？
+STR_CONTENT_SEARCH_EXTERNAL_DISCLAIMER                          :{WHITE}在外部網站下載內容的規則及條款可能跟 OpenTTD 引用的規則及條款不同。{}您需要參照有關網站以取得在 OpenTTD 安裝有關內容的資訊。{}您要繼續嗎？
 STR_CONTENT_FILTER_TITLE                                        :{BLACK}過濾條件 (標籤／名稱)：
 STR_CONTENT_OPEN_URL                                            :{BLACK}網站
 STR_CONTENT_OPEN_URL_TOOLTIP                                    :{BLACK}請造訪有關網站以取得此內容
@@ -2822,9 +2822,9 @@ STR_LINKGRAPH_LEGEND_SATURATED                                  :{TINY_FONT}{BLA
 STR_LINKGRAPH_LEGEND_OVERLOADED                                 :{TINY_FONT}{BLACK}超載
 
 # Linkgraph tooltip
-STR_LINKGRAPH_STATS_TOOLTIP_MONTH                               :{BLACK}每月有 {CARGO_LONG} 需從 {STATION} 運到 {STATION} （可載量之 {COMMA}%）{STRING}
-STR_LINKGRAPH_STATS_TOOLTIP_MINUTE                              :{BLACK}每分鐘有 {CARGO_LONG} 需從 {STATION} 運到 {STATION} （可載量之 {COMMA}%）{STRING}
-STR_LINKGRAPH_STATS_TOOLTIP_RETURN_EXTENSION                    :{}回程則有{CARGO_LONG}(可載量之{COMMA}%)
+STR_LINKGRAPH_STATS_TOOLTIP_MONTH                               :{BLACK}每月有{CARGO_LONG}需從{STATION}運到{STATION}（可載量之 {COMMA}%）{STRING}
+STR_LINKGRAPH_STATS_TOOLTIP_MINUTE                              :{BLACK}每分鐘有{CARGO_LONG}需從{STATION}運到{STATION}（可載量之 {COMMA}%）{STRING}
+STR_LINKGRAPH_STATS_TOOLTIP_RETURN_EXTENSION                    :{}回程則有{CARGO_LONG}（可載量之{COMMA}%）
 STR_LINKGRAPH_STATS_TOOLTIP_TIME_EXTENSION                      :{}平均運輸時間：{UNITS_DAYS_OR_SECONDS}
 
 # Base for station construction window(s)
@@ -3173,8 +3173,8 @@ STR_FOUND_TOWN_ROAD_LAYOUT                                      :{YELLOW}市鎮�
 STR_FOUND_TOWN_SELECT_LAYOUT_TOOLTIP                            :{BLACK}選擇這個市鎮使用的道路配置
 STR_FOUND_TOWN_SELECT_LAYOUT_ORIGINAL                           :{BLACK}原版
 STR_FOUND_TOWN_SELECT_LAYOUT_BETTER_ROADS                       :{BLACK}較佳規劃
-STR_FOUND_TOWN_SELECT_LAYOUT_2X2_GRID                           :{BLACK}２x２網格
-STR_FOUND_TOWN_SELECT_LAYOUT_3X3_GRID                           :{BLACK}３x３網格
+STR_FOUND_TOWN_SELECT_LAYOUT_2X2_GRID                           :{BLACK}2x2 網格
+STR_FOUND_TOWN_SELECT_LAYOUT_3X3_GRID                           :{BLACK}3x3 網格
 STR_FOUND_TOWN_SELECT_LAYOUT_RANDOM                             :{BLACK}隨機
 
 # Fund new industry window
@@ -3746,7 +3746,7 @@ STR_NEWGRF_BUGGY                                                :NewGRF「{STRIN
 STR_NEWGRF_BUGGY_ARTICULATED_CARGO                              :購買清單中「{1:ENGINE}」的貨物或改裝資訊與購買後的資訊不同。這可能會導致自動更新或自動替換時無法正確的改裝該車輛
 STR_NEWGRF_BUGGY_ENDLESS_PRODUCTION_CALLBACK                    :「{1:STRING}」會導致生產回傳函數陷入無限循環的錯誤
 STR_NEWGRF_BUGGY_UNKNOWN_CALLBACK_RESULT                        :回傳函數 {1:HEX} 回傳了一個未知或無效的結果：{2:HEX}
-STR_NEWGRF_BUGGY_INVALID_CARGO_PRODUCTION_CALLBACK              :「{1:STRING}」產品回傳函數：{2:HEX} ，回傳了錯誤的貨物類型
+STR_NEWGRF_BUGGY_INVALID_CARGO_PRODUCTION_CALLBACK              :「{1:STRING}」產品回傳函數：{2:HEX}，回傳了錯誤的貨物類型
 
 # 'User removed essential NewGRFs'-placeholders for stuff without specs
 STR_NEWGRF_INVALID_CARGO                                        :<無效貨物>
@@ -3788,8 +3788,8 @@ STR_TOWN_POPULATION                                             :{BLACK}世界�
 # Town view window
 STR_TOWN_VIEW_TOWN_CAPTION                                      :{WHITE}{TOWN}
 STR_TOWN_VIEW_CITY_CAPTION                                      :{WHITE}{TOWN}（城市）
-STR_TOWN_VIEW_POPULATION_HOUSES                                 :{BLACK}人口：{ORANGE}{COMMA}{BLACK}  房屋：{ORANGE}{COMMA}
-STR_TOWN_VIEW_CARGO_LAST_MONTH_MAX                              :{BLACK}{CARGO_LIST} 上月：{ORANGE}{COMMA}{BLACK} 最多：{ORANGE}{COMMA}
+STR_TOWN_VIEW_POPULATION_HOUSES                                 :{BLACK}人口：{ORANGE}{COMMA}{BLACK}　房屋：{ORANGE}{COMMA}
+STR_TOWN_VIEW_CARGO_LAST_MONTH_MAX                              :{BLACK}上月產出的{CARGO_LIST}：{ORANGE}{COMMA}{BLACK}　最大產量：{ORANGE}{COMMA}
 STR_TOWN_VIEW_CARGO_LAST_MINUTE_MAX                             :{BLACK}上分鐘產出的{CARGO_LIST}：{ORANGE}{COMMA}{BLACK}　最大產量：{ORANGE}{COMMA}
 STR_TOWN_VIEW_CARGO_FOR_TOWNGROWTH                              :{BLACK}市鎮成長所需貨物：
 STR_TOWN_VIEW_CARGO_FOR_TOWNGROWTH_REQUIRED_GENERAL             :{RED}需要：{ORANGE}{STRING}
@@ -3799,7 +3799,7 @@ STR_TOWN_VIEW_CARGO_FOR_TOWNGROWTH_REQUIRED                     :{ORANGE}{CARGO_
 STR_TOWN_VIEW_CARGO_FOR_TOWNGROWTH_DELIVERED                    :{ORANGE}{CARGO_TINY} / {CARGO_LONG}{GREEN}（已交付）
 STR_TOWN_VIEW_TOWN_GROWS_EVERY                                  :{BLACK}該市鎮每隔 {ORANGE}{UNITS_DAYS_OR_SECONDS}{BLACK}擴張一次
 STR_TOWN_VIEW_TOWN_GROWS_EVERY_FUNDED                           :{BLACK}該市鎮每隔 {ORANGE}{UNITS_DAYS_OR_SECONDS}{BLACK}擴張一次（正接受資助）
-STR_TOWN_VIEW_TOWN_GROW_STOPPED                                 :{BLACK}市鎮{RED}不在{BLACK}成長
+STR_TOWN_VIEW_TOWN_GROW_STOPPED                                 :{BLACK}市鎮發展{RED}停滯{BLACK}了
 STR_TOWN_VIEW_NOISE_IN_TOWN                                     :{BLACK}市鎮噪音限制：{ORANGE}{COMMA}{BLACK}  最大：{ORANGE}{COMMA}
 STR_TOWN_VIEW_CENTER_TOOLTIP                                    :{BLACK}將市鎮置於畫面正中央。按住 <Ctrl> 點選可於市鎮位置開啟新檢視視窗
 STR_TOWN_VIEW_LOCAL_AUTHORITY_BUTTON                            :{BLACK}地方政府
@@ -3897,10 +3897,10 @@ STR_GOAL_QUESTION_BUTTON_CLOSE                                  :關閉
 # Subsidies window
 STR_SUBSIDIES_CAPTION                                           :{WHITE}補助資訊
 STR_SUBSIDIES_OFFERED_TITLE                                     :{BLACK}提供補助的運輸服務：
-STR_SUBSIDIES_OFFERED_FROM_TO                                   :{ORANGE}將 {STRING} 從 {STRING} 運到 {STRING}{YELLOW}（{STRING}）
+STR_SUBSIDIES_OFFERED_FROM_TO                                   :{ORANGE}將{STRING}從{STRING}運到{STRING}{YELLOW}（{STRING}）
 STR_SUBSIDIES_NONE                                              :{ORANGE}- 無 -
 STR_SUBSIDIES_SUBSIDISED_TITLE                                  :{BLACK}已獲補助的服務：
-STR_SUBSIDIES_SUBSIDISED_FROM_TO                                :{ORANGE}將 {STRING} 從 {STRING} 運到 {STRING}{YELLOW}（{COMPANY}{YELLOW}，{STRING}）
+STR_SUBSIDIES_SUBSIDISED_FROM_TO                                :{ORANGE}將{STRING}從{STRING}運到{STRING}{YELLOW}（{COMPANY}{YELLOW}，{STRING}）
 STR_SUBSIDIES_TOOLTIP_CLICK_ON_SERVICE_TO_CENTER                :{BLACK}點選當前的工業或市鎮可將畫面置於正中央。按住 <Ctrl> 點選可於工業或市鎮位置開啟新檢視視窗
 STR_SUBSIDIES_OFFERED_EXPIRY_DATE                               :在 {DATE_SHORT} 之前
 STR_SUBSIDIES_OFFERED_EXPIRY_TIME                               :剩餘時間︰{UNITS_MONTHS_OR_MINUTES}
@@ -3946,7 +3946,7 @@ STR_STATION_VIEW_ACCEPTS_TOOLTIP                                :{BLACK}顯示�
 STR_STATION_VIEW_ACCEPTS_CARGO                                  :{BLACK}接收：{WHITE}{CARGO_LIST}
 
 STR_STATION_VIEW_EXCLUSIVE_RIGHTS_SELF                          :{BLACK}此車站享有所屬市鎮的專屬營運權
-STR_STATION_VIEW_EXCLUSIVE_RIGHTS_COMPANY                       :{YELLOW}{COMPANY}{BLACK} 已購買該市鎮的專屬營運權
+STR_STATION_VIEW_EXCLUSIVE_RIGHTS_COMPANY                       :{YELLOW}{COMPANY}{BLACK}已購買該市鎮的專屬營運權
 
 STR_STATION_VIEW_RATINGS_BUTTON                                 :{BLACK}評價
 STR_STATION_VIEW_RATINGS_TOOLTIP                                :{BLACK}顯示車站評價
@@ -3962,15 +3962,15 @@ STR_STATION_VIEW_WAITING_STATION                                :車站名：等
 STR_STATION_VIEW_WAITING_AMOUNT                                 :貨物總量：等候中
 STR_STATION_VIEW_PLANNED_STATION                                :車站名：計劃中
 STR_STATION_VIEW_PLANNED_AMOUNT                                 :貨物總量：計劃中
-STR_STATION_VIEW_FROM                                           :{YELLOW}{CARGO_SHORT} 來自 {STATION}
-STR_STATION_VIEW_VIA                                            :{YELLOW}{CARGO_SHORT} 途經 {STATION}
-STR_STATION_VIEW_TO                                             :{YELLOW}{CARGO_SHORT} 前往 {STATION}
-STR_STATION_VIEW_FROM_ANY                                       :{RED}{CARGO_SHORT} 來自 不明的車站
-STR_STATION_VIEW_TO_ANY                                         :{RED}{CARGO_SHORT} 前往 任何車站
-STR_STATION_VIEW_VIA_ANY                                        :{RED}{CARGO_SHORT} 途經 任何車站
-STR_STATION_VIEW_FROM_HERE                                      :{GREEN}{CARGO_SHORT} 來自 本站
-STR_STATION_VIEW_VIA_HERE                                       :{GREEN}{CARGO_SHORT} 途經 本站
-STR_STATION_VIEW_TO_HERE                                        :{GREEN}{CARGO_SHORT} 前往 本站
+STR_STATION_VIEW_FROM                                           :{YELLOW}{CARGO_SHORT}來自{STATION}
+STR_STATION_VIEW_VIA                                            :{YELLOW}{CARGO_SHORT}途經{STATION}
+STR_STATION_VIEW_TO                                             :{YELLOW}{CARGO_SHORT}前往{STATION}
+STR_STATION_VIEW_FROM_ANY                                       :{RED}{CARGO_SHORT}來自不明車站
+STR_STATION_VIEW_TO_ANY                                         :{RED}{CARGO_SHORT}前往任何車站
+STR_STATION_VIEW_VIA_ANY                                        :{RED}{CARGO_SHORT}途經任何車站
+STR_STATION_VIEW_FROM_HERE                                      :{GREEN}{CARGO_SHORT}來自本站
+STR_STATION_VIEW_VIA_HERE                                       :{GREEN}{CARGO_SHORT}途經本站
+STR_STATION_VIEW_TO_HERE                                        :{GREEN}{CARGO_SHORT}前往本站
 STR_STATION_VIEW_NONSTOP                                        :{YELLOW}{CARGO_SHORT} 直達該站
 
 STR_STATION_VIEW_GROUP_S_V_D                                    :來源-途經-目的地
@@ -4255,7 +4255,7 @@ STR_BUY_VEHICLE_ROAD_VEHICLE_ALL_CAPTION                        :購買車輛
 STR_BUY_VEHICLE_SHIP_CAPTION                                    :購買船舶
 STR_BUY_VEHICLE_AIRCRAFT_CAPTION                                :購買飛機
 
-STR_PURCHASE_INFO_COST_WEIGHT                                   :{BLACK}費用：{GOLD}{CURRENCY_LONG}{BLACK} 載重：{GOLD}{WEIGHT_SHORT}
+STR_PURCHASE_INFO_COST_WEIGHT                                   :{BLACK}費用：{GOLD}{CURRENCY_LONG}{BLACK}　載重：{GOLD}{WEIGHT_SHORT}
 STR_PURCHASE_INFO_COST_REFIT_WEIGHT                             :{BLACK}費用：{GOLD}{CURRENCY_LONG}{BLACK}（改裝費用：{GOLD}{CURRENCY_LONG}{BLACK}）載重：{GOLD}{WEIGHT_SHORT}
 STR_PURCHASE_INFO_SPEED_POWER                                   :{BLACK}速度：{GOLD}{VELOCITY}{BLACK}　功率：{GOLD}{POWER}
 STR_PURCHASE_INFO_SPEED                                         :{BLACK}速度：{GOLD}{VELOCITY}
@@ -4265,7 +4265,7 @@ STR_PURCHASE_INFO_RUNNINGCOST_YEAR                              :{BLACK}營運�
 STR_PURCHASE_INFO_RUNNINGCOST_PERIOD                            :{BLACK}營運成本：{GOLD}{CURRENCY_LONG}/週期
 STR_PURCHASE_INFO_CAPACITY                                      :{BLACK}容量：{GOLD}{CARGO_LONG}{STRING}
 STR_PURCHASE_INFO_REFITTABLE                                    :（可改裝）
-STR_PURCHASE_INFO_DESIGNED_LIFE                                 :{BLACK}設計年份：{GOLD}{NUM}{BLACK} 使用年限：{GOLD}{COMMA} 年
+STR_PURCHASE_INFO_DESIGNED_LIFE                                 :{BLACK}設計年份：{GOLD}{NUM}{BLACK}　使用年限：{GOLD}{COMMA} 年
 STR_PURCHASE_INFO_RELIABILITY                                   :{BLACK}最大可靠度：{GOLD}{COMMA}%
 STR_PURCHASE_INFO_COST                                          :{BLACK}費用：{GOLD}{CURRENCY_LONG}
 STR_PURCHASE_INFO_COST_REFIT                                    :{BLACK}費用：{GOLD}{CURRENCY_LONG}{BLACK}（改裝費用：{GOLD}{CURRENCY_LONG}{BLACK}）
@@ -4273,7 +4273,7 @@ STR_PURCHASE_INFO_WEIGHT_CWEIGHT                                :{BLACK}載重�
 STR_PURCHASE_INFO_COST_SPEED                                    :{BLACK}費用：{GOLD}{CURRENCY_LONG}{BLACK} 速度：{GOLD}{VELOCITY}
 STR_PURCHASE_INFO_COST_REFIT_SPEED                              :{BLACK}費用：{GOLD}{CURRENCY_LONG}{BLACK}（改裝費用：{GOLD}{CURRENCY_LONG}{BLACK}）速度：{GOLD}{VELOCITY}
 STR_PURCHASE_INFO_AIRCRAFT_CAPACITY                             :{BLACK}容量：{GOLD}{CARGO_LONG}、{CARGO_LONG}
-STR_PURCHASE_INFO_PWAGPOWER_PWAGWEIGHT                          :{BLACK}動力車廂：{GOLD}+{POWER}{BLACK} 載重：{GOLD}+{WEIGHT_SHORT}
+STR_PURCHASE_INFO_PWAGPOWER_PWAGWEIGHT                          :{BLACK}動力車廂：{GOLD}+{POWER}{BLACK}　載重：{GOLD}+{WEIGHT_SHORT}
 STR_PURCHASE_INFO_REFITTABLE_TO                                 :{BLACK}可改裝為：{GOLD}{STRING}
 STR_PURCHASE_INFO_ALL_TYPES                                     :所有貨物種類
 STR_PURCHASE_INFO_NONE                                          :無
@@ -4380,7 +4380,7 @@ STR_DEPOT_VEHICLE_TOOLTIP_CHAIN                                 :{BLACK}車輛 {
 STR_DEPOT_VEHICLE_TOOLTIP_CARGO                                 :{}{CARGO_LONG}（{CARGO_SHORT}）
 
 ###length VEHICLE_TYPES
-STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}列車 - 拖放車廂可加掛或解聯，點選右鍵可顯示詳細資訊。按住 <Ctrl> 點選可同時操作該車廂與其之後的所有車廂。同時按住 <Ctrl> 及 <Shift> 鍵可顯示貨物種類
+STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}列車 - 拖放車廂可加掛或解聯，點選右鍵可顯示詳細資訊。按住 <Ctrl> 點選可一併拖移該車廂與其後的所有車廂。同時按住 <Ctrl> 及 <Shift> 鍵可顯示貨物種類
 STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}車輛 - 點選右鍵可顯示詳細資訊。同時按住 <Ctrl> 及 <Shift> 鍵可顯示貨物種類
 STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}船舶 - 點選右鍵可顯示詳細資訊。同時按住 <Ctrl> 及 <Shift> 鍵可顯示貨物種類
 STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}飛機 - 點選右鍵可顯示詳細資訊。同時按住 <Ctrl> 及 <Shift> 鍵可顯示貨物種類
@@ -4849,7 +4849,7 @@ STR_ORDER_STOP_ORDER                                            :（停止）
 STR_ORDER_WAIT_TO_UNBUNCH                                       :（等候調節班次）
 
 STR_ORDER_GO_TO_STATION                                         :{STRING} {STATION}
-STR_ORDER_GO_TO_STATION_CAN_T_USE_STATION                       :{PUSH_COLOUR}{RED}(不能使用車站){POP_COLOUR} {STRING} {STATION}
+STR_ORDER_GO_TO_STATION_CAN_T_USE_STATION                       :{PUSH_COLOUR}{RED}（不能使用車站）{POP_COLOUR} {STRING} {STATION}
 
 STR_ORDER_IMPLICIT                                              :（自動）
 
@@ -5139,7 +5139,7 @@ STR_ERROR_SCREENSHOT_FAILED                                     :畫面擷取失
 
 # Error message titles
 STR_ERROR_MESSAGE_CAPTION                                       :{YELLOW}訊息
-STR_ERROR_MESSAGE_CAPTION_OTHER_COMPANY                         :{YELLOW}來自 {COMPANY} 的訊息
+STR_ERROR_MESSAGE_CAPTION_OTHER_COMPANY                         :{YELLOW}來自{COMPANY}的訊息
 
 # Generic construction errors
 STR_ERROR_OFF_EDGE_OF_MAP                                       :超過地圖邊界
