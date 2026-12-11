@@ -1705,8 +1705,9 @@ static void DrawRoadBits(TileInfo *ti)
 	}
 
 	/* Draw extra details. */
+    bool snowy_trees = roadside == Roadside::Trees && _settings_game.game_creation.landscape == LandscapeType::Arctic && IsOnSnowOrDesert(ti->tile);
 	for (const DrawRoadTileStruct *drts = _road_display_table[to_underlying(roadside)][(road | tram).base()]; drts->image != 0; drts++) {
-		DrawRoadDetail(drts->image, ti, drts->subcoord_x, drts->subcoord_y, 0x10, is_transparent);
+		DrawRoadDetail(snowy_trees ? SPR_ROADSIDE_TREE_SNOW : drts->image, ti, drts->subcoord_x, drts->subcoord_y, 0x10, is_transparent);
 	}
 }
 
