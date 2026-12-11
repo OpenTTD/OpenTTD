@@ -34,9 +34,12 @@ GameInstance::GameInstance() :
 	ScriptInstance("GS")
 {}
 
-void GameInstance::Initialize(GameInfo *info)
+void GameInstance::Initialize(GameInfo *info, GameID id, GSCapabilities already_used_capabilities)
 {
 	this->api_version = info->GetAPIVersion();
+	this->required_capabilities = info->required_capabilities;
+	this->required_capabilities.Reset(already_used_capabilities);
+	this->id = id;
 
 	/* Register the GameController */
 	SQGSController_Register(*this->engine);
@@ -49,7 +52,7 @@ void GameInstance::RegisterAPI()
 	ScriptInstance::RegisterAPI();
 
 	/* Register all classes */
-	SQGS_RegisterAll(*this->engine);
+	SQGS_RegisterAll(*this->engine, this->required_capabilities);
 
 	if (!this->LoadCompatibilityScripts(Subdirectory::Gs, GameInfo::ApiVersions)) this->Died();
 
@@ -58,7 +61,7 @@ void GameInstance::RegisterAPI()
 
 int GameInstance::GetSetting(const std::string &name)
 {
-	return GameConfig::GetConfig()->GetSetting(name);
+	return GameConfig::GetConfig(this->id)->GetSetting(name);
 }
 
 ScriptInfo *GameInstance::FindLibrary(const std::string &library, int version)
@@ -95,9 +98,14 @@ void GameInstance::Died()
  */
 void CcGame(Commands cmd, const CommandCost &result, const CommandDataBuffer &data, CommandDataBuffer result_data)
 {
-	if (Game::GetInstance()->DoCommandCallback(result, data, std::move(result_data), cmd)) {
-		Game::GetInstance()->Continue();
+	for (GameID id{}; id < Game::GetCurrentCountOfInstances(); ++id) {
+		if (!Game::GetInstance(id)->IsWaitingForServer()) continue;
+		if (Game::GetInstance(id)->DoCommandCallback(result, data, std::move(result_data), cmd)) {
+			Game::GetInstance(id)->Continue();
+		}
+		return;
 	}
+	NOT_REACHED();
 }
 
 CommandCallbackData *GameInstance::GetDoCommandCallback()

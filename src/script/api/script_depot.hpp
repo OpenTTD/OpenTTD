@@ -48,6 +48,7 @@ public:
 	 * @exception ScriptError::ERR_NAME_IS_NOT_UNIQUE
 	 * @return True if the name was changed.
 	 * @note Hangar names can't be set.
+	 * @api game.Company
 	 */
 	static bool SetName(TileIndex tile, Text *name);
 };
