@@ -97,12 +97,13 @@ bool HandleBootstrap();
 extern void CheckCaches();
 extern Company *DoStartupNewCompany(bool is_ai, CompanyID company = CompanyID::Invalid());
 extern void OSOpenBrowser(const std::string &url);
-extern void ShowOSErrorBox(std::string_view buf, bool system);
+extern void ShowOSErrorBox(std::string_view buf, bool system, bool dedicated);
 extern std::string _config_file;
 
 bool _save_config = false;
 bool _request_newgrf_scan = false;
 NewGRFScanCallback *_request_newgrf_scan_callback = nullptr;
+static bool _dedicated = false; ///< Whether we are a dedicated server.
 
 /**
  * Error handling for fatal user errors.
@@ -111,7 +112,7 @@ NewGRFScanCallback *_request_newgrf_scan_callback = nullptr;
  */
 void UserErrorI(const std::string &str)
 {
-	ShowOSErrorBox(str, false);
+	ShowOSErrorBox(str, false, _dedicated || _network_dedicated);
 	if (VideoDriver::GetInstance() != nullptr) VideoDriver::GetInstance()->Stop();
 
 #ifdef __EMSCRIPTEN__
@@ -129,7 +130,7 @@ void UserErrorI(const std::string &str)
 void FatalErrorI(const std::string &str)
 {
 	if (VideoDriver::GetInstance() == nullptr || VideoDriver::GetInstance()->HasGUI()) {
-		ShowOSErrorBox(str, true);
+		ShowOSErrorBox(str, true, _dedicated || _network_dedicated);
 	}
 
 	/* Set the error message for the crash log and then invoke it. */
@@ -497,7 +498,6 @@ int openttd_main(std::span<std::string_view> arguments)
 	std::string music_set;
 	Dimension resolution = {0, 0};
 	std::unique_ptr<AfterNewGRFScan> scanner = std::make_unique<AfterNewGRFScan>();
-	bool dedicated = false;
 	bool only_local_path = false;
 
 	extern bool _dedicated_forks;
@@ -524,7 +524,7 @@ int openttd_main(std::span<std::string_view> arguments)
 			sounddriver = "null";
 			videodriver = "dedicated";
 			blitter = "null";
-			dedicated = true;
+			_dedicated = true;
 			SetDebugString("net=4", ShowInfoI);
 			if (!mgo.opt.empty()) {
 				scanner->dedicated_host = ParseFullConnectionString(mgo.opt, scanner->dedicated_port);
@@ -656,8 +656,8 @@ int openttd_main(std::span<std::string_view> arguments)
 	DeterminePaths(arguments[0], only_local_path);
 	TarScanner::DoScan(TarScanner::Mode::Baseset);
 
-	if (dedicated) Debug(Facility::Net, Severity::Notice, "Starting dedicated server, version {}", _openttd_revision);
-	if (_dedicated_forks && !dedicated) _dedicated_forks = false;
+	if (_dedicated) Debug(Facility::Net, Severity::Notice, "Starting dedicated server, version {}", _openttd_revision);
+	if (_dedicated_forks && !_dedicated) _dedicated_forks = false;
 
 #if defined(UNIX)
 	/* We must fork here, or we'll end up without some resources we need (like sockets) */

@@ -10,7 +10,7 @@
 #ifndef MACOS_H
 #define MACOS_H
 
-void ShowMacDialog(std::string_view title, std::string_view message, std::string_view button_label);
+void ShowMacDialog(std::string_view title, std::string_view message, std::string_view button_label, bool dedicated = false);
 
 std::tuple<int, int, int> GetMacOSVersion();
 
