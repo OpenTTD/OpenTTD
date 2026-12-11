@@ -49,7 +49,7 @@ jobs:
             mkdir $1
 
             # Extract the zip version of the release
-            unzip ../openttd-*-windows-$2.zip -d $1
+            7z e ../openttd-*-windows-$2.zip -o $1
 
             # Remove the extraneous directory
             mv $1/openttd-*-windows-$2/* $1/
@@ -79,7 +79,7 @@ jobs:
         echo "::endgroup::"
 
         echo "::group::Unpack OpenGFX2"
-        unzip opengfx2_classic.zip
+        7z e opengfx2_classic.zip
         tar xf OpenGFX2_Classic-0.8.tar
         echo "::endgroup::"
 
@@ -96,7 +96,7 @@ jobs:
         echo "::endgroup::"
 
         echo "::group::Unpack OpenGFX"
-        unzip openmsx-all.zip
+        7z e openmsx-all.zip
         tar xf openmsx-*.tar
         echo "::endgroup::"
 
@@ -113,7 +113,7 @@ jobs:
         echo "::endgroup::"
 
         echo "::group::Unpack OpenSFX"
-        unzip opensfx-all.zip
+        7z e opensfx-all.zip
         tar xf opensfx-*.tar
         echo "::endgroup::"
 
