@@ -31,7 +31,6 @@ jobs:
         install: >-
           git
           make
-          unzip
         pacboy: >-
           cmake:p
           gcc:p
@@ -55,7 +54,7 @@ jobs:
         echo "::endgroup::"
 
         echo "::group::Unpack OpenGFX"
-        unzip opengfx-all.zip
+        7z e opengfx-all.zip
         echo "::endgroup::"
 
         rm -f opengfx-all.zip
