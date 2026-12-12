@@ -318,27 +318,45 @@ static bool ShipEngineCapacitySorter(const GUIEngineListItem &a, const GUIEngine
 
 /* Aircraft sorting functions */
 
-/** Determines order of aircraft by cargo. @copydoc GUIList::Sorter */
+/**
+ * Get the capacity shown in an aircraft list.
+ * @param e Aircraft engine.
+ * @param capacities Capacities for the current cargo filter.
+ * @return The filtered capacity, or the total default capacity if no refit is available.
+ */
+static AircraftCapacity GetAircraftCapacity(const Engine *e, const AircraftCapacities &capacities)
+{
+	if (auto it = capacities.find(e->index); it != capacities.end()) return it->second;
+
+	uint16_t mail;
+	uint capacity = e->GetDisplayDefaultCapacity(&mail);
+	return {capacity + mail, 0};
+}
+
+/**
+ * Compare the capacities of the aircraft displayed in the two rows.
+ * @param a,b List items to compare.
+ * @param capacities Capacities for the current cargo filter.
+ * @return True if a precedes b in the selected sort order.
+ */
+static bool CompareAircraftCapacity(const GUIEngineListItem &a, const GUIEngineListItem &b, const AircraftCapacities &capacities)
+{
+	auto get_capacity = [&capacities](const GUIEngineListItem &item) {
+		const Engine *e = Engine::Get(item.engine_id);
+		if (e->display_last_variant != EngineID::Invalid()) e = Engine::Get(e->display_last_variant);
+		return GetAircraftCapacity(e, capacities);
+	};
+
+	auto r = get_capacity(a) <=> get_capacity(b);
+	if (r == 0) return EngineNumberSorter(a, b);
+	return _engine_sort_direction ? r > 0 : r < 0;
+}
+
+/** Determines order of aircraft by total capacity. @copydoc GUIList::Sorter */
 static bool AircraftEngineCargoSorter(const GUIEngineListItem &a, const GUIEngineListItem &b)
 {
-	const Engine *e_a = Engine::Get(a.engine_id);
-	const Engine *e_b = Engine::Get(b.engine_id);
-
-	uint16_t mail_a, mail_b;
-	int va = e_a->GetDisplayDefaultCapacity(&mail_a);
-	int vb = e_b->GetDisplayDefaultCapacity(&mail_b);
-	int r = va - vb;
-
-	if (r == 0) {
-		/* The planes have the same passenger capacity. Check mail capacity instead */
-		r = mail_a - mail_b;
-
-		if (r == 0) {
-			/* Use EngineID to sort instead since we want consistent sorting */
-			return EngineNumberSorter(a, b);
-		}
-	}
-	return _engine_sort_direction ? r > 0 : r < 0;
+	static const AircraftCapacities unfiltered;
+	return CompareAircraftCapacity(a, b, unfiltered);
 }
 
 /** Determines order of aircraft by range. @copydoc GUIList::Sorter */
@@ -918,8 +936,9 @@ static void DrawEngineBadgeColumn(const Rect &r, int column_group, const GUIBadg
  * @param selected_group the group to list the engines of
  * @param badge_classes The badges associated with the drawn engine.
  * @param sort_criteria The sort criteria to use for the engines.
+ * @param aircraft_capacities Aircraft capacities for the selected cargo, if filtered.
  */
-void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_list, const Scrollbar &sb, EngineID selected_id, bool show_count, GroupID selected_group, const GUIBadgeClasses &badge_classes, uint8_t sort_criteria)
+void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_list, const Scrollbar &sb, EngineID selected_id, bool show_count, GroupID selected_group, const GUIBadgeClasses &badge_classes, uint8_t sort_criteria, const AircraftCapacities &aircraft_capacities)
 {
 	static const VehicleTypeIndexArray<int8_t> sprite_y_offsets = { 0, 0, -1, -1 };
 
@@ -1107,8 +1126,10 @@ void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_li
 							total_capacity = GetTotalCapacityOfArticulatedParts(item.engine_id);
 							break;
 						case VehicleType::Ship:
-						case VehicleType::Aircraft:
 							total_capacity = e->GetDisplayDefaultCapacity();
+							break;
+						case VehicleType::Aircraft:
+							total_capacity = GetAircraftCapacity(e, aircraft_capacities).capacity;
 							break;
 						default:
 							NOT_REACHED();
@@ -1223,6 +1244,7 @@ struct BuildVehicleWindow : Window {
 	EngineID sel_engine = EngineID::Invalid(); ///< Currently selected engine, or #EngineID::Invalid()
 	EngineID rename_engine = EngineID::Invalid(); ///< Engine being renamed.
 	GUIEngineList eng_list{};
+	AircraftCapacities aircraft_capacities; ///< Capacities for sorting and drawing refitted aircraft.
 	CargoType cargo_filter_criteria{}; ///< Selected cargo filter
 	int details_height = 0; ///< Minimal needed height of the details panels, in text lines (found so far).
 	Scrollbar *vscroll = nullptr;
@@ -1358,6 +1380,17 @@ struct BuildVehicleWindow : Window {
 		this->eng_list.SetFilterState(this->cargo_filter_criteria != CargoFilterCriteria::CF_ANY);
 	}
 
+	/**
+	 * Test a purchase in this depot.
+	 * @param engine Engine to buy.
+	 * @param cargo Cargo to refit to, or INVALID_CARGO for the default configuration.
+	 * @return Build command result including the cost and refitted capacities.
+	 */
+	auto TestEngine(EngineID engine, CargoType cargo) const
+	{
+		return Command<Commands::BuildVehicle>::Do(DoCommandFlag::QueryCost, TileIndex(this->window_number), engine, true, cargo, ClientID::Invalid);
+	}
+
 	void SelectEngine(EngineID engine)
 	{
 		CargoType cargo = this->cargo_filter_criteria;
@@ -1372,7 +1405,7 @@ struct BuildVehicleWindow : Window {
 
 		if (!this->listview_mode) {
 			/* Query for cost and refitted capacity */
-			auto [ret, veh_id, refit_capacity, refit_mail, cargo_capacities] = Command<Commands::BuildVehicle>::Do(DoCommandFlag::QueryCost, TileIndex(this->window_number), this->sel_engine, true, cargo, ClientID::Invalid);
+			auto [ret, veh_id, refit_capacity, refit_mail, cargo_capacities] = this->TestEngine(this->sel_engine, cargo);
 			if (ret.Succeeded()) {
 				this->te.cost          = ret.GetCost() - e->GetCost();
 				this->te.capacity      = refit_capacity;
@@ -1600,6 +1633,28 @@ struct BuildVehicleWindow : Window {
 		this->SelectEngine(sel_id);
 	}
 
+	/** Query refits once when rebuilding the list, so sorting and drawing use the same capacity. */
+	void CacheAircraftCapacities()
+	{
+		for (const auto &item : this->eng_list) {
+			const Engine *e = Engine::Get(item.engine_id);
+			AircraftCapacity result{};
+			if (e->GetDefaultCargoType() == this->cargo_filter_criteria) {
+				result.capacity = e->GetDisplayDefaultCapacity(&result.mail);
+			} else if (this->listview_mode || item.flags.Test(EngineDisplayFlag::Shaded)) {
+				continue;
+			} else if (item.engine_id == this->sel_engine) {
+				if (this->te.cargo != this->cargo_filter_criteria) continue;
+				result = {this->te.capacity, this->te.mail_capacity};
+			} else {
+				auto [ret, veh_id, capacity, mail, cargo_capacities] = this->TestEngine(item.engine_id, this->cargo_filter_criteria);
+				if (ret.Failed()) continue;
+				result = {capacity, mail};
+			}
+			this->aircraft_capacities.emplace(item.engine_id, result);
+		}
+	}
+
 	/** Generate the list of vehicles. */
 	void GenerateBuildList()
 	{
@@ -1649,7 +1704,16 @@ struct BuildVehicleWindow : Window {
 		}
 
 		_engine_sort_direction = this->descending_sort_order;
-		EngList_Sort(this->eng_list, GetEngineSortFunctions(this->vehicle_type)[this->sort_criteria]);
+		auto sorter = GetEngineSortFunctions(this->vehicle_type)[this->sort_criteria];
+		this->aircraft_capacities.clear();
+		if (sorter == AircraftEngineCargoSorter && this->cargo_filter_criteria < NUM_CARGO) {
+			this->CacheAircraftCapacities();
+			std::ranges::sort(this->eng_list, [this](const GUIEngineListItem &a, const GUIEngineListItem &b) {
+				return CompareAircraftCapacity(a, b, this->aircraft_capacities);
+			});
+		} else {
+			EngList_Sort(this->eng_list, sorter);
+		}
 
 		this->eng_list.swap(list);
 		GUIEngineListAddChildren(this->eng_list, list, EngineID::Invalid(), 0);
@@ -1920,7 +1984,8 @@ struct BuildVehicleWindow : Window {
 					false,
 					DEFAULT_GROUP,
 					this->badge_classes,
-					this->sort_criteria
+					this->sort_criteria,
+					this->aircraft_capacities
 				);
 				break;
 
