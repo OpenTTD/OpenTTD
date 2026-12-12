@@ -1405,13 +1405,11 @@ struct BuildVehicleWindow : Window {
 
 		if (!this->listview_mode) {
 			/* Query for cost and refitted capacity */
-			auto [ret, veh_id, refit_capacity, refit_mail, cargo_capacities] = this->TestEngine(this->sel_engine, cargo);
-			if (ret.Succeeded()) {
-				this->te.cost          = ret.GetCost() - e->GetCost();
-				this->te.capacity      = refit_capacity;
-				this->te.mail_capacity = refit_mail;
-				this->te.cargo         = !IsValidCargoType(cargo) ? e->GetDefaultCargoType() : cargo;
-				this->te.all_capacities = cargo_capacities;
+			auto result = this->TestEngine(this->sel_engine, cargo);
+			if (const auto &ret = ExtractCommandCost(result); ret.Succeeded()) {
+				std::tie(std::ignore, std::ignore, this->te.capacity, this->te.mail_capacity, this->te.all_capacities) = result;
+				this->te.cost = ret.GetCost() - e->GetCost();
+				this->te.cargo = !IsValidCargoType(cargo) ? e->GetDefaultCargoType() : cargo;
 				return;
 			}
 		}
@@ -1647,9 +1645,9 @@ struct BuildVehicleWindow : Window {
 				if (this->te.cargo != this->cargo_filter_criteria) continue;
 				result = {this->te.capacity, this->te.mail_capacity};
 			} else {
-				auto [ret, veh_id, capacity, mail, cargo_capacities] = this->TestEngine(item.engine_id, this->cargo_filter_criteria);
+				CommandCost ret;
+				std::tie(ret, std::ignore, result.capacity, result.mail, std::ignore) = this->TestEngine(item.engine_id, this->cargo_filter_criteria);
 				if (ret.Failed()) continue;
-				result = {capacity, mail};
 			}
 			this->aircraft_capacities.emplace(item.engine_id, result);
 		}
