@@ -1746,8 +1746,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :不顯示
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :自家公司
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :所有公司
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :使用 <Enter> 與隊伍聊天：{STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :選擇是否以 <ENTER> 鍵取代 <Ctrl+ENTER> 鍵作切換公眾交談窗與公司內部交談窗之用。
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :若情況許可則無需按修飾鍵直接開啟隊伍聊天：{STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :設定按「聊天」鍵時優先開啟公司內部聊天，而非公開聊天（僅在非觀眾模式，且該公司有多名玩家操控時生效）
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :滾輪地圖捲動速度：{STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :控制系統偵測滑鼠滾輪捲動的靈敏度。
@@ -2513,7 +2513,7 @@ STR_NETWORK_START_SERVER_VISIBILITY_LABEL                       :{BLACK}可見�
 STR_NETWORK_START_SERVER_VISIBILITY_TOOLTIP                     :{BLACK}其他玩家是否能在公開列表中看到你的伺服器
 STR_NETWORK_START_SERVER_CLIENTS_SELECT                         :{BLACK}{NUM} 玩家
 STR_NETWORK_START_SERVER_NUMBER_OF_CLIENTS                      :{BLACK}用戶端上限：
-STR_NETWORK_START_SERVER_NUMBER_OF_CLIENTS_TOOLTIP              :{BLACK}選擇連線人數上限，但不是每個名額都要有人連線
+STR_NETWORK_START_SERVER_NUMBER_OF_CLIENTS_TOOLTIP              :{BLACK}選擇可參加玩家人數上限，即使名額未滿亦能開始遊戲
 STR_NETWORK_START_SERVER_COMPANIES_SELECT                       :{BLACK}{NUM} 公司
 STR_NETWORK_START_SERVER_NUMBER_OF_COMPANIES                    :{BLACK}公司上限：
 STR_NETWORK_START_SERVER_NUMBER_OF_COMPANIES_TOOLTIP            :{BLACK}限制伺服器可以建立的公司數量
@@ -2521,21 +2521,21 @@ STR_NETWORK_START_SERVER_NUMBER_OF_COMPANIES_TOOLTIP            :{BLACK}限制�
 STR_NETWORK_START_SERVER_NEW_GAME_NAME_OSKTITLE                 :{BLACK}為連線遊戲輸入一個名稱
 
 # Network connecting window
-STR_NETWORK_CONNECTING_CAPTION                                  :{WHITE}連線中...
+STR_NETWORK_CONNECTING_CAPTION                                  :{WHITE}連線中……
 
 STR_NETWORK_CONNECTING_WAITING                                  :{BLACK}在您之前有 {NUM} 個用戶端
-STR_NETWORK_CONNECTING_DOWNLOADING_1                            :{BLACK}{BYTES} 目前已下載
-STR_NETWORK_CONNECTING_DOWNLOADING_2                            :{BLACK}{BYTES} / {BYTES} 已下載
+STR_NETWORK_CONNECTING_DOWNLOADING_1                            :{BLACK}目前已下載 {BYTES}
+STR_NETWORK_CONNECTING_DOWNLOADING_2                            :{BLACK}目前已下載 {BYTES} / {BYTES}
 
 ###length 6
-STR_NETWORK_CONNECTING_1                                        :{BLACK}(1/6) 連線中...
-STR_NETWORK_CONNECTING_2                                        :{BLACK}(2/6) 認證中...
-STR_NETWORK_CONNECTING_3                                        :{BLACK}(3/6) 等待中...
-STR_NETWORK_CONNECTING_4                                        :{BLACK}(4/6) 下載地圖中...
-STR_NETWORK_CONNECTING_5                                        :{BLACK}(5/6) 資料處理中...
-STR_NETWORK_CONNECTING_6                                        :{BLACK}(6/6) 註冊中...
+STR_NETWORK_CONNECTING_1                                        :{BLACK}（1/6）連線中……
+STR_NETWORK_CONNECTING_2                                        :{BLACK}（2/6）認證中……
+STR_NETWORK_CONNECTING_3                                        :{BLACK}（3/6）等待中……
+STR_NETWORK_CONNECTING_4                                        :{BLACK}（4/6）下載地圖中……
+STR_NETWORK_CONNECTING_5                                        :{BLACK}（5/6）資料處理中……
+STR_NETWORK_CONNECTING_6                                        :{BLACK}（6/6）註冊中……
 
-STR_NETWORK_CONNECTION_DISCONNECT                               :{BLACK}斷線
+STR_NETWORK_CONNECTION_DISCONNECT                               :{BLACK}下線
 
 STR_NETWORK_NEED_GAME_PASSWORD_CAPTION                          :{WHITE}伺服器受保護，輸入密碼
 
@@ -2551,7 +2551,7 @@ STR_NETWORK_CLIENT_LIST_SERVER_NAME_TOOLTIP                     :{BLACK}你正�
 STR_NETWORK_CLIENT_LIST_SERVER_NAME_EDIT_TOOLTIP                :{BLACK}編輯伺服器名稱
 STR_NETWORK_CLIENT_LIST_SERVER_NAME_QUERY_CAPTION               :伺服器名稱
 STR_NETWORK_CLIENT_LIST_SERVER_VISIBILITY                       :{BLACK}可見性
-STR_NETWORK_CLIENT_LIST_SERVER_VISIBILITY_TOOLTIP               :其他玩家是否能在公開列表中看到你的伺服器
+STR_NETWORK_CLIENT_LIST_SERVER_VISIBILITY_TOOLTIP               :{BLACK}其他玩家是否能在公開列表中看到你的伺服器
 STR_NETWORK_CLIENT_LIST_SERVER_INVITE_CODE                      :{BLACK}邀請碼
 STR_NETWORK_CLIENT_LIST_SERVER_INVITE_CODE_TOOLTIP              :{BLACK}其他玩家可使用以進入伺服器的邀請碼
 STR_NETWORK_CLIENT_LIST_SERVER_CONNECTION_TYPE                  :{BLACK}連線類型
@@ -2616,15 +2616,15 @@ STR_COMPANY_VIEW_JOIN_TOOLTIP                                   :{BLACK}加入�
 
 # Network chat
 STR_NETWORK_CHAT_SEND                                           :{BLACK}傳送
-STR_NETWORK_CHAT_COMPANY_CAPTION                                :[團隊]：
-STR_NETWORK_CHAT_CLIENT_CAPTION                                 :[私人] {STRING}：
-STR_NETWORK_CHAT_ALL_CAPTION                                    :[全員] ：
+STR_NETWORK_CHAT_COMPANY_CAPTION                                :[隊伍]：
+STR_NETWORK_CHAT_CLIENT_CAPTION                                 :[密語] {STRING}：
+STR_NETWORK_CHAT_ALL_CAPTION                                    :[全體]：
 
-STR_NETWORK_CHAT_COMPANY                                        :[團隊] {STRING}：{WHITE}{STRING}
-STR_NETWORK_CHAT_TO_COMPANY                                     :[團隊] 給 {STRING}：{WHITE}{STRING}
-STR_NETWORK_CHAT_CLIENT                                         :[私人] {STRING}：{WHITE}{STRING}
-STR_NETWORK_CHAT_TO_CLIENT                                      :[私人] 給 {STRING}：{WHITE}{STRING}
-STR_NETWORK_CHAT_ALL                                            :[全員] {STRING}：{WHITE}{STRING}
+STR_NETWORK_CHAT_COMPANY                                        :[隊伍] {STRING}：{WHITE}{STRING}
+STR_NETWORK_CHAT_TO_COMPANY                                     :[隊伍] 給 {STRING}：{WHITE}{STRING}
+STR_NETWORK_CHAT_CLIENT                                         :[密語] {STRING}：{WHITE}{STRING}
+STR_NETWORK_CHAT_TO_CLIENT                                      :[密語] 給 {STRING}：{WHITE}{STRING}
+STR_NETWORK_CHAT_ALL                                            :[全體] {STRING}：{WHITE}{STRING}
 STR_NETWORK_CHAT_EXTERNAL                                       :[{STRING}] {STRING}：{WHITE}{STRING}
 STR_NETWORK_CHAT_OSKTITLE                                       :{BLACK}輸入要聊天的文字
 

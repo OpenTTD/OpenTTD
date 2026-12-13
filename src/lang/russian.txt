@@ -801,15 +801,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Переклю�
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Доставлено
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Переключить отображение графика грузов, доставленных в город
 
-STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - График грузоперевозок
-STR_GRAPH_STATION_RANGE_ACCEPTED                                :Принимаемый
-STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Груз, принимаемый этой станцией
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Графики грузоперевозок
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Принято
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Объёмы грузов и количество пассажиров, доставленных на эту станцию
 STR_GRAPH_STATION_RANGE_WAITING                                 :В ожидании
-STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Груз, ожидающий отправки с этой станции
-STR_GRAPH_STATION_RANGE_SUPPLY                                  :Поставленный
-STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Объёмы груза, поставленного на эту станцию
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Объёмы грузов и количество пассажиров, ожидающих отправки с этой станции
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Поставлено
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Объёмы грузов, поставленных на эту станцию от предприятий, и количество пришедших пассажиров
 STR_GRAPH_STATION_RANGE_LOST                                    :Потери
-STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Количество груза, потерянного на этой станции
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Объёмы грузов, вовремя не отправленных и потерянных на этой станции
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Показать составляющие части рейтинга
 
@@ -1897,8 +1897,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :нет
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :только для своей компании
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :для всех компаний
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Использовать Enter для командного чата: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Использовать «Enter» для командного чата, а «Ctrl+Enter» - для общего
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Командный чат по умолчанию: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Нажатие клавиши «Чат» будет открывать командный чат, а не общий (при условии что он доступен, то есть игрок не в режиме наблюдателя и компанией управляют несколько игроков).
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Скорость смещения обзора прокруткой колеса мыши: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Настройка скорости смещения обзора с помощью колеса прокрутки
@@ -4129,7 +4129,7 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Прих
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Приход за минуту и рейтинг:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
-STR_STATION_VIEW_GRAPH                                          :График
+STR_STATION_VIEW_GRAPH                                          :Графики
 STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Показать графики грузов, проходящих через эту станцию
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Группировать
