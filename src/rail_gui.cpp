@@ -1115,6 +1115,7 @@ public:
 struct BuildRailStationWindow : public PickerWindow {
 private:
 	uint coverage_height = 0; ///< Height of the coverage texts.
+	bool mouse_over_coverage_text = false; ///< Whether the cursor is at the height range of the coverage texts.
 
 	/**
 	 * Verify whether the currently selected station size is allowed after selecting a new station class/type.
@@ -1187,6 +1188,11 @@ public:
 		this->PickerWindow::OnInvalidateData(data, gui_scope);
 	}
 
+	void OnMouseOver(Point pt, [[maybe_unused]] WidgetID widget) override
+	{
+		this->mouse_over_coverage_text = pt.y > this->height - static_cast<int>(this->coverage_height);
+	}
+
 	void OnPaint() override
 	{
 		const StationSpec *statspec = StationClass::Get(_station_gui.sel_class)->GetSpec(_station_gui.sel_type);
@@ -1227,10 +1233,9 @@ public:
 		if (statspec != nullptr) r.top = DrawBadgeNameList(r, statspec->badges, GrfSpecFeature::Stations);
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, false) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, true);
-		/* Resize background if the window is too small.
-		 * Never make the window smaller to avoid oscillating if the size change affects the acceptance.
-		 * (This is the case, if making the window bigger moves the mouse into the window.) */
-		if (r.top > bottom) {
+		/* Resize background if the space needed for texts changed.
+		 * In order to avoid oscillating do not shrink window when shrinking could potentially move the mouse out of the window. */
+		if (r.top > bottom || (!this->mouse_over_coverage_text && r.top < bottom)) {
 			this->coverage_height += r.top - bottom;
 			this->ReInit();
 		}
