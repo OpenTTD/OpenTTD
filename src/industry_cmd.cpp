@@ -354,6 +354,8 @@ static void DrawTile_Industry(TileInfo *ti)
 				indts = GetIndustryTileSpec(gfx);
 			}
 		}
+
+		if (gfx >= NEW_INDUSTRYTILEOFFSET) return;
 	}
 
 	const DrawBuildingsTileStruct *dits = &_industry_draw_tile_data[gfx << 2 | (indts->anim_state ?
@@ -387,7 +389,7 @@ static void DrawTile_Industry(TileInfo *ti)
 
 	{
 		int proc = dits->draw_proc - 1;
-		if (proc >= 0) _industry_draw_tile_procs[proc](ti);
+		if (IsInsideMM(proc, 0, std::size(_industry_draw_tile_procs))) _industry_draw_tile_procs[proc](ti);
 	}
 }
 
