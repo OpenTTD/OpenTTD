@@ -272,7 +272,7 @@ STR_TRUNCATION_ELLIPSIS                                         :……
 
 # Common window strings
 STR_LIST_FILTER_TITLE                                           :{BLACK}篩選：
-STR_LIST_FILTER_OSKTITLE                                        :{BLACK}輸入一個或多個關鍵字詞以篩選此列表
+STR_LIST_FILTER_OSKTITLE                                        :{BLACK}輸入關鍵字詞篩選
 STR_LIST_FILTER_TOOLTIP                                         :{BLACK}輸入一個或多個關鍵字詞以篩選您想查閱或更改的選項
 
 STR_TOOLTIP_GROUP_ORDER                                         :{BLACK}選擇群組次序

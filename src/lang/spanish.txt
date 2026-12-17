@@ -943,7 +943,7 @@ STR_NEWS_AIRCRAFT_IS_WAITING                                    :{WHITE}{VEHICLE
 
 # Order review system / warnings
 STR_NEWS_VEHICLE_HAS_TOO_FEW_ORDERS                             :{WHITE}{VEHICLE} tiene muy pocas órdenes en la lista
-STR_NEWS_VEHICLE_HAS_VOID_ORDER                                 :{WHITE}{VEHICLE} tiene una orden vacía
+STR_NEWS_VEHICLE_HAS_VOID_ORDER                                 :{WHITE}{VEHICLE} tiene una orden no válida
 STR_NEWS_VEHICLE_HAS_DUPLICATE_ENTRY                            :{WHITE}{VEHICLE} tiene órdenes duplicadas
 STR_NEWS_VEHICLE_HAS_INVALID_ENTRY                              :{WHITE}{VEHICLE} tiene una estación inválida en sus órdenes
 STR_NEWS_PLANE_USES_TOO_SHORT_RUNWAY                            :{WHITE}{VEHICLE} tiene en sus órdenes un aeropuerto con una pista demasiado corta
@@ -1528,7 +1528,7 @@ STR_CONFIG_SETTING_STOP_ON_TOWN_ROAD                            :Permitir estaci
 STR_CONFIG_SETTING_STOP_ON_TOWN_ROAD_HELPTEXT                   :Permite construir estaciones de paso en las carreteras que sean propiedad de los municipios
 STR_CONFIG_SETTING_STOP_ON_COMPETITOR_ROAD                      :Permitir pasar a través de las paradas de carretera de los competidores: {STRING}
 STR_CONFIG_SETTING_STOP_ON_COMPETITOR_ROAD_HELPTEXT             :Permite construir estaciones de carretera de paso en carreteras que sean propiedad de otras empresas
-STR_CONFIG_SETTING_DYNAMIC_ENGINES_EXISTING_VEHICLES            :{WHITE}No es posible cambiar este ajuste cuando a existen vehículos
+STR_CONFIG_SETTING_DYNAMIC_ENGINES_EXISTING_VEHICLES            :No es posible cambiar este ajuste cuando ya existen vehículos
 
 STR_CONFIG_SETTING_INFRASTRUCTURE_MAINTENANCE                   :Mantenimiento de infraestructuras: {STRING}
 STR_CONFIG_SETTING_INFRASTRUCTURE_MAINTENANCE_HELPTEXT          :Si se activa, las infraestructuras tienen costes de mantenimiento. Los costes de infraestructura aumentan con el tamaño de la red, por lo que afectan en mayor grado a las empresas grandes  que a las pequeñas
@@ -1696,8 +1696,8 @@ STR_CONFIG_SETTING_HEIGHTMAP_ROTATION_CLOCKWISE                 :Sentido horario
 
 STR_CONFIG_SETTING_SE_FLAT_WORLD_HEIGHT                         :El nivel de la altura del mapa plano tiene: {STRING}
 ###length 2
-STR_CONFIG_SETTING_EDGES_NOT_EMPTY                              :{WHITE}Una o más casillas del borde norte no están vacías
-STR_CONFIG_SETTING_EDGES_NOT_WATER                              :{WHITE}Una o más casillas en uno de los bordes no es agua
+STR_CONFIG_SETTING_EDGES_NOT_EMPTY                              :una o más casillas del borde norte no están vacías
+STR_CONFIG_SETTING_EDGES_NOT_WATER                              :una o más casillas en uno de los bordes no es agua
 
 STR_CONFIG_SETTING_STATION_SPREAD                               :Máxima extensión de estaciones: {STRING}
 STR_CONFIG_SETTING_STATION_SPREAD_HELPTEXT                      :Área máxima que pueden ocupar las partes de una estación. Los valores muy altos pueden ralentizar el juego
@@ -2118,8 +2118,8 @@ STR_CONFIG_SETTING_ZOOM_LVL_OUT_2X                              :2x
 STR_CONFIG_SETTING_ZOOM_LVL_OUT_4X                              :4x
 STR_CONFIG_SETTING_ZOOM_LVL_OUT_8X                              :8x
 
-STR_CONFIG_SETTING_SPRITE_ZOOM_MIN                              :Máxima resolución de sprites: {STRING}
-STR_CONFIG_SETTING_SPRITE_ZOOM_MIN_HELPTEXT                     :Limita la máxima resolución de los sprites. Limitar la resolución de los sprites evitará usar gráficos de alta resolución incluso cuando sea posible. Esto puede ayudar a mantener unificado el aspecto del juego cuando se usa una mezcla de GRF con y sin gráficos de alta resolución
+STR_CONFIG_SETTING_SPRITE_ZOOM_MIN                              :Resolución máxima de sprites: {STRING}
+STR_CONFIG_SETTING_SPRITE_ZOOM_MIN_HELPTEXT                     :Limita la resolución máxima de los sprites. Limitar la resolución de los sprites evitará usar gráficos de alta resolución incluso cuando sea posible. Esto puede ayudar a mantener unificado el aspecto del juego cuando se usa una mezcla de NewGRF con y sin gráficos de alta resolución
 ###length 3
 STR_CONFIG_SETTING_SPRITE_ZOOM_LVL_MIN                          :4x
 STR_CONFIG_SETTING_SPRITE_ZOOM_LVL_IN_2X                        :2x
@@ -2630,23 +2630,23 @@ STR_NETWORK_CHAT_EXTERNAL                                       :[{STRING}] {STR
 STR_NETWORK_CHAT_OSKTITLE                                       :{BLACK}Introduce el texto para el chat en red
 
 # Network messages
-STR_NETWORK_ERROR_NOTAVAILABLE                                  :{WHITE}No se han encontrado dispositivos de red
-STR_NETWORK_ERROR_NOCONNECTION                                  :{WHITE}La conexión con el servidor ha agotado el tiempo máximo o ha sido rechazada
-STR_NETWORK_ERROR_NEWGRF_MISMATCH                               :{WHITE}No se ha podido conectar debido a incompatibilidad de NewGRF
-STR_NETWORK_ERROR_DESYNC                                        :{WHITE}La sincronización del juego en red ha fallado
-STR_NETWORK_ERROR_LOSTCONNECTION                                :{WHITE}La conexión con el juego en red se ha perdido
+STR_NETWORK_ERROR_NOTAVAILABLE                                  :No se han encontrado dispositivos de red
+STR_NETWORK_ERROR_NOCONNECTION                                  :La conexión con el servidor ha agotado el tiempo máximo o ha sido rechazada
+STR_NETWORK_ERROR_NEWGRF_MISMATCH                               :No se ha podido conectar debido a incompatibilidad de NewGRF
+STR_NETWORK_ERROR_DESYNC                                        :La sincronización del juego en red ha fallado
+STR_NETWORK_ERROR_LOSTCONNECTION                                :La conexión con el juego en red se ha perdido
 STR_NETWORK_ERROR_SAVEGAMEERROR                                 :{WHITE}No se ha podido cargar la partida
-STR_NETWORK_ERROR_SERVER_START                                  :{WHITE}No se ha podido iniciar el servidor
-STR_NETWORK_ERROR_SERVER_ERROR                                  :{WHITE}Se ha producido un error de protocolo y la conexión ha sido cerrada
+STR_NETWORK_ERROR_SERVER_START                                  :No se ha podido iniciar el servidor
+STR_NETWORK_ERROR_SERVER_ERROR                                  :Se ha producido un error de protocolo y la conexión ha sido cerrada
 STR_NETWORK_ERROR_BAD_PLAYER_NAME                               :No se ha establecido tu nombre de jugador. El nombre se puede establecer en la parte superior de la ventana de Multijugador
 STR_NETWORK_ERROR_BAD_SERVER_NAME                               :No se ha establecido el nombre de tu servidor. El nombre se puede establecer en la parte superior de la ventana de Multijugador
 STR_NETWORK_ERROR_WRONG_REVISION                                :{WHITE}La versión de este cliente no corresponde con la versión del servidor
 STR_NETWORK_ERROR_WRONG_PASSWORD                                :{WHITE}Contraseña incorrecta
-STR_NETWORK_ERROR_NOT_ON_ALLOW_LIST                             :{WHITE}No estás en la lista de clientes permitidos
-STR_NETWORK_ERROR_SERVER_FULL                                   :{WHITE}El servidor está completo
-STR_NETWORK_ERROR_SERVER_BANNED                                 :{WHITE}Se ha prohibido tu acceso al servidor
-STR_NETWORK_ERROR_KICKED                                        :{WHITE}Has sido expulsado del servidor
-STR_NETWORK_ERROR_KICK_MESSAGE                                  :{WHITE}Razón: {STRING}
+STR_NETWORK_ERROR_NOT_ON_ALLOW_LIST                             :No estás en la lista de clientes permitidos
+STR_NETWORK_ERROR_SERVER_FULL                                   :El servidor está completo
+STR_NETWORK_ERROR_SERVER_BANNED                                 :Se ha prohibido tu acceso al servidor
+STR_NETWORK_ERROR_KICKED                                        :Has sido expulsado del servidor
+STR_NETWORK_ERROR_KICK_MESSAGE                                  :Razón: {STRING}
 STR_NETWORK_ERROR_CHEATER                                       :No se permiten trucos en este servidor
 STR_NETWORK_ERROR_TOO_MANY_COMMANDS                             :{WHITE}Estabas enviando demasiados comandos al servidor
 STR_NETWORK_ERROR_TIMEOUT_PASSWORD                              :Has tardado demasiado en introducir la contraseña
@@ -2760,8 +2760,8 @@ STR_CONTENT_DETAIL_FILESIZE                                     :{SILVER}Tamaño
 STR_CONTENT_DETAIL_SELECTED_BECAUSE_OF                          :{SILVER}Seleccionado debido a: {WHITE}{STRING}
 STR_CONTENT_DETAIL_DEPENDENCIES                                 :{SILVER}Dependencias: {WHITE}{STRING}
 STR_CONTENT_DETAIL_TAGS                                         :{SILVER}Etiquetas: {WHITE}{STRING}
-STR_CONTENT_NO_ZLIB                                             :{WHITE}OpenTTD ha sido compilado sin soporte "zlib"...
-STR_CONTENT_NO_ZLIB_SUB                                         :{WHITE}... ¡No es posible descargar contenido!
+STR_CONTENT_NO_ZLIB                                             :OpenTTD ha sido compilado sin soporte "zlib"...
+STR_CONTENT_NO_ZLIB_SUB                                         :¡no es posible descargar contenido!
 
 # Order of these is important!
 STR_CONTENT_TYPE_BASE_GRAPHICS                                  :{G=m}Gráficos base
@@ -2786,7 +2786,7 @@ STR_CONTENT_DOWNLOAD_PROGRESS_SIZE                              :{WHITE}{BYTES} 
 STR_CONTENT_ERROR_COULD_NOT_CONNECT                             :No es posible conectarse al servidor de contenidos...
 STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD                            :La descarga ha fallado...
 STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :no se puede escribir en el archivo
-STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :{WHITE}No ha sido posible descomprimir el archivo descargado
+STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :No ha sido posible descomprimir el archivo descargado
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}Gráficos no encontrados
 STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}OpenTTD necesita gráficos para funcionar pero no se ha podido encontrar ninguno. ¿Desea permitir que OpenTTD descargue e instale dichos gráficos?
@@ -2862,7 +2862,7 @@ STR_RAIL_TOOLBAR_TOOLTIP_CONVERT_RAIL_TO_WAYPOINT               :{BLACK}Construy
 STR_RAIL_TOOLBAR_TOOLTIP_BUILD_RAILROAD_STATION                 :{BLACK}Construye estaciones de ferrocarril. Ctrl+clic para seleccionar otra estación a la que unirla. Con Mayús sólo muestra una estimación del coste
 STR_RAIL_TOOLBAR_TOOLTIP_BUILD_RAILROAD_SIGNALS                 :{BLACK}Construye señales de ferrocarril. Ctrl+clic para alternar entre estilos de señales{}Clic+arrastra para construir señales con la distancia elegida en el trampo de vía seleccionado. Ctrl+clic+arrastrar para construir señales hasta el cruce, estación o señal más próximo. Con Mayús sólo muestra una estimación del coste
 STR_RAIL_TOOLBAR_TOOLTIP_BUILD_RAILROAD_BRIDGE                  :{BLACK}Construye puentes de ferrocarril. Mayús permite mostrar una estimación del precio
-STR_RAIL_TOOLBAR_TOOLTIP_BUILD_RAILROAD_TUNNEL                  :{BLACK}Construye túneles ferroviarios. Con Mayús sólo muestra una estimación del coste
+STR_RAIL_TOOLBAR_TOOLTIP_BUILD_RAILROAD_TUNNEL                  :{BLACK}Construye túneles de ferrocarril. Con Mayús sólo muestra una estimación del coste
 STR_RAIL_TOOLBAR_TOOLTIP_TOGGLE_BUILD_REMOVE_FOR                :{BLACK}Alterna entre construir o retirar ferrocarriles, señales, estaciones y puntos de ruta de ferrocarril. Ctrl+clic retirará también las vías al retirar estaciones y puntos de ruta
 STR_RAIL_TOOLBAR_TOOLTIP_CONVERT_RAIL                           :{BLACK}Convierte o actualiza el tipo de ferrocarril. Con Mayús sólo muestra una estimación del coste
 
@@ -3312,7 +3312,7 @@ STR_LAI_WATER_DESCRIPTION_COAST_ROCKS                           :Costa o ribera 
 
 # Industries come directly from their industry names
 
-STR_LAI_TUNNEL_DESCRIPTION_RAILROAD                             :Túnel ferroviario
+STR_LAI_TUNNEL_DESCRIPTION_RAILROAD                             :Túnel de ferrocarril
 STR_LAI_TUNNEL_DESCRIPTION_ROAD                                 :Túnel de carretera
 
 STR_LAI_BRIDGE_DESCRIPTION_RAIL_SUSPENSION_STEEL                :Puente de ferrocarril de acero suspendido
@@ -3570,11 +3570,11 @@ STR_GENERATION_PREPARING_SCRIPT                                 :{BLACK}Script e
 STR_GENERATION_PREPARING_GAME                                   :{BLACK}Preparando juego
 
 STR_TOWN_DATA_ERROR_LOAD_FAILED                                 :{WHITE}Carga de datos de municipios fallida
-STR_TOWN_DATA_ERROR_JSON_FORMATTED_INCORRECTLY                  :{WHITE}El formato del archivo JSON es incorrecto
+STR_TOWN_DATA_ERROR_JSON_FORMATTED_INCORRECTLY                  :El formato del archivo JSON es incorrecto
 STR_TOWN_DATA_ERROR_TOWN_FORMATTED_INCORRECTLY                  :El formato de los datos {WHITE}{STRING} es incorrecto
 STR_TOWN_DATA_ERROR_BAD_COORDINATE                              :El formato de las coordenadas {WHITE}{STRING} es incorrecto, deben valer desde 0 hasta 1 como proporción de las dimensiones totales del mapa de alturas
 
-STR_TOWN_DATA_ERROR_FAILED_TO_FOUND_TOWN                        :{WHITE}No se ha podido encontrar una localización válida para {NUM} municipio{P "" s}. Se ha{P "" "n"} creado {P "un " ""}letrero{P "" s} en la{P "" s} localizaci{P ó o}n{P "" es} planeada{P "" s} en su lugar
+STR_TOWN_DATA_ERROR_FAILED_TO_FOUND_TOWN                        :No se ha podido encontrar una localización válida para {NUM} municipio{P "" s}. Se ha{P "" "n"} creado {P "un " ""}letrero{P "" s} en la{P "" s} localizaci{P ó o}n{P "" es} planeada{P "" s} en su lugar
 
 # NewGRF settings
 STR_NEWGRF_SETTINGS_CAPTION                                     :{WHITE}Configuración de NewGRF
@@ -3701,7 +3701,7 @@ STR_NEWGRF_ERROR_INVALID_PARAMETER                              :Parámetro inco
 STR_NEWGRF_ERROR_LOAD_BEFORE                                    :{1:STRING} debe cargarse antes de {2:STRING}
 STR_NEWGRF_ERROR_LOAD_AFTER                                     :{1:STRING} debe cargarse después de {2:STRING}
 STR_NEWGRF_ERROR_OTTD_VERSION_NUMBER                            :{1:STRING} requiere la versión {2:STRING} ó superior de OpenTTD
-STR_NEWGRF_ERROR_AFTER_TRANSLATED_FILE                          :el archivo GRF ha sido diseñado para ser traducido
+STR_NEWGRF_ERROR_AFTER_TRANSLATED_FILE                          :el archivo NewGRF ha sido diseñado para traducir
 STR_NEWGRF_ERROR_TOO_MANY_NEWGRFS_LOADED                        :Se han cargado demasiados NewGRF
 STR_NEWGRF_ERROR_STATIC_GRF_CAUSES_DESYNC                       :Cargar {1:STRING} como NewGRF estático con {2:STRING} puede causar desincronizaciones
 STR_NEWGRF_ERROR_UNEXPECTED_SPRITE                              :Sprite inesperado (sprite {3:NUM})
@@ -3740,12 +3740,12 @@ STR_NEWGRF_LIST_MISSING                                         :{RED}Faltan arc
 STR_NEWGRF_BROKEN                                               :{WHITE}Es probable que el funcionamiento del NewGRF '{0:STRING}' cause desincronizaciones o fallos
 STR_NEWGRF_BROKEN_POWERED_WAGON                                 :{WHITE}Ha cambiado el estado 'vagón motorizado' '{1:ENGINE}' cuando no estaba dentro de un depósito
 STR_NEWGRF_BROKEN_VEHICLE_LENGTH                                :{WHITE}Ha cambiado la longitud del vehículo '{1:ENGINE}' cuando no estaba dentro de un depósito
-STR_NEWGRF_BROKEN_CAPACITY                                      :{WHITE}Ha cambiado la capacidad del vehículo '{1:ENGINE}' cuando no estaba dentro de un depósito o mientras no se estaba reformando
+STR_NEWGRF_BROKEN_CAPACITY                                      :Ha cambiado la capacidad del vehículo '{1:ENGINE}' cuando no estaba dentro de un depósito o mientras no se estaba reformando
 STR_BROKEN_VEHICLE_LENGTH                                       :El tren '{VEHICLE}' perteneciente a '{COMPANY}' tiene una longitud incorrecta. Esto puede deberse a problemas con los NewGRF. El juego puede desincronizarse o fallar por completo
 
 STR_NEWGRF_BUGGY                                                :{WHITE}El NewGRF '{0:STRING}' proporciona información incorrecta
 STR_NEWGRF_BUGGY_ARTICULATED_CARGO                              :{WHITE}La información de carga/reforma para '{1:ENGINE}' difiere de la de lista de compra después de la construcción. Esto puede causar que la renovación/reemplazo automáticos no haga la reforma correcta
-STR_NEWGRF_BUGGY_ENDLESS_PRODUCTION_CALLBACK                    :{WHITE}'{1:STRING}' ha causado un bucle infinito en la 'lamada de retorno de producción
+STR_NEWGRF_BUGGY_ENDLESS_PRODUCTION_CALLBACK                    :'{1:STRING}' ha causado un bucle infinito en la llamada de retorno de producción
 STR_NEWGRF_BUGGY_UNKNOWN_CALLBACK_RESULT                        :{WHITE}'Callback' {1:HEX} ha devuelto el resultado desconocido o inválido {2:HEX}
 STR_NEWGRF_BUGGY_INVALID_CARGO_PRODUCTION_CALLBACK              :{WHITE}'{1:STRING}' ha devuelto tipo de carga inválida en llamada de retorno de producción en {2:HEX}
 
@@ -4304,7 +4304,7 @@ STR_CARGO_TYPE_FILTER_FREIGHT                                   :Carga
 STR_CARGO_TYPE_FILTER_NONE                                      :Ninguno
 
 ###length VEHICLE_TYPES
-STR_BUY_VEHICLE_TRAIN_LIST_TOOLTIP                              :{BLACK}Lista de selección de vehículos ferroviarios. Clica en un tren para más información. Ctrl+clic para mostrar u ocultar este tipo de vehículo
+STR_BUY_VEHICLE_TRAIN_LIST_TOOLTIP                              :{BLACK}Lista de selección de vehículos de ferrocarril. Clica en un tren para más información. Ctrl+clic para mostrar u ocultar este tipo de vehículo
 STR_BUY_VEHICLE_ROAD_VEHICLE_LIST_TOOLTIP                       :{BLACK}Lista de selección de vehículos de carretera. Clica en el vehículo para más información. Ctrl+clic para mostrar u ocultar este tipo de vehículo
 STR_BUY_VEHICLE_SHIP_LIST_TOOLTIP                               :{BLACK}Lista de selección de barcos. Clica en el barco para más información. Ctrl+clic para mostrar u ocultar este tipo de barco
 STR_BUY_VEHICLE_AIRCRAFT_LIST_TOOLTIP                           :{BLACK}Lista de selección de aeronaves. Clica en la aeronave para más información. Ctrl+clic para mostrar u ocultar este tipo de aeronaves
@@ -4752,9 +4752,9 @@ STR_ORDER_DROP_FULL_LOAD_ANY                                    :Carga completa 
 STR_ORDER_DROP_NO_LOADING                                       :Sin cargar
 STR_ORDER_TOOLTIP_FULL_LOAD                                     :{BLACK}Cambia el comportamiento de carga en la orden seleccionada
 
-STR_ORDER_TOGGLE_UNLOAD                                         :{BLACK}Descargar todo
+STR_ORDER_TOGGLE_UNLOAD                                         :{BLACK}Forzar la descarga de todo
 STR_ORDER_DROP_UNLOAD_IF_ACCEPTED                               :Descargar si es aceptado
-STR_ORDER_DROP_UNLOAD                                           :Descargar todo
+STR_ORDER_DROP_UNLOAD                                           :Forzar la descarga incluso si no es aceptada
 STR_ORDER_DROP_TRANSFER                                         :Transferir
 STR_ORDER_DROP_NO_UNLOADING                                     :No descargar
 STR_ORDER_TOOLTIP_UNLOAD                                        :{BLACK}Cambia el comportamiento de descarga en la orden seleccionada
@@ -4857,10 +4857,10 @@ STR_ORDER_IMPLICIT                                              :{SPACE}(Implíc
 STR_ORDER_FULL_LOAD                                             :{SPACE}(Carga completa)
 STR_ORDER_FULL_LOAD_ANY                                         :{SPACE}(Carga completa cualquier carga)
 STR_ORDER_NO_LOAD                                               :{SPACE}(Sin carga)
-STR_ORDER_UNLOAD                                                :{SPACE}(Descargar y tomar carga)
-STR_ORDER_UNLOAD_FULL_LOAD                                      :{SPACE}(Descargar y esperar a carga completa)
-STR_ORDER_UNLOAD_FULL_LOAD_ANY                                  :{SPACE}(Descargar y esperar a cualquier carga completa)
-STR_ORDER_UNLOAD_NO_LOAD                                        :{SPACE}(Descargar y dejar vacío)
+STR_ORDER_UNLOAD                                                :{SPACE}(Forzar la descarga y tomar carga)
+STR_ORDER_UNLOAD_FULL_LOAD                                      :{SPACE}(Forzar la descarga y esperar a carga completa)
+STR_ORDER_UNLOAD_FULL_LOAD_ANY                                  :{SPACE}(Forzar la descarga y esperar a cualquier carga completa)
+STR_ORDER_UNLOAD_NO_LOAD                                        :{SPACE}(Forzar la descarga y dejar vacío)
 STR_ORDER_TRANSFER                                              :{SPACE}(Transferir y cargar)
 STR_ORDER_TRANSFER_FULL_LOAD                                    :{SPACE}(Transferir y esperar a carga completa)
 STR_ORDER_TRANSFER_FULL_LOAD_ANY                                :{SPACE}(Transferir y esperar a cualquier carga completa)
@@ -4873,9 +4873,9 @@ STR_ORDER_NO_UNLOAD_NO_LOAD                                     :{SPACE}(No desc
 STR_ORDER_AUTO_REFIT                                            :{SPACE}(Reforma a {STRING})
 STR_ORDER_FULL_LOAD_REFIT                                       :{SPACE}(Carga completa con reforma a {STRING})
 STR_ORDER_FULL_LOAD_ANY_REFIT                                   :{SPACE}(Cualquier carga completa con reforma a {STRING})
-STR_ORDER_UNLOAD_REFIT                                          :{SPACE}(Descargar y tomar carga con reforma a {STRING})
-STR_ORDER_UNLOAD_FULL_LOAD_REFIT                                :{SPACE}(Descargar y esperar carga completa con reforma a {STRING})
-STR_ORDER_UNLOAD_FULL_LOAD_ANY_REFIT                            :{SPACE}(Descargar y esperar a cualquier carga completa con reforma a {STRING})
+STR_ORDER_UNLOAD_REFIT                                          :{SPACE}(Forzar la descarga y tomar carga con reforma a {STRING})
+STR_ORDER_UNLOAD_FULL_LOAD_REFIT                                :{SPACE}(Forzar la descarga y esperar carga completa con reforma a {STRING})
+STR_ORDER_UNLOAD_FULL_LOAD_ANY_REFIT                            :{SPACE}(Forzar la descarga y esperar a cualquier carga completa con reforma a {STRING})
 STR_ORDER_TRANSFER_REFIT                                        :{SPACE}(Transferir y cargar con reforma a {STRING})
 STR_ORDER_TRANSFER_FULL_LOAD_REFIT                              :{SPACE}(Transferir y esperar a carga completa con reforma a {STRING})
 STR_ORDER_TRANSFER_FULL_LOAD_ANY_REFIT                          :{SPACE}(Transferir y esperar a cualquier carga completa con reforma a {STRING})
@@ -5092,14 +5092,14 @@ STR_MESSAGE_ESTIMATED_INCOME                                    :{WHITE}Ingreso 
 STR_ERROR_SAVE_STILL_IN_PROGRESS                                :{WHITE}El guardado está en progreso,{}¡por favor espera hasta que termine!
 STR_ERROR_AUTOSAVE_FAILED                                       :{WHITE}Error al autoguardar
 STR_ERROR_UNABLE_TO_READ_DRIVE                                  :{BLACK}No es posible leer la unidad
-STR_ERROR_GAME_SAVE_FAILED                                      :{WHITE}Error al guardar la partida...
+STR_ERROR_GAME_SAVE_FAILED                                      :Error al guardar la partida...
 STR_ERROR_UNABLE_TO_DELETE_FILE                                 :{WHITE}No es posible eliminar el archivo
 STR_ERROR_CANNOT_CREATE_DIRECTORY                               :No se puede crear carpeta...
 STR_ERROR_DIRECTORY_NAME_IN_USE                                 :Ya existe un archivo o carpeta con el mismo nombre
 STR_ERROR_DIRECTORY_ILLEGAL_NAME                                :El nombre de la carpeta no puede contener caracteres especiales
 STR_ERROR_DIRECTORY_LEADING_DOT                                 :El nombre de la carpeta no puede empezar por un punto
 STR_ERROR_DIRECTORY_PERMISSION_DENIED                           :No hay permisos para crear una carpeta aquí
-STR_ERROR_GAME_LOAD_FAILED                                      :{WHITE}Error al cargar la partida...
+STR_ERROR_GAME_LOAD_FAILED                                      :Error al cargar la partida...
 STR_GAME_SAVELOAD_ERROR_BROKEN_INTERNAL_ERROR                   :Error interno: {STRING}
 STR_GAME_SAVELOAD_ERROR_BROKEN_SAVEGAME                         :Partida guardada corrupta - {STRING}
 STR_GAME_SAVELOAD_ERROR_TOO_NEW_SAVEGAME                        :La partida guardada ha sido realizada con una versión más nueva
@@ -5114,12 +5114,12 @@ STR_WARNING_LOADGAME_REMOVED_TRAMS                              :{WHITE}La parti
 STR_ERROR_COULD_NOT_CREATE_TOWN                                 :{WHITE}Generación de mapa abortada...{}{}... no hay localizaciones apropiadas para municipios
 STR_ERROR_NO_TOWN_IN_SCENARIO                                   :{WHITE}... no hay municipios en el escenario
 
-STR_ERROR_PNGMAP                                                :{WHITE}No se pudo cargar mapa de alturas PNG...
+STR_ERROR_PNGMAP                                                :No se pudo cargar mapa de alturas desde PNG...
 STR_ERROR_PNGMAP_FILE_NOT_FOUND                                 :{WHITE}... archivo no encontrado
 STR_ERROR_PNGMAP_IMAGE_TYPE                                     :{WHITE}... no se ha podido convertir tipo de imagen. Se requieren imágenes PNG de 8 o 24-bits
 STR_ERROR_PNGMAP_MISC                                           :{WHITE}... algo ha salido mal (es probable que el fichero esté corrupto)
 
-STR_ERROR_BMPMAP                                                :{WHITE}No se pudo cargar mapa de alturas BMP...
+STR_ERROR_BMPMAP                                                :No se pudo cargar mapa de alturas desde BMP...
 STR_ERROR_BMPMAP_IMAGE_TYPE                                     :{WHITE}... no se pudo convertir el tipo de imagen
 
 STR_ERROR_HEIGHTMAP_TOO_LARGE                                   :{WHITE}... la imagen es demasiado grande
@@ -5144,14 +5144,14 @@ STR_ERROR_MESSAGE_CAPTION_OTHER_COMPANY                         :{YELLOW}Mensaje
 
 # Generic construction errors
 STR_ERROR_OFF_EDGE_OF_MAP                                       :{WHITE}Fuera del borde del mapa
-STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :{WHITE}Demasiado cerca del borde del mapa
+STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :demasiado cerca del borde del mapa
 STR_ERROR_NOT_ENOUGH_CASH_REQUIRES_CURRENCY                     :{WHITE}No hay suficiente dinero - se necesita {CURRENCY_LONG}
 STR_ERROR_FLAT_LAND_REQUIRED                                    :{WHITE}Se requiere terreno llano
 STR_ERROR_LAND_SLOPED_IN_WRONG_DIRECTION                        :{WHITE}Tierra inclinada en dirección errónea
 STR_ERROR_CAN_T_DO_THIS                                         :{WHITE}No se puede hacer eso...
 STR_ERROR_BUILDING_MUST_BE_DEMOLISHED                           :{WHITE}El edificio debe demolerse primero
 STR_ERROR_BUILDING_IS_PROTECTED                                 :{WHITE}... el edificio está protegido
-STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :{WHITE}No se puede despejar esta zona...
+STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :No se puede despejar esta zona...
 STR_ERROR_SITE_UNSUITABLE                                       :lugar inapropiado
 STR_ERROR_ALREADY_BUILT                                         :ya construido
 STR_ERROR_OWNED_BY                                              :{WHITE}... propiedad de {STRING}
@@ -5164,9 +5164,9 @@ STR_ERROR_GENERIC_OBJECT_IN_THE_WAY                             :{WHITE}{STRING}
 STR_ERROR_NOT_ALLOWED_WHILE_PAUSED                              :{WHITE}No permitido en pausa
 
 # Local authority errors
-STR_ERROR_LOCAL_AUTHORITY_REFUSES_TO_ALLOW_THIS                 :{WHITE}Las autoridades locales de {TOWN} rechazan esto
-STR_ERROR_LOCAL_AUTHORITY_REFUSES_AIRPORT                       :{WHITE}Las autoridades locales de {TOWN} rechazan la construcción de otro aeropuerto en este municipio
-STR_ERROR_LOCAL_AUTHORITY_REFUSES_NOISE                         :{WHITE}Las autoridades locales de {TOWN} rechazan el permiso para el aeropuerto debido a su preocupación por el ruido
+STR_ERROR_LOCAL_AUTHORITY_REFUSES_TO_ALLOW_THIS                 :las autoridades locales de {TOWN} rechazan esto
+STR_ERROR_LOCAL_AUTHORITY_REFUSES_AIRPORT                       :las autoridades locales de {TOWN} rechazan la construcción de otro aeropuerto en este municipio
+STR_ERROR_LOCAL_AUTHORITY_REFUSES_NOISE                         :las autoridades locales de {TOWN} rechazan el permiso para el aeropuerto debido a su preocupación por el ruido
 STR_ERROR_BRIBE_FAILED                                          :{WHITE}Su intento de soborno ha sido descubierto por un investigador regional
 
 # Levelling errors
@@ -5181,8 +5181,8 @@ STR_ERROR_BRIDGE_TOO_HIGH_AFTER_LOWER_LAND                      :después del ca
 STR_ERROR_MUST_DEMOLISH_RIVER_FIRST                             :Primero debe demolerse el río
 
 # Company related errors
-STR_ERROR_CAN_T_CHANGE_COMPANY_NAME                             :{WHITE}No se puede cambiar el nombre de la empresa...
-STR_ERROR_CAN_T_CHANGE_PRESIDENT                                :{WHITE}No se puede cambiar nombre del presidente...
+STR_ERROR_CAN_T_CHANGE_COMPANY_NAME                             :No se puede cambiar el nombre de la empresa...
+STR_ERROR_CAN_T_CHANGE_PRESIDENT                                :No se puede cambiar nombre del presidente...
 
 STR_ERROR_MAXIMUM_PERMITTED_LOAN                                :{WHITE}... máxima cantidad de préstamo permitida es {CURRENCY_LONG}
 STR_ERROR_CAN_T_BORROW_ANY_MORE_MONEY                           :No se puede incrementar el préstamo...
@@ -5191,15 +5191,15 @@ STR_ERROR_CURRENCY_REQUIRED                                     :{WHITE}... {CUR
 STR_ERROR_CAN_T_REPAY_LOAN                                      :{WHITE}No es posible pagar préstamo...
 STR_ERROR_INSUFFICIENT_FUNDS                                    :{WHITE}No se puede dar dinero que ha sido prestado de un banco...
 STR_ERROR_CAN_T_GIVE_MONEY                                      :{WHITE}No se puede dar dinero a este empresa...
-STR_ERROR_CAN_T_BUY_COMPANY                                     :{WHITE}No se puede comprar la empresa...
+STR_ERROR_CAN_T_BUY_COMPANY                                     :No se puede comprar la empresa...
 STR_ERROR_CAN_T_BUILD_COMPANY_HEADQUARTERS                      :No se puede construir la sede de la empresa...
 
 # Town related errors
 STR_ERROR_CAN_T_GENERATE_TOWN                                   :{WHITE}No se puede generar ningún municipio...
-STR_ERROR_CAN_T_RENAME_TOWN                                     :{WHITE}No se puede renombrar el municipio...
-STR_ERROR_CAN_T_FOUND_TOWN_HERE                                 :{WHITE}No se puede construir un municipio aquí...
+STR_ERROR_CAN_T_RENAME_TOWN                                     :No se puede renombrar el municipio...
+STR_ERROR_CAN_T_FOUND_TOWN_HERE                                 :No se puede construir un municipio aquí...
 STR_ERROR_CAN_T_EXPAND_TOWN                                     :{WHITE}No se puede expandir este municipio...
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN                             :{WHITE}... demasiado cerca de otro municipio
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN                             :demasiado cerca de otro municipio
 STR_ERROR_TOO_MANY_TOWNS                                        :demasiados municipios
 STR_ERROR_NO_SPACE_FOR_TOWN                                     :{WHITE}... no hay más espacio en el mapa
 STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :{WHITE}Obras de carretera en progreso
@@ -5213,19 +5213,19 @@ STR_ERROR_CAN_T_GENERATE_INDUSTRIES                             :{WHITE}No se pu
 STR_ERROR_CAN_T_BUILD_HERE                                      :No se puede construir {STRING} aquí...
 STR_ERROR_CAN_T_CONSTRUCT_THIS_INDUSTRY                         :{WHITE}No se puede construir este tipo de industria aquí...
 STR_ERROR_CAN_T_PROSPECT_INDUSTRY                               :{WHITE}No se puede realizar prospección para la industria...
-STR_ERROR_INDUSTRY_TOO_CLOSE                                    :{WHITE}... demasiado cerca de otra industria
+STR_ERROR_INDUSTRY_TOO_CLOSE                                    :demasiado cerca de otra industria
 STR_ERROR_MUST_FOUND_TOWN_FIRST                                 :{WHITE}... debe construirse un municipio primero
 STR_ERROR_ONLY_ONE_ALLOWED_PER_TOWN                             :{WHITE}... solo se permite uno por municipio
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS_WITH_POPULATION_OF_1200    :{WHITE}... solo puede construirse en municipios de al menos 1.200 habitantes
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_RAINFOREST                       :{WHITE}... solo puede construirse en zonas selváticas
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_DESERT                           :{WHITE}... solo puede construirse en zonas desérticas
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS                            :{WHITE}... solo puede construirse en municipios (reemplazando casas)
-STR_ERROR_CAN_ONLY_BE_BUILT_NEAR_TOWN_CENTER                    :{WHITE}... solo puede construirse cerca del centro de un municipio
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_LOW_AREAS                        :{WHITE}... solo puede construirse en zonas bajas
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS_WITH_POPULATION_OF_1200    :sólo se puede construir en municipios de al menos 1.200 habitantes
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_RAINFOREST                       :sólo se puede construir en zonas selváticas
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_DESERT                           :sólo se puede construir en zonas desérticas
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS                            :sólo se puede construir en municipios (reemplazando casas)
+STR_ERROR_CAN_ONLY_BE_BUILT_NEAR_TOWN_CENTER                    :sólo se puede construir cerca del centro de un municipio
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_LOW_AREAS                        :sólo se puede construir en zonas bajas
 STR_ERROR_CAN_ONLY_BE_POSITIONED                                :{WHITE}... solo puede colocarse cerca de los bordes del mapa
-STR_ERROR_FOREST_CAN_ONLY_BE_PLANTED                            :{WHITE}... solo se pueden plantar bosques sobre la nieve
-STR_ERROR_CAN_ONLY_BE_BUILT_ABOVE_SNOW_LINE                     :{WHITE}... solo puede construirse por encima de la cota de nieve
-STR_ERROR_CAN_ONLY_BE_BUILT_BELOW_SNOW_LINE                     :{WHITE}... solo puede construirse por debajo de la cota de nieve
+STR_ERROR_FOREST_CAN_ONLY_BE_PLANTED                            :sólo se pueden plantar bosques por encima de la cota de nieve
+STR_ERROR_CAN_ONLY_BE_BUILT_ABOVE_SNOW_LINE                     :sólo se puede construir por encima de la cota de nieve
+STR_ERROR_CAN_ONLY_BE_BUILT_BELOW_SNOW_LINE                     :sólo se puede construir por debajo de la cota de nieve
 
 STR_ERROR_PROSPECTING_WAS_UNLUCKY                               :{WHITE}La fundación ha fallado debido a una prospeccion desafortunada; intentar de nuevo
 STR_ERROR_NO_SUITABLE_PLACES_FOR_PROSPECTING                    :{WHITE}No había lugares apropiados para realizar prospecciones para esta industria
@@ -5249,8 +5249,8 @@ STR_ERROR_TOO_MANY_STATIONS_LOADING                             :demasiadas esta
 STR_ERROR_TOO_MANY_STATION_SPECS                                :demasiadas partes de estación de tren
 STR_ERROR_TOO_MANY_BUS_STOPS                                    :demasiadas paradas de autobuses
 STR_ERROR_TOO_MANY_TRUCK_STOPS                                  :demasiadas estaciones de camión
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_DOCK                             :{WHITE}Demasiado cerca de otro muelle
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_AIRPORT                          :{WHITE}Demasiado cerca de otro aeropuerto
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_DOCK                             :demasiado cerca de otro muelle
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_AIRPORT                          :demasiado cerca de otro aeropuerto
 STR_ERROR_CAN_T_RENAME_STATION                                  :No se puede renombrar estación...
 STR_ERROR_CAN_T_MOVE_STATION_NAME                               :No se puede mover el letrero de la estación
 STR_ERROR_DRIVE_THROUGH_ON_TOWN_ROAD                            :carretera propiedad del municipio
@@ -5272,18 +5272,18 @@ STR_ERROR_MUST_DEMOLISH_RAILROAD                                :{WHITE}Primero 
 STR_ERROR_MUST_DEMOLISH_BUS_STATION_FIRST                       :primero debe demolerse la estación de autobuses
 STR_ERROR_MUST_DEMOLISH_TRUCK_STATION_FIRST                     :{WHITE}Primero debe demolerse la estación de camiones
 STR_ERROR_MUST_DEMOLISH_PASSENGER_TRAM_STATION_FIRST            :primero debe demolerse la estación de tranvía de pasajeros
-STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :{WHITE}Primero debe demolerse la estacion de tranvia de carga
+STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :primero debe demolerse la estacion de tranvia de carga
 STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :{WHITE}Primero debe demolerse el muelle
 STR_ERROR_MUST_DEMOLISH_AIRPORT_FIRST                           :primero debe demolerse el aeropuerto
 
 # Waypoint related errors
 STR_ERROR_WAYPOINT_ADJOINS_MORE_THAN_ONE_EXISTING               :{WHITE}Contiguo a más de un punto de ruta existente
-STR_ERROR_TOO_CLOSE_TO_ANOTHER_WAYPOINT                         :{WHITE}Demasiado cerca de otro punto de ruta
+STR_ERROR_TOO_CLOSE_TO_ANOTHER_WAYPOINT                         :demasiado cerca de otro punto de ruta
 
 STR_ERROR_CAN_T_BUILD_RAIL_WAYPOINT                             :No se puede construir punto de ruta de ferrocarril aquí...
 STR_ERROR_CAN_T_BUILD_ROAD_WAYPOINT                             :No se puede construir punto de ruta de carretera aquí...
-STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :{WHITE}No se puede colocar boya aquí...
-STR_ERROR_CAN_T_CHANGE_WAYPOINT_NAME                            :{WHITE}No se puede cambiar el nombre del punto de ruta...
+STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :No se puede colocar boya aquí...
+STR_ERROR_CAN_T_CHANGE_WAYPOINT_NAME                            :No se puede cambiar el nombre del punto de ruta...
 STR_ERROR_CAN_T_MOVE_WAYPOINT_NAME                              :No se puede mover el letrero del punto de ruta
 
 STR_ERROR_CAN_T_REMOVE_RAIL_WAYPOINT                            :{WHITE}No se puede retirar punto de ruta de ferrocarril aquí...
@@ -5302,9 +5302,9 @@ STR_ERROR_CAN_T_BUILD_SHIP_DEPOT                                :No se puede con
 STR_ERROR_CAN_T_RENAME_DEPOT                                    :No se puede renombrar depósito...
 
 STR_ERROR_TRAIN_MUST_BE_STOPPED_INSIDE_DEPOT                    :debe de estar detenido dentro de un depósito
-STR_ERROR_ROAD_VEHICLE_MUST_BE_STOPPED_INSIDE_DEPOT             :{WHITE}... debe de estar detenido dentro de un depósito
+STR_ERROR_ROAD_VEHICLE_MUST_BE_STOPPED_INSIDE_DEPOT             :debe de estar detenido dentro de un depósito
 STR_ERROR_SHIP_MUST_BE_STOPPED_INSIDE_DEPOT                     :{WHITE}... debe estar detenido dentro de un astillero
-STR_ERROR_AIRCRAFT_MUST_BE_STOPPED_INSIDE_HANGAR                :{WHITE}... debe estar detenido dentro de un hangar
+STR_ERROR_AIRCRAFT_MUST_BE_STOPPED_INSIDE_HANGAR                :debe estar detenido dentro de un hangar
 
 STR_ERROR_TRAINS_CAN_ONLY_BE_ALTERED_INSIDE_A_DEPOT             :los trenes únicamente pueden modificarse estando detenidos dentro de un depósito
 STR_ERROR_TRAIN_TOO_LONG                                        :el tren es demasiado largo
@@ -5348,7 +5348,7 @@ STR_ERROR_CAN_T_REMOVE_RAILROAD_TRACK                           :{WHITE}No se pu
 STR_ERROR_CAN_T_REMOVE_SIGNALS_FROM                             :{WHITE}No se pueden retirar señales de aquí...
 STR_ERROR_SIGNAL_CAN_T_CONVERT_SIGNALS_HERE                     :{WHITE}No se pueden convertir las señales aquí...
 STR_ERROR_THERE_IS_NO_RAILROAD_TRACK                            :no hay vía de ferrocarril
-STR_ERROR_THERE_ARE_NO_SIGNALS                                  :{WHITE}... no hay señales
+STR_ERROR_THERE_ARE_NO_SIGNALS                                  :no hay señales
 
 STR_ERROR_CAN_T_CONVERT_RAIL                                    :no se puede convertir tipo de ferrocarril aquí...
 
@@ -5387,10 +5387,10 @@ STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :{WHITE}No se pu
 STR_ERROR_CAN_T_BUILD_BRIDGE_HERE                               :No se puede construir un puente aquí...
 STR_ERROR_MUST_DEMOLISH_BRIDGE_FIRST                            :primero debe demolerse el puente
 STR_ERROR_CAN_T_START_AND_END_ON                                :{WHITE}No se puede comenzar y acabar en la misma posición
-STR_ERROR_BRIDGEHEADS_NOT_SAME_HEIGHT                           :{WHITE}Los estribos del puente no están al mismo nivel
+STR_ERROR_BRIDGEHEADS_NOT_SAME_HEIGHT                           :los estribos del puente no están al mismo nivel
 STR_ERROR_BRIDGE_TOO_LOW_FOR_TERRAIN                            :el puente es demasiado bajo para el terreno
 STR_ERROR_BRIDGE_TOO_HIGH_FOR_TERRAIN                           :{WHITE}El puente es demasiado alto para este terreno.
-STR_ERROR_START_AND_END_MUST_BE_IN                              :{WHITE}Comienzo y final deben estar en línea
+STR_ERROR_START_AND_END_MUST_BE_IN                              :principio y final deben estar en línea
 STR_ERROR_ENDS_OF_BRIDGE_MUST_BOTH                              :{WHITE}... los dos extremos de un puente han de estar sobre tierra
 STR_ERROR_BRIDGE_TOO_LONG                                       :{WHITE}... puente demasiado largo
 STR_ERROR_BRIDGE_THROUGH_MAP_BORDER                             :{WHITE}El puente terminaría fuera del mapa
@@ -5420,7 +5420,7 @@ STR_ERROR_TOO_MANY_OBJECTS                                      :demasiados obje
 STR_ERROR_CAN_T_BUILD_OBJECT                                    :No se puede construir objeto...
 STR_ERROR_OBJECT_IN_THE_WAY                                     :{WHITE}Objeto en medio
 STR_ERROR_COMPANY_HEADQUARTERS_IN                               :{WHITE}... la sede de la empresa está en medio
-STR_ERROR_CAN_T_PURCHASE_THIS_LAND                              :{WHITE}No es posible comprar este terreno...
+STR_ERROR_CAN_T_PURCHASE_THIS_LAND                              :No es posible comprar este terreno...
 STR_ERROR_YOU_ALREADY_OWN_IT                                    :{WHITE}... ¡ya es de su propiedad!
 STR_ERROR_BUILD_OBJECT_LIMIT_REACHED                            :{WHITE}... límite de construcción de objetos alcanzado
 
@@ -5428,7 +5428,7 @@ STR_ERROR_BUILD_OBJECT_LIMIT_REACHED                            :{WHITE}... lím
 STR_ERROR_GROUP_CAN_T_CREATE                                    :No se puede crear grupo...
 STR_ERROR_GROUP_CAN_T_DELETE                                    :No se puede eliminar este grupo...
 STR_ERROR_GROUP_CAN_T_RENAME                                    :{WHITE}No se puede renombrar grupo...
-STR_ERROR_GROUP_CAN_T_SET_PARENT                                :{WHITE}No se puede establecer el grupo superior...
+STR_ERROR_GROUP_CAN_T_SET_PARENT                                :No se puede establecer el grupo superior...
 STR_ERROR_GROUP_CAN_T_SET_PARENT_RECURSION                      :{WHITE}... No se permiten bucles en la jerarquía del grupo
 STR_ERROR_GROUP_CAN_T_REMOVE_ALL_VEHICLES                       :No se pueden quitar todos los vehículos de este grupo...
 STR_ERROR_GROUP_CAN_T_ADD_VEHICLE                               :No se puede añadir el vehículo a este grupo...
@@ -5438,15 +5438,15 @@ STR_ERROR_GROUP_CAN_T_ADD_SHARED_VEHICLE                        :No se pueden a�
 
 ###length VEHICLE_TYPES
 STR_ERROR_TRAIN_IN_THE_WAY                                      :{WHITE}Tren en camino
-STR_ERROR_ROAD_VEHICLE_IN_THE_WAY                               :{WHITE}Vehículo de carretera en camino
+STR_ERROR_ROAD_VEHICLE_IN_THE_WAY                               :vehículo de carretera en camino
 STR_ERROR_SHIP_IN_THE_WAY                                       :{WHITE}Barco en camino
-STR_ERROR_AIRCRAFT_IN_THE_WAY                                   :{WHITE}Aeronave en camino
+STR_ERROR_AIRCRAFT_IN_THE_WAY                                   :aeronave en camino
 
 ###length VEHICLE_TYPES
 STR_ERROR_RAIL_VEHICLE_NOT_AVAILABLE                            :{WHITE}Vehículo de raíl no disponible
 STR_ERROR_ROAD_VEHICLE_NOT_AVAILABLE                            :{WHITE}Vehículo de carretera no disponible
 STR_ERROR_SHIP_NOT_AVAILABLE                                    :{WHITE}Barco no disponible
-STR_ERROR_AIRCRAFT_NOT_AVAILABLE                                :{WHITE}Aeronave no disponible
+STR_ERROR_AIRCRAFT_NOT_AVAILABLE                                :aeronave no disponible
 
 ###length VEHICLE_TYPES
 STR_ERROR_CAN_T_REFIT_TRAIN                                     :No se puede reformar tren...
@@ -5455,16 +5455,16 @@ STR_ERROR_CAN_T_REFIT_SHIP                                      :No se puede ref
 STR_ERROR_CAN_T_REFIT_AIRCRAFT                                  :No se puede reformar aeronave...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_RENAME_TRAIN                                    :{WHITE}No se puede nombrar tren...
+STR_ERROR_CAN_T_RENAME_TRAIN                                    :No se puede nombrar tren...
 STR_ERROR_CAN_T_RENAME_ROAD_VEHICLE                             :No se puede nombrar vehículo...
 STR_ERROR_CAN_T_RENAME_SHIP                                     :No se puede nombrar barco...
 STR_ERROR_CAN_T_RENAME_AIRCRAFT                                 :No se puede nombrar aeronave...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_STOP_START_TRAIN                                :{WHITE}No se puede detener/arrancar tren...
-STR_ERROR_CAN_T_STOP_START_ROAD_VEHICLE                         :{WHITE}No se puede detener/arrancar vehículo...
-STR_ERROR_CAN_T_STOP_START_SHIP                                 :{WHITE}No se puede detener/arrancar barco...
-STR_ERROR_CAN_T_STOP_START_AIRCRAFT                             :{WHITE}No se puede detener/arrancar aeronave...
+STR_ERROR_CAN_T_STOP_START_TRAIN                                :No se puede detener/arrancar tren...
+STR_ERROR_CAN_T_STOP_START_ROAD_VEHICLE                         :No se puede detener/arrancar vehículo...
+STR_ERROR_CAN_T_STOP_START_SHIP                                 :No se puede detener/arrancar barco...
+STR_ERROR_CAN_T_STOP_START_AIRCRAFT                             :No se puede detener/arrancar aeronave...
 
 ###length VEHICLE_TYPES
 STR_ERROR_CAN_T_SEND_TRAIN_TO_DEPOT                             :{WHITE}No se puede enviar el tren al depósito...
@@ -5473,45 +5473,45 @@ STR_ERROR_CAN_T_SEND_SHIP_TO_DEPOT                              :{WHITE}No se pu
 STR_ERROR_CAN_T_SEND_AIRCRAFT_TO_HANGAR                         :{WHITE}No se puede enviar la aeronave al hangar...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_BUY_TRAIN                                       :{WHITE}No se puede comprar tren...
-STR_ERROR_CAN_T_BUY_ROAD_VEHICLE                                :{WHITE}No se puede comprar vehículo...
-STR_ERROR_CAN_T_BUY_SHIP                                        :{WHITE}No se puede comprar barco...
-STR_ERROR_CAN_T_BUY_AIRCRAFT                                    :{WHITE}No se puede comprar aeronave...
+STR_ERROR_CAN_T_BUY_TRAIN                                       :No se puede comprar vehículo de ferrocarril...
+STR_ERROR_CAN_T_BUY_ROAD_VEHICLE                                :No se puede comprar vehículo de carretera...
+STR_ERROR_CAN_T_BUY_SHIP                                        :NNo se puede comprar barco...
+STR_ERROR_CAN_T_BUY_AIRCRAFT                                    :No se puede comprar aeronave...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_RENAME_TRAIN_TYPE                               :{WHITE}No se puede renombrar tipo de vehículo...
+STR_ERROR_CAN_T_RENAME_TRAIN_TYPE                               :No se puede renombrar tipo de vehículo...
 STR_ERROR_CAN_T_RENAME_ROAD_VEHICLE_TYPE                        :No se puede renombrar tipo de vehículo...
-STR_ERROR_CAN_T_RENAME_SHIP_TYPE                                :{WHITE}No se puede renombrar tipo de barco...
+STR_ERROR_CAN_T_RENAME_SHIP_TYPE                                :No se puede renombrar tipo de barco...
 STR_ERROR_CAN_T_RENAME_AIRCRAFT_TYPE                            :No se puede renombrar el tipo de aeronave...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_SELL_TRAIN                                      :{WHITE}No se puede vender tren...
+STR_ERROR_CAN_T_SELL_TRAIN                                      :No se puede vender vehículo de ferrocarril...
 STR_ERROR_CAN_T_SELL_ROAD_VEHICLE                               :No se puede vender vehículo...
 STR_ERROR_CAN_T_SELL_SHIP                                       :No se puede vender barco...
 STR_ERROR_CAN_T_SELL_AIRCRAFT                                   :No se puede vender la aeronave...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_SELL_ALL_TRAIN                                  :No se pueden vender todos los trenes...
+STR_ERROR_CAN_T_SELL_ALL_TRAIN                                  :No se pueden vender todos los vehículos de ferrocarril...
 STR_ERROR_CAN_T_SELL_ALL_ROAD_VEHICLE                           :No se pueden vender todos los vehículos de carretera...
 STR_ERROR_CAN_T_SELL_ALL_SHIP                                   :No se pueden vender todos los barcos...
 STR_ERROR_CAN_T_SELL_ALL_AIRCRAFT                               :No se pueden vender todas las aeronaves...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_AUTOREPLACE_TRAIN                               :No se pueden reemplazar automáticamente los trenes...
+STR_ERROR_CAN_T_AUTOREPLACE_TRAIN                               :No se pueden reemplazar automáticamente los vehículos de ferrocarril...
 STR_ERROR_CAN_T_AUTOREPLACE_ROAD_VEHICLE                        :No se pueden reemplazar automáticamente los vehículos de carretera...
 STR_ERROR_CAN_T_AUTOREPLACE_SHIP                                :No se pueden reemplazar automáticamente los barcos...
 STR_ERROR_CAN_T_AUTOREPLACE_AIRCRAFT                            :No se pueden reemplazar automáticamente las aeronaves...
 
 STR_ERROR_TOO_MANY_VEHICLES_IN_GAME                             :demasiados vehículos en el juego
-STR_ERROR_CAN_T_CHANGE_SERVICING                                :{WHITE}No se puede cambiar intervalo de mantenimiento...
+STR_ERROR_CAN_T_CHANGE_SERVICING                                :No se puede cambiar intervalo de mantenimiento...
 
 STR_ERROR_VEHICLE_IS_DESTROYED                                  :{WHITE}... el vehículo está destruido
 
-STR_ERROR_CAN_T_CLONE_VEHICLE_LIST                              :{WHITE}... no todos los vehículos son idénticos
+STR_ERROR_CAN_T_CLONE_VEHICLE_LIST                              :no todos los vehículos son idénticos
 
-STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :{WHITE}Ningún vehículo estará disponible
-STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL_EXPLANATION              :{WHITE}Es necesario modificar la configuración NewGRF
-STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :{WHITE}En esta fecha no hay vehículos disponibles
+STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :Ningún vehículo estará disponible
+STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL_EXPLANATION              :Es necesario modificar la configuración NewGRF
+STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :No hay vehículos disponibles todavía
 STR_ERROR_NO_VEHICLES_AVAILABLE_YET_EXPLANATION                 :{WHITE}Comienza una nueva partida después de {DATE_SHORT} o usa un NewGRF que provea vehículos más antiguos
 
 STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_AT_ALL                    :No hay tipos de carreteras que los municipios puedan construir
@@ -5529,14 +5529,14 @@ STR_ERROR_CAN_T_MAKE_ROAD_VEHICLE_TURN                          :{WHITE}No se pu
 STR_ERROR_AIRCRAFT_IS_IN_FLIGHT                                 :la aeronave está en vuelo
 
 # Order related errors
-STR_ERROR_NO_MORE_SPACE_FOR_ORDERS                              :{WHITE}Falta espacio para más órdenes
+STR_ERROR_NO_MORE_SPACE_FOR_ORDERS                              :no hay espacio para más órdenes
 STR_ERROR_TOO_MANY_ORDERS                                       :demasiadas órdenes
 STR_ERROR_CAN_T_INSERT_NEW_ORDER                                :{WHITE}No se puede insertar una nueva orden...
 STR_ERROR_CAN_T_DELETE_THIS_ORDER                               :{WHITE}No se puede eliminar esta orden...
 STR_ERROR_CAN_T_MODIFY_THIS_ORDER                               :{WHITE}No se puede modificar esta orden...
 STR_ERROR_CAN_T_MOVE_THIS_ORDER                                 :No se puede mover esta orden...
-STR_ERROR_CAN_T_SKIP_ORDER                                      :{WHITE}No se puede saltar la orden actual...
-STR_ERROR_CAN_T_SKIP_TO_ORDER                                   :{WHITE}No se puede saltar a la orden seleccionada...
+STR_ERROR_CAN_T_SKIP_ORDER                                      :No se puede saltar la orden actual...
+STR_ERROR_CAN_T_SKIP_TO_ORDER                                   :No se puede saltar a la orden seleccionada...
 STR_ERROR_CAN_T_COPY_SHARE_ORDER                                :{WHITE}... el vehículo no puede ir a todas las estaciones
 STR_ERROR_CAN_T_ADD_ORDER                                       :el vehículo no puede ir a esa estación
 STR_ERROR_CAN_T_ADD_ORDER_SHARED                                :un vehículo que comparte esta orden no puede ir a esa estación
@@ -5544,10 +5544,10 @@ STR_ERROR_CAN_T_COPY_ORDER_VEHICLE_LIST                         :{WHITE}... no t
 STR_ERROR_CAN_T_SHARE_ORDER_VEHICLE_LIST                        :{WHITE}... no todos los vehículos comparten las órdenes
 
 STR_ERROR_CAN_T_SHARE_ORDER_LIST                                :{WHITE}No se puede compartir lista de órdenes...
-STR_ERROR_CAN_T_STOP_SHARING_ORDER_LIST                         :{WHITE}No se puede dejar de compartir lista de órdenes...
+STR_ERROR_CAN_T_STOP_SHARING_ORDER_LIST                         :No se puede dejar de compartir lista de órdenes...
 STR_ERROR_CAN_T_COPY_ORDER_LIST                                 :{WHITE}No se puede copiar lista de órdenes...
-STR_ERROR_TOO_FAR_FROM_PREVIOUS_DESTINATION                     :{WHITE}... demasiado lejos del destino anterior
-STR_ERROR_AIRCRAFT_NOT_ENOUGH_RANGE                             :{WHITE}... la aeronave no tiene suficiente alcance
+STR_ERROR_TOO_FAR_FROM_PREVIOUS_DESTINATION                     :demasiado lejos del destino anterior
+STR_ERROR_AIRCRAFT_NOT_ENOUGH_RANGE                             :la aeronave no tiene suficiente alcance
 
 # Extra messages which go on the third line of errors, explaining why orders failed
 STR_ERROR_NO_RAIL_STATION                                       :{WHITE}No hay estación de trenes
@@ -5567,14 +5567,14 @@ STR_ERROR_NO_BUOY                                               :{WHITE}No boya
 # Timetable related errors
 STR_ERROR_CAN_T_TIMETABLE_VEHICLE                               :{WHITE}No se puede asignar horario al vehículo...
 STR_ERROR_TIMETABLE_ONLY_WAIT_AT_STATIONS                       :{WHITE}Los vehículos sólo pueden esperar en estaciones
-STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :{WHITE}Este vehículo no se detendrá en esta estación
+STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :este vehículo no se detendrá en esta estación
 STR_ERROR_TIMETABLE_INCOMPLETE                                  :{WHITE}... el horario está incompleto
-STR_ERROR_TIMETABLE_NOT_STARTED                                 :{WHITE}... el horario aún no ha comenzado
+STR_ERROR_TIMETABLE_NOT_STARTED                                 :el horario aún no ha comenzado
 
 # Sign related errors
 STR_ERROR_TOO_MANY_SIGNS                                        :demasiados letreros
 STR_ERROR_CAN_T_PLACE_SIGN_HERE                                 :No se puede colocar un letrero aquí...
-STR_ERROR_CAN_T_CHANGE_SIGN_NAME                                :{WHITE}No se puede cambiar el nombre del letrero...
+STR_ERROR_CAN_T_CHANGE_SIGN_NAME                                :No se puede cambiar el nombre del letrero...
 STR_ERROR_CAN_T_DELETE_SIGN                                     :{WHITE}No se puede eliminar el letrero...
 
 # Translatable comment for OpenTTD's desktop shortcut
