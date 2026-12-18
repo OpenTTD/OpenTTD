@@ -1,5 +1,10 @@
 ## 16.x
 
+### 16.0 (2026-12-18)
+
+- Fix #16282: Potential out-of-bounds access after NewGRFs changed mid-game (#16283)
+- Fix: Make "prefer team chat" strings more accurate (#16164)
+
 ### 16.0-RC3 (2026-12-08)
 
 - Fix #16257: Update OpenTTD TTF fonts to v0.9.2 (#16258)
