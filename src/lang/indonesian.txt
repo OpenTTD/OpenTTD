@@ -645,7 +645,7 @@ STR_GRAPH_CARGO_TOOLTIP_DISABLE_ALL                             :{BLACK}Sembunyi
 STR_GRAPH_CARGO_PAYMENT_TOGGLE_CARGO                            :{BLACK}Tampilkan atau sembunyikan grafik jenis kargo ini
 STR_GRAPH_CARGO_PAYMENT_CARGO                                   :{TINY_FONT}{BLACK}{STRING}
 
-STR_GRAPH_INDUSTRY_CAPTION                                      :{WHITE}{INDUSTRY} - Sejarah Kargo
+STR_GRAPH_INDUSTRY_CAPTION                                      :{WHITE}{INDUSTRY} - Riwayat Kargo
 STR_GRAPH_INDUSTRY_RANGE_PRODUCED                               :Telah diproduksi
 STR_GRAPH_INDUSTRY_RANGE_PRODUCED_TOOLTIP                       :Tampilkan atau sembunyikan grafik kargo yang diproduksi oleh industri ini
 STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED                            :Telah diantar
@@ -655,7 +655,7 @@ STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :Tampilkan atau 
 STR_GRAPH_INDUSTRY_RANGE_WAITING                                :Menunggu
 STR_GRAPH_INDUSTRY_RANGE_WAITING_TOOLTIP                        :Tampilkan atau sembunyikan grafik kargo yang sedang menunggu di industri ini
 
-STR_GRAPH_TOWN_CARGO_CAPTION                                    :{WHITE}{TOWN} - Sejarah Kargo
+STR_GRAPH_TOWN_CARGO_CAPTION                                    :{WHITE}{TOWN} - Riwayat Kargo
 STR_GRAPH_TOWN_RANGE_PRODUCED                                   :Telah diproduksi
 STR_GRAPH_TOWN_RANGE_PRODUCED_TOOLTIP                           :Tampilkan atau sembunyikan grafik kargo yang diproduksi oleh kota ini
 STR_GRAPH_TOWN_RANGE_TRANSPORTED                                :Telah diantar
@@ -1954,14 +1954,14 @@ STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_HELPTEXT                 :Tampilkan surat
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES                         :Perubahan ekonomi: {STRING}
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES_HELPTEXT                :Tampilkan koran/surat kabar tentang pergantian ekonomi dunia
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY                :Perubahan produksi pada industri yang ditangani oleh pemain: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY_HELPTEXT       :Tampilkan perubahan produksi industri yang dilayani pemain
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY                :Perubahan produksi pada industri yang dilayani oleh perusahaan: {STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_COMPANY_HELPTEXT       :Tampilkan koran ketika tingkat produksi industri yang dilayani oleh perusahaan berubah
 
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER                  :Perubahan produksi pada industri yang ditangani oleh para pesaing: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER_HELPTEXT         :Tampilkan koran ketika produksi industri yang di layani kompetitor naik/turun
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER                  :Perubahan produksi pada industri yang dilayani oleh para pesaing: {STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_OTHER_HELPTEXT         :Tampilkan koran ketika tingkat produksi industri yang dilayani oleh para pesaing berubah
 
 STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED               :Perubahan pada produksi industri lainnya: {STRING}
-STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED_HELPTEXT      :Tampilkan koran ketika produksi industri yang tidak di layani oleh sebuah perusahaan berubak
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CHANGES_UNSERVED_HELPTEXT      :Tampilkan koran ketika tingkat produksi industri yang tidak dilayani oleh siapa pun berubah
 
 STR_CONFIG_SETTING_NEWS_ADVICE                                  :Saran / informasi pada kendaraan pemain.: {STRING}
 STR_CONFIG_SETTING_NEWS_ADVICE_HELPTEXT                         :Tampilkan pesan kendaraan yang membutuhkan perawatan
@@ -3787,7 +3787,7 @@ STR_TOWN_VIEW_LOCAL_AUTHORITY_BUTTON                            :{BLACK}Pemkot
 STR_TOWN_VIEW_LOCAL_AUTHORITY_TOOLTIP                           :{BLACK}Tampilkan Informasi pemerintah setempat
 STR_TOWN_VIEW_RENAME_TOOLTIP                                    :{BLACK}Ubah nama kota
 STR_TOWN_VIEW_CARGO_GRAPH                                       :Grafik Kargo
-STR_TOWN_VIEW_CARGO_GRAPH_TOOLTIP                               :Tampilkan grafik sejarah kargo kota
+STR_TOWN_VIEW_CARGO_GRAPH_TOOLTIP                               :Tampilkan grafik riwayat kargo kota
 
 STR_TOWN_VIEW_EXPAND_BUTTON                                     :{BLACK}Memperluas
 STR_TOWN_VIEW_EXPAND_TOOLTIP                                    :{BLACK}Tambah ukuran kota
@@ -4122,7 +4122,7 @@ STR_INDUSTRY_VIEW_PRODUCTION_LAST_MINUTE_TITLE                  :{BLACK}Produksi
 STR_INDUSTRY_VIEW_TRANSPORTED                                   :{YELLOW}{CARGO_LONG}{STRING}{BLACK} ({COMMA}% terkirim)
 STR_INDUSTRY_VIEW_LOCATION_TOOLTIP                              :{BLACK}Arahkan pandangan utama pada lokasi industri. Ctrl+Klik untuk membuka jendela pandangan baru pada lokasi industri
 STR_INDUSTRY_VIEW_CARGO_GRAPH                                   :{BLACK}Grafik Kargo
-STR_INDUSTRY_VIEW_CARGO_GRAPH_TOOLTIP                           :{BLACK}Tampilkan grafik sejarah kargo indutri
+STR_INDUSTRY_VIEW_CARGO_GRAPH_TOOLTIP                           :{BLACK}Tampilkan grafik riwayat kargo industri
 STR_INDUSTRY_VIEW_PRODUCTION_LEVEL                              :{BLACK}Tingkat produksi: {YELLOW}{COMMA}%
 STR_INDUSTRY_VIEW_INDUSTRY_ANNOUNCED_CLOSURE                    :{YELLOW}Industri akan segera ditutup!
 
@@ -4358,10 +4358,10 @@ STR_DEPOT_VEHICLE_TOOLTIP_CHAIN                                 :{BLACK}{NUM} ke
 STR_DEPOT_VEHICLE_TOOLTIP_CARGO                                 :{}{CARGO_LONG} ({CARGO_SHORT})
 
 ###length VEHICLE_TYPES
-STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Kereta - geser kendaraan dengan klik kiri untuk menambah/mengurangi dari kereta, klik kanan untuk informasi. Ctrl+Klik untuk mengaplikasikan kedua fungsi pada rangkaian berikut
-STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Kendaraan - klik kanan pada kendaraan untuk informasi
-STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Kapal - klik kanan pada kapal untuk informasi
-STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Pesawat - klik kanan pada pesawat untuk informasi
+STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Kereta - geser kendaraan dengan klik kiri untuk menambah/mengurangi dari kereta, klik kanan untuk informasi. Ctrl+Klik untuk mengaplikasikan kedua fungsi pada rangkaian berikut. Tahan Ctrl+Shift untuk tampilan jenis kargo
+STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Kendaraan - klik kanan pada kendaraan untuk informasi. Tahan Ctrl+Shift untuk tampilan jenis kargo
+STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Kapal - klik kanan pada kapal untuk informasi. Tahan Ctrl+Shift untuk tampilan jenis kargo
+STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Pesawat - klik kanan pada pesawat untuk informasi. Tahan Ctrl+Shift untuk tampilan jenis kargo
 
 ###length VEHICLE_TYPES
 STR_DEPOT_TRAIN_SELL_TOOLTIP                                    :{BLACK}Drag kereta ke sini untuk menjualnya

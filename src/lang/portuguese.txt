@@ -1734,8 +1734,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Nenhum
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Só da própria empresa
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Todas as empresas
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Escolher conversa em equipa com <ENTER>: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Alternar o mapeamento entre a conversa interna da empresa e a conversa pública para <ENTER> e <Ctrl+ENTER> respetivamente
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Se disponível, abrir a conversa da equipa sem teclas modificadoras: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Alterar se em vez da conversa pública, a tecla "Conversa", abre a conversa de toda a empresa, desde que este esteja disponível, ou seja, que não esteja em modo de espectador e que haja mais do que um jogador a controlar uma empresa
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Velocidade da roda do rato no mapa: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Controlo de sensibilidade da roda de deslocamento do rato

@@ -1826,8 +1826,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Κανένα
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Για την εταιρεία μου
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Για όλες τις εταιρείες
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Προτίμηση ομαδικής συνομιλίας με το <ENTER>: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Αλλαγή του πλήκτρου της εσωτερικής με της κοινής συνομιλίας της εταιρείας απο <ENTER> σε <Ctrl+ENTER>
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Αν είναι διαθέσιμο, άνοιξε τη συνομιλία ομάδας χωρίς πλήκτρα τροποποίησης: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Αλλάξτε τη λειτουργία του πλήκτρου «Chat» ώστε, αντί για τη δημόσια συνομιλία, να ανοίγει τη συνομιλία για ολόκληρη την εταιρεία — εφόσον αυτή είναι διαθέσιμη (δηλαδή, όταν δεν υπάρχει κατάσταση θεατή και μια εταιρεία ελέγχεται από περισσότερους από έναν παίκτες)
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Ταχύτητα ροδέλας μετακίνησης χάρτη: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Έλεγχος της ευαισθησίας του τροχού του ποντικιού κατά την κύλιση

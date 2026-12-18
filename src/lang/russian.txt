@@ -1884,8 +1884,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :нет
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :только для своей компании
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :для всех компаний
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Использовать Enter для командного чата: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Использовать «Enter» для командного чата, а «Ctrl+Enter» - для общего
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Командный чат по умолчанию: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Нажатие клавиши «Чат» будет открывать командный чат, а не общий (при условии что он доступен, то есть игрок не в режиме наблюдателя и компанией управляют несколько игроков).
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Скорость смещения обзора прокруткой колеса мыши: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Настройка скорости смещения обзора с помощью колеса прокрутки
