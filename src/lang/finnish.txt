@@ -1733,8 +1733,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Ei yhtään
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Oma yhtiö
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Kaikki yhtiöt
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Suosi ryhmäkeskustelua <ENTER>-näppäimellä: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Vaihtaa yhtiön sisäisen ja julkisen keskustelun näppäintä <ENTER> ja <Ctrl+ENTER> välillä
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Jos ryhmäkeskustelu on saatavilla, avaa se ilman muunnosnäppäimiä: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Valitsee, avaako keskustelunäppäin yleisen keskustelun sijasta yhtiön sisäisen keskustelun, mikäli se on käytettävissä, ts. ei olla katselutilassa ja yhtiötä hallinnoi useampi kuin yksi pelaaja
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Rullan nopeus: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Määritä hiiren rullan herkkyys näkymää siirrettäessä

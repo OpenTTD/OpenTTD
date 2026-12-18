@@ -2113,8 +2113,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Wył.
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Własnej firmy
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Wszystkich firm
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Używaj klawisza <ENTER> do czatu drużynowego: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Zaznacz tę opcję, aby używać klawisza <ENTER> do czatu firmowego, a kombinacji <Ctrl+ENTER> do czatu publicznego
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Otwórz czat drużynowy (jeśli jest dostępny) bez użycia klawiszy modyfikujących: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Włącz tę opcję, aby klawisz „Czat”, zamiast czatu publicznego, otwierał czat firmowy (pod warunkiem, że jest on dostępny, tj. nie jest się w trybie widza lub więcej niż jeden gracz kontroluje firmę)
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Prędkość przesuwania widoku: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Kontrola czułości przewijania kółkiem myszy

@@ -1734,8 +1734,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Cap
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Pròpia companyia
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Totes les companyies
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Prefereix fer un xat d'equip amb <ENTER>: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Canvia la vinculació del xat intern de la companyia i el públic <ENTER> resp. <Ctrl+ENTER>
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Si està disponible, obre el xat d'equip amb <ENTER>: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Controla si la tecla de xat, en lloc d'obrir el xat públic, obre el xat disponible per a la companyia si està disponible, com quan més d'un jugador controla una companyia i no s'està en mode espectador.
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Velocitat del mapa amb la rodeta del ratolí: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Controla la sensibilitat de la rodeta de desplaçament del ratolí

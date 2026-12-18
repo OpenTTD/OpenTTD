@@ -1820,7 +1820,7 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :žádnou spole�
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :jen vlastní společnost
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :všechny společnosti
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Přepnout na týmový chat <ENTER>em: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Otevírej týmový chat bez speciálních kláves, pokud možno: {STRING}
 STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Přehodit nastavení vnitropodnikového a veřejného chatu na <ENTER> resp. <Ctrl+ENTER>
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Rychlost skrolovacího kolečka: {STRING}

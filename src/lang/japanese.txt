@@ -5260,7 +5260,7 @@ STR_ERROR_TOO_CLOSE_TO_ANOTHER_WAYPOINT                         :他の中継点
 STR_ERROR_CAN_T_BUILD_RAIL_WAYPOINT                             :ここには中継駅を建設できません
 STR_ERROR_CAN_T_BUILD_ROAD_WAYPOINT                             :ここには中継点を建設できません
 STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :ここにはブイを設置できません
-STR_ERROR_CAN_T_CHANGE_WAYPOINT_NAME                            :{WHITE}中継駅名を変更できません
+STR_ERROR_CAN_T_CHANGE_WAYPOINT_NAME                            :中継点名を変更できません
 STR_ERROR_CAN_T_MOVE_WAYPOINT_NAME                              :中継点の標識を移動できません
 
 STR_ERROR_CAN_T_REMOVE_RAIL_WAYPOINT                            :この中継駅を撤去できません
@@ -5414,131 +5414,145 @@ STR_ERROR_GROUP_CAN_T_ADD_SHARED_VEHICLE                        :このグルー
 # Generic vehicle errors
 
 ###length VEHICLE_TYPES
-STR_ERROR_TRAIN_IN_THE_WAY                                      :{WHITE}列車があります
-STR_ERROR_ROAD_VEHICLE_IN_THE_WAY                               :{WHITE}経路上に車両があります
-STR_ERROR_SHIP_IN_THE_WAY                                       :{WHITE}船舶があります
-STR_ERROR_AIRCRAFT_IN_THE_WAY                                   :{WHITE}航空機があります
+STR_ERROR_TRAIN_IN_THE_WAY                                      :列車があります
+STR_ERROR_ROAD_VEHICLE_IN_THE_WAY                               :車両があります
+STR_ERROR_SHIP_IN_THE_WAY                                       :船舶があります
+STR_ERROR_AIRCRAFT_IN_THE_WAY                                   :航空機があります
 
 ###length VEHICLE_TYPES
-STR_ERROR_RAIL_VEHICLE_NOT_AVAILABLE                            :{WHITE}使用できない列車です
-STR_ERROR_ROAD_VEHICLE_NOT_AVAILABLE                            :{WHITE}使用できない車両です
-STR_ERROR_SHIP_NOT_AVAILABLE                                    :{WHITE}使用できない船舶です
-STR_ERROR_AIRCRAFT_NOT_AVAILABLE                                :{WHITE}使用できない航空機です
+STR_ERROR_RAIL_VEHICLE_NOT_AVAILABLE                            :使用できない列車です
+STR_ERROR_ROAD_VEHICLE_NOT_AVAILABLE                            :使用できない車両です
+STR_ERROR_SHIP_NOT_AVAILABLE                                    :使用できない船舶です
+STR_ERROR_AIRCRAFT_NOT_AVAILABLE                                :使用できない航空機です
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_REFIT_TRAIN                                     :{WHITE}この列車を改造できません
-STR_ERROR_CAN_T_REFIT_ROAD_VEHICLE                              :{WHITE}この車両を改造できません
-STR_ERROR_CAN_T_REFIT_SHIP                                      :{WHITE}この船舶を改造できません
-STR_ERROR_CAN_T_REFIT_AIRCRAFT                                  :{WHITE}この航空機を改造できません
+STR_ERROR_CAN_T_REFIT_TRAIN                                     :この列車を改造できません
+STR_ERROR_CAN_T_REFIT_ROAD_VEHICLE                              :この車両を改造できません
+STR_ERROR_CAN_T_REFIT_SHIP                                      :この船舶を改造できません
+STR_ERROR_CAN_T_REFIT_AIRCRAFT                                  :この航空機を改造できません
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_RENAME_TRAIN                                    :{WHITE}列車の名前を変更できません
-STR_ERROR_CAN_T_RENAME_ROAD_VEHICLE                             :{WHITE}車両の名前を変更できません
-STR_ERROR_CAN_T_RENAME_SHIP                                     :{WHITE}船舶の名前を変更できません
-STR_ERROR_CAN_T_RENAME_AIRCRAFT                                 :{WHITE}航空機の名前を変更できません
+STR_ERROR_CAN_T_RENAME_TRAIN                                    :列車の名前を変更できません
+STR_ERROR_CAN_T_RENAME_ROAD_VEHICLE                             :車両の名前を変更できません
+STR_ERROR_CAN_T_RENAME_SHIP                                     :船舶の名前を変更できません
+STR_ERROR_CAN_T_RENAME_AIRCRAFT                                 :航空機の名前を変更できません
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_STOP_START_TRAIN                                :{WHITE}列車の運用を開始/停止できません
-STR_ERROR_CAN_T_STOP_START_ROAD_VEHICLE                         :{WHITE}車両の運用を開始/停止できません
-STR_ERROR_CAN_T_STOP_START_SHIP                                 :{WHITE}船舶の運用を開始/停止できません
-STR_ERROR_CAN_T_STOP_START_AIRCRAFT                             :{WHITE}航空機の運用を開始/停止できません
+STR_ERROR_CAN_T_STOP_START_TRAIN                                :列車の運用を開始/停止できません
+STR_ERROR_CAN_T_STOP_START_ROAD_VEHICLE                         :車両の運用を開始/停止できません
+STR_ERROR_CAN_T_STOP_START_SHIP                                 :船舶の運用を開始/停止できません
+STR_ERROR_CAN_T_STOP_START_AIRCRAFT                             :航空機の運用を開始/停止できません
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_SEND_TRAIN_TO_DEPOT                             :{WHITE}列車を列車庫へ回送できません
-STR_ERROR_CAN_T_SEND_ROAD_VEHICLE_TO_DEPOT                      :{WHITE}車両を車庫へ回送できません
-STR_ERROR_CAN_T_SEND_SHIP_TO_DEPOT                              :{WHITE}船舶を造船所へ回送できません
-STR_ERROR_CAN_T_SEND_AIRCRAFT_TO_HANGAR                         :{WHITE}航空機を格納庫へ回送できません
+STR_ERROR_CAN_T_SEND_TRAIN_TO_DEPOT                             :列車を列車庫へ回送できません
+STR_ERROR_CAN_T_SEND_ROAD_VEHICLE_TO_DEPOT                      :車両を車庫へ回送できません
+STR_ERROR_CAN_T_SEND_SHIP_TO_DEPOT                              :船舶を造船所へ回送できません
+STR_ERROR_CAN_T_SEND_AIRCRAFT_TO_HANGAR                         :航空機を格納庫へ回送できません
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_BUY_TRAIN                                       :{WHITE}列車を購入できません
-STR_ERROR_CAN_T_BUY_ROAD_VEHICLE                                :{WHITE}車両を購入できません
-STR_ERROR_CAN_T_BUY_SHIP                                        :{WHITE}船舶を購入できません
-STR_ERROR_CAN_T_BUY_AIRCRAFT                                    :{WHITE}航空機を購入できません
+STR_ERROR_CAN_T_BUY_TRAIN                                       :列車を購入できません
+STR_ERROR_CAN_T_BUY_ROAD_VEHICLE                                :車両を購入できません
+STR_ERROR_CAN_T_BUY_SHIP                                        :船舶を購入できません
+STR_ERROR_CAN_T_BUY_AIRCRAFT                                    :航空機を購入できません
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_RENAME_TRAIN_TYPE                               :{WHITE}列車の名称を変更できません
-STR_ERROR_CAN_T_RENAME_ROAD_VEHICLE_TYPE                        :{WHITE}車両の名称を変更できません
-STR_ERROR_CAN_T_RENAME_SHIP_TYPE                                :{WHITE}船舶の名称を変更できません
-STR_ERROR_CAN_T_RENAME_AIRCRAFT_TYPE                            :{WHITE}航空機の名称を変更できません
+STR_ERROR_CAN_T_RENAME_TRAIN_TYPE                               :列車の機種名を変更できません
+STR_ERROR_CAN_T_RENAME_ROAD_VEHICLE_TYPE                        :車両の機種名を変更できません
+STR_ERROR_CAN_T_RENAME_SHIP_TYPE                                :船舶の機種名を変更できません
+STR_ERROR_CAN_T_RENAME_AIRCRAFT_TYPE                            :航空機の機種名を変更できません
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_SELL_TRAIN                                      :{WHITE}列車を売却できません
-STR_ERROR_CAN_T_SELL_ROAD_VEHICLE                               :{WHITE}車両を売却できません
-STR_ERROR_CAN_T_SELL_SHIP                                       :{WHITE}船舶を売却できません
-STR_ERROR_CAN_T_SELL_AIRCRAFT                                   :{WHITE}航空機を売却できません
+STR_ERROR_CAN_T_SELL_TRAIN                                      :列車を売却できません
+STR_ERROR_CAN_T_SELL_ROAD_VEHICLE                               :車両を売却できません
+STR_ERROR_CAN_T_SELL_SHIP                                       :船舶を売却できません
+STR_ERROR_CAN_T_SELL_AIRCRAFT                                   :航空機を売却できません
 
 ###length VEHICLE_TYPES
+STR_ERROR_CAN_T_SELL_ALL_TRAIN                                  :全列車の売却を実行できません
+STR_ERROR_CAN_T_SELL_ALL_ROAD_VEHICLE                           :全車両の売却を実行できません
+STR_ERROR_CAN_T_SELL_ALL_SHIP                                   :全船舶の売却を実行できません
+STR_ERROR_CAN_T_SELL_ALL_AIRCRAFT                               :全航空機の売却を実行できません
 
 ###length VEHICLE_TYPES
+STR_ERROR_CAN_T_AUTOREPLACE_TRAIN                               :列車を自動置換できません
+STR_ERROR_CAN_T_AUTOREPLACE_ROAD_VEHICLE                        :車両を自動置換できません
+STR_ERROR_CAN_T_AUTOREPLACE_SHIP                                :船舶を自動置換できません
+STR_ERROR_CAN_T_AUTOREPLACE_AIRCRAFT                            :航空機を自動置換できません
 
-STR_ERROR_TOO_MANY_VEHICLES_IN_GAME                             :{WHITE}輸送機器数の上限を超えています
-STR_ERROR_CAN_T_CHANGE_SERVICING                                :{WHITE}点検周期を変更できません
+STR_ERROR_TOO_MANY_VEHICLES_IN_GAME                             :輸送機器数の上限を超えています
+STR_ERROR_CAN_T_CHANGE_SERVICING                                :点検周期を変更できません
 
-STR_ERROR_VEHICLE_IS_DESTROYED                                  :{WHITE}輸送機器が破壊されます
+STR_ERROR_VEHICLE_IS_DESTROYED                                  :輸送機器が破壊されます
 
-STR_ERROR_CAN_T_CLONE_VEHICLE_LIST                              :{WHITE}... 全車両が同一ではありません
+STR_ERROR_CAN_T_CLONE_VEHICLE_LIST                              :全車両が同一ではありません
 
-STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :{WHITE}利用できる輸送機器が全くなくなります
-STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL_EXPLANATION              :{WHITE}NewGRFの設定を変更してください
-STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :{WHITE}利用可能な輸送機器がありません
-STR_ERROR_NO_VEHICLES_AVAILABLE_YET_EXPLANATION                 :{WHITE}{DATE_SHORT}年以降に開始するか、これより早い時期に輸送機器が開発されるNewGRFを利用して下さい
+STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :利用できる輸送機器が全くなくなります
+STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL_EXPLANATION              :NewGRFの設定を変更してください
+STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :利用可能な輸送機器がありません
+STR_ERROR_NO_VEHICLES_AVAILABLE_YET_EXPLANATION                 :{DATE_SHORT}以降に開始するか、これより早い時期に輸送機器が開発されるNewGRFを利用して下さい
 
+STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_AT_ALL                    :街が建設できる道路の種類がありません
+STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_AT_ALL_EXPLANATION        :NewGRFの設定を変更してください
+STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_YET                       :街が建設できる道路の種類がまだありません
+STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_YET_EXPLANATION           :{DATE_SHORT}以降に開始するか、これより早い時期に利用可能な道路を追加するNewGRFを利用して下さい
 
 # Specific vehicle errors
-STR_ERROR_CAN_T_MAKE_TRAIN_PASS_SIGNAL                          :{WHITE}赤信号を無視させることができません
-STR_ERROR_CAN_T_REVERSE_DIRECTION_TRAIN                         :{WHITE}列車を反転できません
-STR_ERROR_TRAIN_START_NO_POWER                                  :{WHITE}列車に動力車がありません
+STR_ERROR_CAN_T_MAKE_TRAIN_PASS_SIGNAL                          :赤信号を無視させることができません
+STR_ERROR_CAN_T_REVERSE_DIRECTION_TRAIN                         :列車の進行方向を反転できません
+STR_ERROR_TRAIN_START_NO_POWER                                  :列車に動力車がありません
 
-STR_ERROR_CAN_T_MAKE_ROAD_VEHICLE_TURN                          :{WHITE}車両を転回できません
+STR_ERROR_CAN_T_MAKE_ROAD_VEHICLE_TURN                          :車両を反転できません
 
-STR_ERROR_AIRCRAFT_IS_IN_FLIGHT                                 :{WHITE}飛行中です
+STR_ERROR_AIRCRAFT_IS_IN_FLIGHT                                 :航空機は飛行中です
 
 # Order related errors
-STR_ERROR_NO_MORE_SPACE_FOR_ORDERS                              :{WHITE}これ以上の指令を追加できません
-STR_ERROR_TOO_MANY_ORDERS                                       :{WHITE}指令が多すぎます
-STR_ERROR_CAN_T_INSERT_NEW_ORDER                                :{WHITE}新規指令を挿入できません
-STR_ERROR_CAN_T_DELETE_THIS_ORDER                               :{WHITE}この指令を除去できません
-STR_ERROR_CAN_T_MODIFY_THIS_ORDER                               :{WHITE}この指令を変更できません
-STR_ERROR_CAN_T_MOVE_THIS_ORDER                                 :{WHITE}この指令を移動できません
-STR_ERROR_CAN_T_SKIP_ORDER                                      :{WHITE}実行中の指令はスキップできません
-STR_ERROR_CAN_T_SKIP_TO_ORDER                                   :{WHITE}選択した指令へスキップできません
-STR_ERROR_CAN_T_COPY_SHARE_ORDER                                :{WHITE}この輸送機器は指令されたいずれの停留施設にも辿り着けません
-STR_ERROR_CAN_T_ADD_ORDER                                       :{WHITE}この輸送機器はその停留施設に辿り着けません
-STR_ERROR_CAN_T_ADD_ORDER_SHARED                                :{WHITE}指令を共有している輸送機器がその停留施設に辿り着けません
-STR_ERROR_CAN_T_COPY_ORDER_VEHICLE_LIST                         :{WHITE}... すべての車両の指令が同じではありません
-STR_ERROR_CAN_T_SHARE_ORDER_VEHICLE_LIST                        :{WHITE}... すべての車両の指令が共有されていません
 
-STR_ERROR_CAN_T_SHARE_ORDER_LIST                                :{WHITE}指令リストを共有できません
-STR_ERROR_CAN_T_STOP_SHARING_ORDER_LIST                         :{WHITE}指令リストの共有を解除できません
-STR_ERROR_CAN_T_COPY_ORDER_LIST                                 :{WHITE}指令リストをコピーできません
-STR_ERROR_TOO_FAR_FROM_PREVIOUS_DESTINATION                     :{WHITE}前の目的地から遠すぎます
-STR_ERROR_AIRCRAFT_NOT_ENOUGH_RANGE                             :{WHITE}航続距離が足りません
+STR_ERROR_NO_MORE_SPACE_FOR_ORDERS                              :これ以上の指令を追加できません
+STR_ERROR_TOO_MANY_ORDERS                                       :指令が多すぎます
+STR_ERROR_CAN_T_INSERT_NEW_ORDER                                :新規指令を挿入できません
+STR_ERROR_CAN_T_DELETE_THIS_ORDER                               :この指令を削除できません
+STR_ERROR_CAN_T_MODIFY_THIS_ORDER                               :この指令を変更できません
+STR_ERROR_CAN_T_MOVE_THIS_ORDER                                 :この指令を移動できません
+STR_ERROR_CAN_T_SKIP_ORDER                                      :実行中の指令はスキップできません
+STR_ERROR_CAN_T_SKIP_TO_ORDER                                   :選択した指令へスキップできません
+STR_ERROR_CAN_T_COPY_SHARE_ORDER                                :この輸送機器は指令されたいずれの停留施設にも辿り着けません
+STR_ERROR_CAN_T_ADD_ORDER                                       :この輸送機器はその停留施設に辿り着けません
+STR_ERROR_CAN_T_ADD_ORDER_SHARED                                :指令を共有している輸送機器がその停留施設に辿り着けません
+STR_ERROR_CAN_T_COPY_ORDER_VEHICLE_LIST                         :すべての輸送機器の指令が同一ではありません
+STR_ERROR_CAN_T_SHARE_ORDER_VEHICLE_LIST                        :すべての輸送機器の指令が共有されてはいません
+STR_ERROR_CAN_T_SHARE_ORDER_LIST                                :指令リストを共有できません
+STR_ERROR_CAN_T_STOP_SHARING_ORDER_LIST                         :指令リストの共有を解除できません
+STR_ERROR_CAN_T_COPY_ORDER_LIST                                 :指令リストをコピーできません
+STR_ERROR_TOO_FAR_FROM_PREVIOUS_DESTINATION                     :前の目的地から遠すぎます
+STR_ERROR_AIRCRAFT_NOT_ENOUGH_RANGE                             :航続距離が足りません
 
 # Extra messages which go on the third line of errors, explaining why orders failed
-STR_ERROR_NO_RAIL_STATION                                       :{WHITE}駅がありません
-STR_ERROR_NO_BUS_STATION                                        :{WHITE}バス停がありません
-STR_ERROR_NO_TRUCK_STATION                                      :{WHITE}荷役所がありません
-STR_ERROR_NO_DOCK                                               :{WHITE}埠頭がありません
-STR_ERROR_NO_AIRPORT                                            :{WHITE}空港・ヘリポートがありません
-STR_ERROR_NO_STOP_COMPATIBLE_ROAD_TYPE                          :{WHITE}バスに対応する停留所がありません
-STR_ERROR_NO_STOP_COMPATIBLE_TRAM_TYPE                          :{WHITE}路面電車に対応する停留所がありません
-STR_ERROR_NO_STOP_ARTICULATED_VEHICLE                           :{WHITE}連結式車両が停まれるバス停がありません。{}路側型バス停が必要です。
-STR_ERROR_AIRPORT_NO_PLANES                                     :{WHITE}この飛行機はこのヘリポートに着陸できません
-STR_ERROR_AIRPORT_NO_HELICOPTERS                                :{WHITE}このヘリコプターはこの空港に着陸できません
-STR_ERROR_NO_RAIL_WAYPOINT                                      :{WHITE}中継駅がありません
-STR_ERROR_NO_BUOY                                               :{WHITE}ブイがありません
+STR_ERROR_NO_RAIL_STATION                                       :鉄道駅がありません
+STR_ERROR_NO_BUS_STATION                                        :バス停がありません
+STR_ERROR_NO_TRUCK_STATION                                      :荷役所がありません
+STR_ERROR_NO_DOCK                                               :埠頭がありません
+STR_ERROR_NO_AIRPORT                                            :空港/ヘリポートがありません
+STR_ERROR_NO_STOP_COMPATIBLE_ROAD_TYPE                          :この道路種類に対応する停留所がありません
+STR_ERROR_NO_STOP_COMPATIBLE_TRAM_TYPE                          :この軌道種類に対応する停留所がありません
+STR_ERROR_NO_STOP_ARTICULATED_VEHICLE                           :連結式車両が停まれる停留所がありません。{}路側型停留所が必要です
+STR_ERROR_AIRPORT_NO_PLANES                                     :この飛行機はこのヘリポートに着陸できません
+STR_ERROR_AIRPORT_NO_HELICOPTERS                                :このヘリコプターはこの空港に着陸できません
+STR_ERROR_NO_RAIL_WAYPOINT                                      :中継駅がありません
+STR_ERROR_NO_ROAD_WAYPOINT                                      :中継点がありません
+STR_ERROR_NO_BUOY                                               :ブイがありません
 
 # Timetable related errors
-STR_ERROR_CAN_T_TIMETABLE_VEHICLE                               :{WHITE}この輸送機器にダイヤを設定できません
-STR_ERROR_TIMETABLE_ONLY_WAIT_AT_STATIONS                       :{WHITE}輸送機器は停留施設でのみ待機できます
-STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :{WHITE}この輸送機器はこの停留施設には停まれません
-STR_ERROR_TIMETABLE_INCOMPLETE                                  :{WHITE}…ダイヤが未完成です
+STR_ERROR_CAN_T_TIMETABLE_VEHICLE                               :この輸送機器にダイヤを設定できません
+STR_ERROR_TIMETABLE_ONLY_WAIT_AT_STATIONS                       :輸送機器は停留施設でのみ待機できます
+STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :この輸送機器はこの停留施設には停まれません
+STR_ERROR_TIMETABLE_INCOMPLETE                                  :ダイヤが未完成です
+STR_ERROR_TIMETABLE_NOT_STARTED                                 :ダイヤはまだ開始されていません
 
 # Sign related errors
-STR_ERROR_TOO_MANY_SIGNS                                        :{WHITE}標識が多すぎます
-STR_ERROR_CAN_T_PLACE_SIGN_HERE                                 :{WHITE}ここに標識を設置できません
-STR_ERROR_CAN_T_CHANGE_SIGN_NAME                                :{WHITE}標識のテキストを変更できません
-STR_ERROR_CAN_T_DELETE_SIGN                                     :{WHITE}標識を削除できません
+STR_ERROR_TOO_MANY_SIGNS                                        :標識が多すぎます
+STR_ERROR_CAN_T_PLACE_SIGN_HERE                                 :ここに標識を設置できません
+STR_ERROR_CAN_T_CHANGE_SIGN_NAME                                :標識のテキストを変更できません
+STR_ERROR_CAN_T_DELETE_SIGN                                     :標識を撤去できません
 
 # Translatable comment for OpenTTD's desktop shortcut
 ###external 1
@@ -5663,7 +5677,7 @@ STR_SV_STNAME_OILFIELD                                          :{STRING}油田
 STR_SV_STNAME_MINES                                             :{STRING}山
 STR_SV_STNAME_DOCKS                                             :{STRING}埠頭
 STR_SV_STNAME_BUOY                                              :{STRING}
-STR_SV_STNAME_WAYPOINT                                          :{STRING}中継駅
+STR_SV_STNAME_WAYPOINT                                          :{STRING}
 ##id 0x6020
 STR_SV_STNAME_ANNEXE                                            :新{STRING}
 STR_SV_STNAME_SIDINGS                                           :{STRING}里
@@ -5672,7 +5686,7 @@ STR_SV_STNAME_UPPER                                             :上{STRING}
 STR_SV_STNAME_LOWER                                             :下{STRING}
 STR_SV_STNAME_HELIPORT                                          :{STRING}ヘリポート
 STR_SV_STNAME_FOREST                                            :{STRING}森林
-STR_SV_STNAME_FALLBACK                                          :{STRING} 駅 {NUM}号
+STR_SV_STNAME_FALLBACK                                          :{STRING}停留所{NUM}号
 
 ############ end of savegame specific region!
 
@@ -5955,12 +5969,12 @@ STR_FORMAT_GROUP_VEHICLE_NAME                                   :{GROUP} #{COMMA
 STR_FORMAT_INDUSTRY_NAME                                        :{TOWN}{STRING}
 
 ###length 2
-STR_FORMAT_BUOY_NAME                                            :{TOWN} ブイ
-STR_FORMAT_BUOY_NAME_SERIAL                                     :{TOWN} 第{COMMA}ブイ
+STR_FORMAT_BUOY_NAME                                            :{TOWN}ブイ
+STR_FORMAT_BUOY_NAME_SERIAL                                     :{TOWN}第{COMMA}ブイ
 
 ###length 2
-STR_FORMAT_WAYPOINT_NAME                                        :{TOWN}中継駅
-STR_FORMAT_WAYPOINT_NAME_SERIAL                                 :第{1:COMMA} {0:TOWN}中継駅
+STR_FORMAT_WAYPOINT_NAME                                        :{TOWN}中継点
+STR_FORMAT_WAYPOINT_NAME_SERIAL                                 :{TOWN}第{COMMA}中継点
 
 ###length 6
 STR_FORMAT_DEPOT_NAME_TRAIN                                     :{TOWN} 列車庫
@@ -5978,11 +5992,14 @@ STR_UNKNOWN_STATION                                             :不明な停留
 STR_DEFAULT_SIGN_NAME                                           :標識
 STR_COMPANY_SOMEONE                                             :誰か
 
+STR_SAVEGAME_DURATION_REALTIME                                  :{NUM}時間 {NUM}分
 STR_SAVEGAME_NAME_DEFAULT                                       :{COMPANY}、{STRING}
-STR_SAVEGAME_NAME_SPECTATOR                                     :観客、{1:STRING}
+STR_SAVEGAME_NAME_SPECTATOR                                     :観覧者、{1:STRING}
 
 # Viewport strings
-STR_VIEWPORT_TOWN_POP                                           :{WHITE}{TOWN} ({COMMA})
+STR_VIEWPORT_TOWN_POP                                           :{TOWN} ({COMMA})
+STR_VIEWPORT_TOWN_CITY                                          :{TOWN} {CITY_ICON}
+STR_VIEWPORT_TOWN_CITY_POP                                      :{TOWN} ({COMMA}) {CITY_ICON}
 STR_VIEWPORT_STATION                                            :{STATION} {STATION_FEATURES}
 
 # Simple strings to get specific types of data
@@ -6000,8 +6017,13 @@ STR_TOWN_NAME                                                   :{TOWN}
 STR_VEHICLE_NAME                                                :{VEHICLE}
 STR_WAYPOINT_NAME                                               :{WAYPOINT}
 
+STR_CURRENCY_SHORT_KILO                                         :{NBSP}k
+STR_CURRENCY_SHORT_MEGA                                         :{NBSP}m
+STR_CURRENCY_SHORT_GIGA                                         :{NBSP}bn
+STR_CURRENCY_SHORT_TERA                                         :{NBSP}tn
 
 STR_JUST_CARGO                                                  :{CARGO_LONG}
+STR_JUST_LEFT_ARROW                                             :{LEFT_ARROW}
 STR_JUST_RIGHT_ARROW                                            :{RIGHT_ARROW}
 STR_JUST_CHECKMARK                                              :{CHECKMARK}
 STR_JUST_COMMA                                                  :{COMMA}
@@ -6038,10 +6060,14 @@ STR_LORRY                                                       :{BLACK}{LORRY}
 STR_PLANE                                                       :{BLACK}{PLANE}
 STR_SHIP                                                        :{BLACK}{SHIP}
 
-STR_TOOLBAR_RAILTYPE_VELOCITY                                   :{STRING} ({VELOCITY})
+STR_TOOLBAR_RAILTYPE_VELOCITY                                   :{STRING} {YELLOW}({VELOCITY})
+STR_TOOLBAR_ROADTYPE_VELOCITY                                   :{STRING} {YELLOW}({VELOCITY})
 
+STR_BADGE_NAME_LIST                                             :{STRING}: {GOLD}{STRING}
 STR_BADGE_CONFIG_MENU_TOOLTIP                                   :バッジ設定を開く
 STR_BADGE_CONFIG_RESET                                          :リセット
 STR_BADGE_CONFIG_ICONS                                          :{WHITE}バッジのアイコン
 STR_BADGE_CONFIG_FILTERS                                        :{WHITE}バッジのフィルター
+STR_BADGE_CONFIG_PREVIEW                                        :プレビュー画像
 STR_BADGE_CONFIG_NAME                                           :名前
+STR_BADGE_FILTER_ANY_LABEL                                      :すべての{STRING}
