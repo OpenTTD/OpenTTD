@@ -51,9 +51,21 @@ bool MyShowCursor(bool show, bool toggle)
 	return !show;
 }
 
-void ShowOSErrorBox(std::string_view buf, bool)
+/**
+ * Show an error message.
+ * @param buf Text with error message.
+ * @param system Whether message text originates from OS.
+ * @param dedicated Whether we are a dedicated server.
+ */
+void ShowOSErrorBox(std::string_view buf, [[maybe_unused]] bool system, bool dedicated)
 {
 	MyShowCursor(true);
+
+	if (dedicated) {
+		fmt::print(stderr, "Error: {}\n", buf);
+		return;
+	}
+
 	MessageBox(GetActiveWindow(), OTTD2FS(buf).c_str(), L"Error!", MB_ICONSTOP | MB_TASKMODAL);
 }
 
