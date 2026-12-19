@@ -656,7 +656,7 @@ STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :이 산업시�
 STR_GRAPH_INDUSTRY_RANGE_WAITING                                :대기 중
 STR_GRAPH_INDUSTRY_RANGE_WAITING_TOOLTIP                        :이 산업시설의 대기 화물양 그래프를 표시하거나 숨깁니다
 
-STR_GRAPH_TOWN_CARGO_CAPTION                                    :{WHITE}{TOWN} - 화물 이력
+STR_GRAPH_TOWN_CARGO_CAPTION                                    :{WHITE}{TOWN} - 화물 그래프
 STR_GRAPH_TOWN_RANGE_PRODUCED                                   :생산
 STR_GRAPH_TOWN_RANGE_PRODUCED_TOOLTIP                           :이 도시에서 생산된 화물양 그래프를 표시하거나 숨깁니다
 STR_GRAPH_TOWN_RANGE_TRANSPORTED                                :수송됨
@@ -1734,8 +1734,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :없음
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :내 회사
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :모든 회사
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :엔터(ENTER) 키로 같은 팀끼리 채팅: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :이 설정을 켜면, 멀티 플레이시 같은 회사 간의 채팅을 <CTRL+ENTER> 키 대신 <ENTER> 키로 할 수 있게 됩니다.
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :사용 가능한 경우 보조 키 없이 침 채팅 열기: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :'채팅(Chat)' 키를 눌렀을 때 전체 채팅 대신 회사 전체 채팅이 열리도록 설정을 변경할 수 있습니다. 단, 이는 회사 전체 채팅을 이용할 수 있는 상황(관전 모드가 아니고, 한 회사에 두 명 이상의 플레이어가 참여 중인 경우)에서만 가능합니다
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :지도 스크롤 속도: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :마우스 휠 스크롤의 민감도를 설정합니다.
