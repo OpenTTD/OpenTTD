@@ -185,13 +185,8 @@ void VideoDriver_SDL_OpenGL::Paint()
 	PerformanceMeasurer framerate(PerformanceElement::Video);
 
 	if (this->local_palette.count_dirty != 0) {
-		Blitter *blitter = BlitterFactory::GetCurrentBlitter();
-
 		/* Always push a changed palette to OpenGL. */
 		OpenGLBackend::Get()->UpdatePalette(this->local_palette.palette, this->local_palette.first_dirty, this->local_palette.count_dirty);
-		if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
-			blitter->PaletteAnimate(this->local_palette);
-		}
 
 		this->local_palette.count_dirty = 0;
 	}
