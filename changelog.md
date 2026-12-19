@@ -1,6 +1,6 @@
 ## 16.x
 
-### 16.0 (2026-12-18)
+### 16.0 (2026-12-19)
 
 - Fix #16282: Potential out-of-bounds access after NewGRFs changed mid-game (#16283)
 - Fix: Make "prefer team chat" strings more accurate (#16164)
