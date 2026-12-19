@@ -101,3 +101,4 @@
 #include "road_waypoints.nfo"
 #include "overlay_rocks.nfo"
 #include "bridge_decks.nfo"
+#include "snowy_variants.nfo"
