@@ -49,7 +49,7 @@ jobs:
             mkdir $1
 
             # Extract the zip version of the release
-            7z e ../openttd-*-windows-$2.zip -o $1
+            7z e ../openttd-*-windows-$2.zip -o$1
 
             # Remove the extraneous directory
             mv $1/openttd-*-windows-$2/* $1/
