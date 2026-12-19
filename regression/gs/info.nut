@@ -8,6 +8,7 @@ class Regression extends GSInfo {
 	function GetDate()        { return "2026-05-19"; }
 	function CreateInstance() { return "Regression"; }
 	function UseAsRandomAI()  { return false; }
+	function GetRequiredCapabilities() { return Capability.Company; }
 }
 
 RegisterGS(Regression());
