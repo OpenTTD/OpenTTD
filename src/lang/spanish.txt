@@ -1669,7 +1669,7 @@ STR_CONFIG_SETTING_TREE_PLACER_ORIGINAL                         :Original
 STR_CONFIG_SETTING_TREE_PLACER_IMPROVED                         :Mejorado
 
 STR_CONFIG_SETTING_ROAD_SIDE                                    :Sentido de la circulación para vehículos de carretera: {STRING}
-STR_CONFIG_SETTING_ROAD_SIDE_HELPTEXT                           :Selecciona el lado de conducción
+STR_CONFIG_SETTING_ROAD_SIDE_HELPTEXT                           :Selecciona el sentido de la circulación para los vehículos de carretera.{}Esto puede afectar los gráficos de las señales laterales y semáforos.{}Es posible que sea necesario volver a cargar la partida para que el cambio tenga efecto pleno.
 
 ###length 2
 STR_CONFIG_SETTING_ROAD_SIDE_LEFT                               :Izquierda
@@ -1734,8 +1734,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Ninguno
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Propia empresa
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Todas las empresas
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Charla de equipo preferida con <ENTER>: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Cambia el acceso al chat interno de la empresa y al chat público entre <ENTER> y <Ctrl+ENTER>
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Si está disponible, abrir chat de equipo sin teclas modificadoras: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Activa o desactiva que la tecla de 'Chat', en vez de abrir el chat público, abra el chat de empresa siempre que está disponible, es decir, cuando no se esté en modo espectador y más de un jugador controle la empresa.
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Velocidad de la rueda del ratón sobre el mapa: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Controla la sensibilidad de la rueda del ratón
@@ -3102,7 +3102,7 @@ STR_TREES_MODE_FOREST_LG_TOOLTIP                                :{BLACK}Planta b
 
 # Land generation window (SE)
 STR_TERRAFORM_TOOLBAR_LAND_GENERATION_CAPTION                   :{WHITE}Generación de terrenos
-STR_TERRAFORM_TOOLTIP_PLACE_ROCKY_AREAS_ON_LANDSCAPE            :{BLACK}Coloca zonas rocosas sobre el terreno
+STR_TERRAFORM_TOOLTIP_PLACE_ROCKY_AREAS_ON_LANDSCAPE            :{BLACK}Coloca zonas rocosas sobre el terreno.{}Ctrl+clic elimina áreas rocosas
 STR_TERRAFORM_TOOLTIP_PLACE_ROUGH_AREAS_ON_LANDSCAPE            :{BLACK}Coloca áreas irregulares en el terreno.{}Ctrl+clic elimina áreas irregulares
 STR_TERRAFORM_TOOLTIP_DEFINE_DESERT_AREA                        :{BLACK}Define el área desértica.{}Ctrl+Clic para eliminarla
 STR_TERRAFORM_TOOLTIP_INCREASE_SIZE_OF_LAND_AREA                :{BLACK}Aumenta el tamaño del área de terreno a bajar/subir
@@ -3706,8 +3706,8 @@ STR_NEWGRF_COMPATIBLE_LOADED                                    :{ORANGE}Archivo
 STR_NEWGRF_TOO_MANY_NEWGRFS                                     :No se puede añadir archivo: se ha alcanzado el máximo número de NewGRF permitidos
 
 STR_NEWGRF_COMPATIBLE_LOAD_WARNING                              :Se han cargado NewGRF compatibles para los archivos que faltan
-STR_NEWGRF_DISABLED_WARNING                                     :{WHITE}El/Los archivo(s) GRF no encontrados han sido desactivados
-STR_NEWGRF_UNPAUSE_WARNING_TITLE                                :{YELLOW}Archivo(s) GRF no encontrado(s)
+STR_NEWGRF_DISABLED_WARNING                                     :Los archivos NewGRF no encontrados han sido desactivados
+STR_NEWGRF_UNPAUSE_WARNING_TITLE                                :{YELLOW}Archivos NewGRF no encontrados
 STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}Quitar la pausa puede hacer que se cierre OpenTTD. No se debe informar de los errores consecuentes.{}¿Deseas realmente quitar la pausa?
 
 # NewGRF status
@@ -3727,7 +3727,7 @@ STR_BROKEN_VEHICLE_LENGTH                                       :El tren '{VEHIC
 STR_NEWGRF_BUGGY                                                :El NewGRF '{0:STRING}' proporciona información incorrecta
 STR_NEWGRF_BUGGY_ARTICULATED_CARGO                              :La información de carga/reforma para '{1:ENGINE}' difiere de la de lista de compra después de la construcción. Esto puede causar que la renovación/reemplazo automáticos no haga la reforma correcta
 STR_NEWGRF_BUGGY_ENDLESS_PRODUCTION_CALLBACK                    :'{1:STRING}' ha causado un bucle infinito en la llamada de retorno de producción
-STR_NEWGRF_BUGGY_UNKNOWN_CALLBACK_RESULT                        :{WHITE}'Callback' {1:HEX} ha devuelto el resultado desconocido o inválido {2:HEX}
+STR_NEWGRF_BUGGY_UNKNOWN_CALLBACK_RESULT                        :Callback {1:HEX} ha devuelto un resultado desconocido o no válido {2:HEX}
 STR_NEWGRF_BUGGY_INVALID_CARGO_PRODUCTION_CALLBACK              :'{1:STRING}' ha devuelto tipo de carga inválida en llamada de retorno de producción en {2:HEX}
 
 # 'User removed essential NewGRFs'-placeholders for stuff without specs
