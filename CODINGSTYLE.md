@@ -24,16 +24,16 @@ void ThisIsAFunction()
 * Global variables are preceded by an underscore. ("_") Use descriptive names because leading underscores are often used for system / compiler variables.
 * Own members of classes should always be referenced using "this->"
 * Pointers and references should have their reference symbol next to the name (compatibility with current code).
-* Variables that are declared below one another should have their type, name or reference operator, and assignment operator aligned by spaces.
+* Do not vertically align variable declarations, types, or assignment operators with extra spaces; use a single space.
 * There are set names for many variables. Those are (but not limited to): Vehicle *u, *v, *w; Station *st; Town *t; Window *w; Engine *e.
 * For multiple instances, use numbers "*t1, *t2" or postfixes "*st_from, *st_to".
 * Declare variables upon first usage.
 * Declare iterators in their loop.
 * There is a space between '*' and 'const' in "const pointers"
 ```c++
-int     number         = 10;
+int number = 10;
 Vehicle *u_first_wagon = v->next;
-int     value          = v->value;
+int value = v->value;
 
 uint32 _global_variable = 3750;
 
@@ -81,35 +81,34 @@ for (uint8 i = 0; i < 100000; i++) {
 ### Enumerations / static consts
 * Enumerations store integers that belong logically together (railtypes, string IDs, etc.).
 * Enumeration names also use CamelCase.
-* Unscoped enumerators are all caps with "_" between the words.
-* Scoped enumerators are use CamelCase.
+* Prefer scoped enumerations (`enum class`) with an explicit underlying type (e.g. `: uint8_t`).
+* Scoped enumerators use CamelCase.
+* Unscoped enumerators (in legacy code) are all caps with "_" between the words.
 * Enums are not used to store single numbers.
-* Enums have consecutive numbers OR
-* Enums have consecutive powers of two. Powers of two (bits) are written in hex or with the shift operator.
-* Enums may have special enumerators: "_BEGIN", "\_END", and "INVALID\_").  See example.
-* The invalid always has 0xFF, 0xFFFF, 0xFFFFFFFF as a value.
-* Other special values are consecutively less than the invalid.
-* Variables that hold enumerators should have the type of the enumeration.
+* Enums have consecutive numbers. For bit flags, use a scoped enum with consecutive values (representing bit indices) together with `EnumBitSet` rather than bit-shifted values in an unscoped enum.
+* Enums may have special enumerators: `Begin`, `End`, and `Invalid` (or `_BEGIN`, `_END`, `INVALID_` in legacy unscoped enums). See example.
+* `Invalid` always has `0xFF`, `0xFFFF`, `0xFFFFFFFF` as a value (matching the underlying type).
+* Other special values are consecutively less than `Invalid`.
+* Variables that hold enumerators should have the type of the enumeration (or `EnumBitSet` for bit flags).
 ```c++
-enum DiagDirection {
-	DIAGDIR_BEGIN = 0,
-	DIAGDIR_NE  = 0,
-	DIAGDIR_SE  = 1,
-	DIAGDIR_SW  = 2,
-	DIAGDIR_NW  = 3,
-	DIAGDIR_END,
-	INVALID_DIAGDIR = 0xFF,
-	BROKEN_DIAGDIR = 0xFE,
+enum class DiagDirection : uint8_t {
+	Begin = 0,
+	NE = 0,
+	SE = 1,
+	SW = 2,
+	NW = 3,
+	End,
+	Invalid = 0xFF,
 };
 
-enum {
-	DEPOT_SERVICE       = (1 << 0),
-	DEPOT_MASS_SEND     = (1 << 1),
-	DEPOT_DONT_CANCEL   = (1 << 2),
-	DEPOT_LOCATE_HANGAR = (1 << 3),
+enum class DepotCommandFlag : uint8_t {
+	Service,
+	MassSend,
+	DontCancel,
 };
+using DepotCommandFlags = EnumBitSet<DepotCommandFlag, uint8_t>;
 
-DiagDirection enterdir = DIAGDIR_NE;
+DiagDirection enterdir = DiagDirection::NE;
 ```
 
 * Numbers that store single or uncorrelated data are static consts. Those may use the naming conventions of enums.
@@ -146,12 +145,12 @@ static const Widget _build_depot_widgets[] = {
 
 * Comments on the enum values should start with "///<" to enable doxygen documentation
 ```c++
-enum SomeEnumeration {
-	SE_BEGIN = 0,        ///< Begin of the enumeration, used for iterations
-	SE_FOO = 0,          ///< Used for xy
-	SE_BAR,              ///< Another value of the enumeration
-	SE_SUB,              ///< Special case for z
-	SE_END,              ///< End of the enumeration, used for iterations
+enum class SomeEnumeration : uint8_t {
+	Begin = 0, ///< Begin of the enumeration, used for iterations
+	Foo = 0,   ///< Used for xy
+	Bar,       ///< Another value of the enumeration
+	Sub,       ///< Special case for z
+	End,       ///< End of the enumeration, used for iterations
 };
 ```
 
@@ -226,11 +225,11 @@ for (int i = 0; i < 10; i++) {
 ```c++
 class ThisIsAClass {
 public:
-	typedef Titem_   *ItemPtr;
+	typedef Titem_ *ItemPtr;
 private:
 	static const int MAX_SIZE = 500;
-	int              size;
-	ItemPtr          *items;
+	int size;
+	ItemPtr *items;
 
 public:
 	explicit ThisIsAClass();
@@ -255,7 +254,7 @@ template <typename T, typename Tsomething, int N, uint8_t Tnumber_of_something>
 int Func();
 ```
 
-* If you are writing one or more template class in the dedicated header file, use file.hpp for its name instead of file.h. This will let others know that it is template library (includes also implementation), not just header with declarations.
+* Use `.h` for header files, even when they contain template classes or functions; do not rename existing `.h` files to `.hpp` as it disrupts `git blame` history.
 
 ### Code Comment Vertical Alignment
 
