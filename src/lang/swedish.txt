@@ -1733,8 +1733,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Inga
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Egna företaget
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Alla företag
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Prioritera lagchat med <ENTER>: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Växla mellan bindning av intern företagschatt och offentlig chatt till <ENTER> resp. <Ctrl+ENTER>
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Om tillgängligt, öppna lagchatt utan modifieringsnycklar: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Växla huruvida 'Chatt'-knappen ska öppna den interna företagschatten under förutsättning att den är tillgänglig, alltså inte i åskådarläge och då mer än en spelare kontrollerar ett företag, istället för den offentliga chatten
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Mushjulshastighet: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Kontrollera känsligheten hos skrollning med mushjulet
