@@ -927,6 +927,17 @@ static RoadBits GetTownRoadBits(TileIndex tile)
 }
 
 /**
+ * Helper function to get road type's max speed used for road type comparision.
+ * @param rti Information about the road type to get the max speed for.
+ * @return Max speed that can be used for comparision.
+ */
+static inline uint16_t GetTownRoadMaxSpeed(const RoadTypeInfo *rti)
+{
+	if (rti->max_speed != 0) return rti->max_speed;
+	return rti->grffile[RoadSpriteType::Ground] != nullptr ? UINT16_MAX : 100; // For vanilla road type assume speed of 50 kmph.
+}
+
+/**
  * Get the road type that towns should build at this current moment.
  * They may have built a different type in the past.
  * @return The best road type for towns at this time.
@@ -935,7 +946,6 @@ RoadType GetTownRoadType()
 {
 	RoadType best_rt = ROADTYPE_ROAD;
 	const RoadTypeInfo *best = nullptr;
-	const uint16_t assume_max_speed = 50;
 
 	for (RoadType rt : GetMaskForRoadTramType(RoadTramType::Road)) {
 		const RoadTypeInfo *rti = GetRoadTypeInfo(rt);
@@ -946,9 +956,7 @@ RoadType GetTownRoadType()
 		/* Not yet introduced at this date. */
 		if (IsInsideMM(rti->introduction_date, 0, CalendarTime::MAX_DATE.base()) && rti->introduction_date > TimerGameCalendar::date) continue;
 
-		if (best != nullptr) {
-			if ((rti->max_speed == 0 ? assume_max_speed : rti->max_speed) < (best->max_speed == 0 ? assume_max_speed : best->max_speed)) continue;
-		}
+		if (best != nullptr && GetTownRoadMaxSpeed(best) > GetTownRoadMaxSpeed(rti)) continue;
 
 		best_rt = rt;
 		best = rti;
