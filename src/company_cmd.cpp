@@ -1083,7 +1083,7 @@ CommandCost CmdCompanyAllowListCtrl(DoCommandFlags flags, CompanyAllowListCtrlAc
 
 	if (flags.Test(DoCommandFlag::Execute)) {
 		if (ExecuteAllowListCtrlAction(action, c, public_key)) {
-			InvalidateWindowData(WindowClass::NetworkClientList, 0);
+			InvalidateWindowClassesData(WindowClass::NetworkClientList);
 			SetWindowDirty(WindowClass::Company, _current_company);
 		}
 	}

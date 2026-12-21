@@ -17,6 +17,7 @@
 #include "timer/timer_game_economy.h"
 #include "settings_type.h"
 #include "group.h"
+#include "network/network_base.h"
 
 static const Money COMPANY_MAX_LOAN_DEFAULT = INT64_MIN;
 
@@ -195,6 +196,16 @@ struct Company : CompanyProperties, CompanyPool::PoolItem<&_company_pool> {
 	inline uint8_t GetCompanyRecolourOffset(LiveryScheme livery_scheme, bool use_secondary = true) const
 	{
 		return this->livery[livery_scheme].GetRecolourOffset(use_secondary);
+	}
+
+	/**
+	 * Test if client with given public key is allowed to join this company.
+	 * @param public_key Public key of the client to test.
+	 * @return \c true iff the client can join this company.
+	 */
+	bool IsClientWithPublicKeyAllowed(const PublicKey &public_key) const
+	{
+		return this->allow_any || this->allow_list.Contains(public_key);
 	}
 
 	static void PostDestructor(size_t index);

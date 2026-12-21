@@ -1284,11 +1284,16 @@ static constexpr std::initializer_list<NWidgetPart> _nested_client_list_widgets 
 					EndContainer(),
 				EndContainer(),
 			EndContainer(),
-			NWidget(WWT_FRAME, Colours::Grey), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER),
-				NWidget(NWID_HORIZONTAL), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
-					NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME),
-					NWidget(WWT_TEXT, Colours::Invalid, WID_CL_CLIENT_NAME), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME_TOOLTIP), SetAlignment({AlignmentH::End, AlignmentV::Middle}),
-					NWidget(WWT_PUSHIMGBTN, Colours::Grey, WID_CL_CLIENT_NAME_EDIT), SetAspect(WidgetDimensions::ASPECT_RENAME), SetSpriteTip(SPR_RENAME, STR_NETWORK_CLIENT_LIST_PLAYER_NAME_EDIT_TOOLTIP),
+			NWidget(NWID_HORIZONTAL),
+				NWidget(WWT_FRAME, Colours::Grey), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER),
+					NWidget(NWID_HORIZONTAL), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
+						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME),
+						NWidget(WWT_TEXT, Colours::Invalid, WID_CL_CLIENT_NAME), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME_TOOLTIP), SetAlignment({AlignmentH::End, AlignmentV::Middle}),
+						NWidget(WWT_PUSHIMGBTN, Colours::Grey, WID_CL_CLIENT_NAME_EDIT), SetAspect(WidgetDimensions::ASPECT_RENAME), SetSpriteTip(SPR_RENAME, STR_NETWORK_CLIENT_LIST_PLAYER_NAME_EDIT_TOOLTIP),
+					EndContainer(),
+				EndContainer(),
+				NWidget(WWT_FRAME, Colours::Grey), SetPadding(4, 0, 0, 4), SetPIP(WidgetDimensions::unscaled.vsep_normal, 0, 0),
+					NWidget(WWT_PUSHIMGBTN, Colours::Grey, WID_CL_OPEN_FRIENDS_WINDOW), SetAspect(WidgetDimensions::ASPECT_RENAME), SetSpriteTip(SPR_CARGO_PASSENGERS, STR_NETWORK_CLIENT_LIST_OPEN_FRIEND_LIST_WINDOW_TOOLTIP),
 				EndContainer(),
 			EndContainer(),
 		EndContainer(),
@@ -1311,6 +1316,31 @@ static WindowDesc _client_list_desc(
 	WindowClass::NetworkClientList, WindowClass::None,
 	{},
 	_nested_client_list_widgets
+);
+
+/** Widgets and the structure of the FriendListWindow. */
+static constexpr std::initializer_list<NWidgetPart> _nested_friend_list_widgets = {
+	NWidget(NWID_HORIZONTAL),
+		NWidget(WWT_CLOSEBOX, Colours::Grey),
+		NWidget(WWT_CAPTION, Colours::Grey), SetStringTip(STR_NETWORK_FRIEND_LIST_CAPTION, STR_TOOLTIP_WINDOW_TITLE_DRAG_THIS),
+		NWidget(WWT_DEFSIZEBOX, Colours::Grey),
+		NWidget(WWT_STICKYBOX, Colours::Grey),
+	EndContainer(),
+	NWidget(NWID_HORIZONTAL),
+		NWidget(WWT_MATRIX, Colours::Grey, WID_CL_MATRIX), SetMinimalSize(180, 0), SetResize(1, 1), SetFill(1, 1), SetMatrixDataTip(1, 0), SetScrollbar(WID_CL_SCROLLBAR),
+		NWidget(NWID_VERTICAL),
+			NWidget(NWID_VSCROLLBAR, Colours::Grey, WID_CL_SCROLLBAR),
+			NWidget(WWT_RESIZEBOX, Colours::Grey),
+		EndContainer(),
+	EndContainer(),
+};
+
+/** Description of the FriendListWindow. */
+static WindowDesc _friend_list_desc(
+	WindowPosition::Automatic, "list_friends", 220, 300,
+	WindowClass::NetworkClientList, WindowClass::None,
+	{},
+	_nested_friend_list_widgets
 );
 
 /**
@@ -1600,6 +1630,34 @@ private:
 	ClientPoolID client_pool_id; ///< The client to show on this line.
 };
 
+/** A line in the NetworkClientList with a friend on it. */
+class FriendButtonLine : public ButtonLine {
+public:
+	/**
+	 * Create the line.
+	 * @param friend_public_key The public key of friend to show on this line.
+	 */
+	FriendButtonLine(PublicKey friend_public_key) : friend_public_key(friend_public_key) {}
+
+	void Draw(Rect r) const override
+	{
+		const auto iter = _settings_client.network.friends.find(this->friend_public_key);
+		if (iter == _settings_client.network.friends.end()) return;
+
+		bool rtl = _current_text_dir == TD_RTL;
+		r = this->DrawButtons(r);
+
+		Dimension d = GetScaledSpriteSize(SPR_PLAYER_SELF);
+		DrawSpriteIgnorePadding(SPR_PLAYER_SELF, PALETTE_TO_GREY, r.WithWidth(d.width, rtl), {AlignmentH::Centre, AlignmentV::Middle});
+		Rect tr = r.CentreToHeight(GetCharacterHeight(FontSize::Normal)).Indent(d.width + WidgetDimensions::scaled.hsep_normal, rtl);
+
+		DrawString(tr, GetString(STR_JUST_RAW_STRING, iter->second), TextColour::Black);
+	}
+
+private:
+	PublicKey friend_public_key; ///< The friend to show on this line.
+};
+
 /** Common part of NetworkClientListWindow and FriendListWindow. */
 class NetworkClientListWindowCommon : public Window {
 protected:
@@ -1754,6 +1812,73 @@ public:
 				this->SetWidgetDirty(WID_CL_MATRIX);
 			}
 		}
+	}
+};
+
+/** Window used to display, modify and interact with friends. */
+class FriendListWindow : public NetworkClientListWindowCommon {
+	using FriendButton = Button<PublicKey, FriendListWindow>; ///< Button linked to a client.
+
+	/**
+	 * Authorize button on a Friend is clicked.
+	 * @param public_key The friend this button was assigned to.
+	 */
+	static void OnClickFriendAuthorize(FriendListWindow *, Point, const PublicKey public_key)
+	{
+		AutoRestoreBackup cur_company(_current_company, NetworkClientInfo::GetByClientID(_network_own_client_id)->client_playas);
+		Command<Commands::CompanyAllowListControl>::Post(CompanyAllowListCtrlAction::AddKey, public_key);
+	}
+
+	/**
+	 * Remove from friends button on a Friend is clicked.
+	 * @param w The instance of this window.
+	 * @param public_key The friend this button was assigned to.
+	 */
+	static void OnRemoveFriend(FriendListWindow *w, Point, const PublicKey public_key)
+	{
+		auto iter = _settings_client.network.friends.find(public_key);
+		assert(iter != _settings_client.network.friends.end());
+		_settings_client.network.friends.erase(iter);
+		w->RebuildList();
+		SetWindowClassesDirty(WindowClass::NetworkClientList);
+	}
+
+	/** Rebuild the list, meaning: calculate the lines needed and what buttons go on which line. */
+	void RebuildList()
+	{
+		this->buttons.clear();
+
+		const NetworkClientInfo *ci = NetworkClientInfo::GetByClientID(_network_own_client_id);
+		const Company *client_playas = ci == nullptr ? nullptr : Company::GetIfValid(ci->client_playas);
+
+		for (const PublicKey &pb_key : std::views::keys(_settings_client.network.friends)) {
+			ButtonLine &line = *this->buttons.emplace_back(std::make_unique<FriendButtonLine>(pb_key));
+			line.AddButton<FriendButton>(SPR_CARGO_PASSENGERS, STR_NETWORK_FRIEND_LIST_COMPANY_REMOVE_FRIEND_TOOLTIP, Colours::Red, pb_key, &FriendListWindow::OnRemoveFriend);
+			if (client_playas != nullptr && !client_playas->IsClientWithPublicKeyAllowed(pb_key)) line.AddButton<FriendButton>(SPR_JOIN, STR_NETWORK_FRIEND_LIST_COMPANY_AUTHORIZE_TOOLTIP, Colours::Green, pb_key, &FriendListWindow::OnClickFriendAuthorize);
+		}
+
+		this->vscroll->SetCount(this->buttons.size());
+	}
+
+public:
+	/**
+	 * @copydoc NetworkClientListWindowCommon::NetworkClientListWindowCommon
+	 * @param window_number The window number for this window.
+	 */
+	FriendListWindow(WindowDesc &desc, WindowNumber window_number) : NetworkClientListWindowCommon(desc)
+	{
+		this->OnInvalidateData();
+		this->FinishInitNested(window_number);
+	}
+
+	void OnInit() override
+	{
+		this->RebuildList();
+	}
+
+	void OnInvalidateData([[maybe_unused]] int data = 0, [[maybe_unused]] bool gui_scope = true) override
+	{
+		this->RebuildList();
 	}
 };
 
@@ -2009,6 +2134,15 @@ public:
 			default:
 				return this->Window::GetWidgetString(widget, stringid);
 		}
+	}
+
+	void OnClick(Point pt, WidgetID widget, int click_count) override
+	{
+		if (widget != WID_CL_OPEN_FRIENDS_WINDOW) {
+			this->NetworkClientListWindowCommon::OnClick(pt, widget, click_count);
+			return;
+		}
+		AllocateWindowDescFront<FriendListWindow>(_friend_list_desc, 1);
 	}
 
 	void OnDropdownClose(Point pt, WidgetID widget, int index, int click_result, bool instant_close) override
