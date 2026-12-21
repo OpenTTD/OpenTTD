@@ -689,6 +689,14 @@ STR_GRAPH_CARGO_TOOLTIP_DISABLE_ALL                             :{BLACK}Nezobraz
 STR_GRAPH_CARGO_PAYMENT_TOGGLE_CARGO                            :{BLACK}Graf pre typ nákladu zap./vyp.
 STR_GRAPH_CARGO_PAYMENT_CARGO                                   :{TINY_FONT}{BLACK}{STRING}
 
+STR_GRAPH_INDUSTRY_RANGE_PRODUCED                               :Vyprodkované
+STR_GRAPH_INDUSTRY_RANGE_PRODUCED_TOOLTIP                       :Graf vyprodukovaného nákladu týmto priemyslom zap./vyp.
+STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED                            :Prepravené
+STR_GRAPH_INDUSTRY_RANGE_TRANSPORTED_TOOLTIP                    :Graf prepraveného nákladu z tohoto priemyslu zap./vyp.
+STR_GRAPH_INDUSTRY_RANGE_DELIVERED                              :Doručené
+STR_GRAPH_INDUSTRY_RANGE_DELIVERED_TOOLTIP                      :Graf dopraveného nákladu do tohoto priemyslu zap./vyp.
+STR_GRAPH_INDUSTRY_RANGE_WAITING                                :Čaká
+STR_GRAPH_INDUSTRY_RANGE_WAITING_TOOLTIP                        :Graf čakajúceho nákladu v tomto priemysle zap./vyp.
 
 
 
@@ -2843,8 +2851,12 @@ STR_PICKER_MODE_USED                                            :Použité
 STR_PICKER_MODE_SAVED                                           :Uložené.
 
 
+STR_PICKER_COLLECTION_DELETE                                    :Odstrániť
 
 
+STR_PICKER_STATION_CLASS_TOOLTIP                                :Zvoľ triedu stanice na zobrazenie
+STR_PICKER_STATION_TYPE_TOOLTIP                                 :Vyber typ stanice pre stavbu
+STR_PICKER_STATION_COLLECTION_TOOLTIP                           :Vyber kolekciu staníc pre zobrazenie
 STR_PICKER_HOUSE_CLASS_TOOLTIP                                  :Zvoľ veľkosť zóny mesta na zobrazenie
 
 
@@ -4270,8 +4282,12 @@ STR_DEPOT_SELL_CONFIRMATION_TEXT                                :{YELLOW}Chystá
 
 # Engine preview window
 STR_ENGINE_PREVIEW_CAPTION                                      :{WHITE}Správa od výrobcu dopravných prostriedkov
+STR_ENGINE_PREVIEW_CAPTION_COUNT                                :{WHITE}Správa od výrobcu dopravných prostriedkov ({COMMA} z {COMMA})
 STR_ENGINE_PREVIEW_MESSAGE                                      :{GOLD}Práve sme navrhli nov{G "ý" "ú" "é"} {STRING} - máte záujem o právo exkluzívneho používania na 1 rok? Chceme otestovať vlastnosti tohto modelu pred jeho uvedením na trh.
 
+STR_ENGINE_PREVIEW_PREVIOUS                                     :Predchádzajúce
+STR_ENGINE_PREVIEW_ENGINE_LIST                                  :{COMMA}: {ENGINE}
+STR_ENGINE_PREVIEW_ENGINE_LIST_TOOLTIP                          :Klikni pre skok na nové vozidlo
 
 STR_ENGINE_PREVIEW_RAILROAD_LOCOMOTIVE                          :{G=z}železničná lokomotíva
 STR_ENGINE_PREVIEW_ELRAIL_LOCOMOTIVE                            :{G=z}elektrická lokomotíva
