@@ -86,6 +86,7 @@ enum ClientListWidgets : WidgetID {
 	WID_CL_MATRIX,                     ///< Company/client list.
 	WID_CL_SCROLLBAR,                  ///< Scrollbar for company/client list.
 	WID_CL_CLIENT_COMPANY_COUNT,       ///< Count of clients and companies.
+	WID_CL_OPEN_FRIENDS_WINDOW, ///< Button to show friend list window.
 };
 
 /** Widgets of the #NetworkJoinStatusWindow class. */
