@@ -261,7 +261,6 @@ STR_PERFORMANCE_DETAIL_CARGO                                    :{BLACK}मा�
 
 
 # Music window
-STR_MUSIC_TRACK_DIGIT                                           :{TINY_FONT}{DKGREEN}{ZEROFILL_NUM}
 
 # Playlist window
 
