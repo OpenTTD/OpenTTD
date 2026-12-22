@@ -19,11 +19,14 @@
 using NetworkClientInfoPool = Pool<NetworkClientInfo, ClientPoolID, 8, PoolType::NetworkClient>;
 extern NetworkClientInfoPool _networkclientinfo_pool;
 
+/** Type for storing public_key. */
+using PublicKey = std::string;
+
 /** Container for all information known about a client. */
 struct NetworkClientInfo : NetworkClientInfoPool::PoolItem<&_networkclientinfo_pool> {
 	ClientID client_id = ClientID::Invalid; ///< Client identifier (same as ClientState->client_id)
 	std::string client_name{}; ///< Name of the client
-	std::string public_key{}; ///< The public key of the client.
+	PublicKey public_key{}; ///< The public key of the client.
 	CompanyID client_playas = CompanyID::Invalid(); ///< As which company is this client playing (CompanyID)
 	TimerGameEconomy::Date join_date{}; ///< Gamedate the client has joined
 
@@ -39,5 +42,12 @@ struct NetworkClientInfo : NetworkClientInfoPool::PoolItem<&_networkclientinfo_p
 
 	bool CanJoinCompany(CompanyID company_id) const;
 };
+
+/**
+ * Container to store a list of friends.
+ * The key is client's public key.
+ * The value is a name by which the user can recognise their friend.
+ */
+using Friends = std::map<PublicKey, std::string>;
 
 #endif /* NETWORK_BASE_H */

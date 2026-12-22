@@ -1568,6 +1568,12 @@ public:
 			tr = tr.Indent(d.width + WidgetDimensions::scaled.hsep_normal, rtl);
 		}
 
+		if (_settings_client.network.friends.contains(ci->public_key)) {
+			Dimension d = GetScaledSpriteSize(SPR_FLAG_VEH_RUNNING);
+			DrawSpriteIgnorePadding(SPR_FLAG_VEH_RUNNING, PALETTE_TO_GREY, tr.WithWidth(d.width, rtl), {AlignmentH::Centre, AlignmentV::Middle});
+			tr = tr.Indent(d.width + WidgetDimensions::scaled.hsep_normal, rtl);
+		}
+
 		DrawString(tr, GetString(STR_JUST_RAW_STRING, ci->client_name), TextColour::Black);
 	}
 
@@ -1871,6 +1877,22 @@ class NetworkClientListWindow : public NetworkClientListWindowCommon {
 	}
 
 	/**
+	 * Friend toggle on a Client is clicked.
+	 * @param w The instance of this window.
+	 * @param client_id The client this toggle was assigned to.
+	 */
+	static void ClientOnFriendToggled(NetworkClientListWindow *w, Point, ClientID client_id)
+	{
+		const NetworkClientInfo *ci = NetworkClientInfo::GetByClientID(client_id);
+		if (ci == nullptr) return; // The client has disconnected while the toggle was clicked.
+		auto [iter, success] = _settings_client.network.friends.insert({ci->public_key, ci->client_name}); // Add new friend.
+		w->SetDirty();
+		InvalidateWindowData(WindowClass::NetworkClientList, 1);
+		if (success) return;
+		_settings_client.network.friends.erase(iter); // If friend already existed, remove it.
+	}
+
+	/**
 	 * Part of RebuildList() to create the information for a single company.
 	 * @param company_id The company to build the list for.
 	 * @param client_playas The company the client is joined as.
@@ -1895,6 +1917,7 @@ class NetworkClientListWindow : public NetworkClientListWindowCommon {
 			if (_network_own_client_id != ci->client_id) {
 				line.AddButton<ClientButton>(SPR_CHAT, STR_NETWORK_CLIENT_LIST_CHAT_CLIENT_TOOLTIP, Colours::Orange, ci->client_id, &NetworkClientListWindow::OnClickClientChat);
 				if (client_playas != COMPANY_SPECTATOR && !ci->CanJoinCompany(client_playas)) line.AddButton<ClientButton>(SPR_JOIN, STR_NETWORK_CLIENT_LIST_COMPANY_AUTHORIZE_TOOLTIP, Colours::Green, ci->client_id, &NetworkClientListWindow::OnClickClientAuthorize);
+				line.AddButton<ClientButton>(SPR_CARGO_PASSENGERS, STR_NETWORK_CLIENT_LIST_COMPANY_FRIEND_TOGGLE_TOOLTIP, Colours::Yellow, ci->client_id, &NetworkClientListWindow::ClientOnFriendToggled);
 			}
 		}
 
