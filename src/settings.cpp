@@ -124,6 +124,7 @@ static auto &SecretSettingTables()
 
 using SettingDescProc = void(IniFile &ini, const SettingTable &desc, std::string_view grpname, void *object, bool only_startup);
 using SettingDescProcList = void(IniFile &ini, std::string_view grpname, StringList &list);
+using SettingDescProcMap = void(IniFile &ini, std::string_view grpname, std::map<std::string, std::string> &map); ///< Function that can be used for loading/saving a map setting.
 
 static bool IsSignedVarMemType(VarType vt)
 {
@@ -860,6 +861,25 @@ static void IniLoadSettingList(IniFile &ini, std::string_view grpname, StringLis
 }
 
 /**
+ * Loads all items from a 'grpname' section into a map.
+ * @param ini IniFile handle to the ini file with the source data.
+ * @param grpname Character string identifying the section-header of the ini file that will be parsed.
+ * @param map New map with entries of the given section.
+ */
+static void IniLoadSettingMap(IniFile &ini, std::string_view grpname, std::map<std::string, std::string> &map)
+{
+	const IniGroup *group = ini.GetGroup(grpname);
+
+	if (group == nullptr) return;
+
+	map.clear();
+
+	for (const IniItem &item : group->items) {
+		if (!item.name.empty() && item.value.has_value()) map[item.name] = item.value.value();
+	}
+}
+
+/**
  * Saves all items from a list into the 'grpname' section
  * The list parameter can be a nullptr pointer, in this case a callback function
  * should be defined that will provide the source data to be saved.
@@ -875,6 +895,22 @@ static void IniSaveSettingList(IniFile &ini, std::string_view grpname, StringLis
 
 	for (const auto &iter : list) {
 		group.GetOrCreateItem(iter).SetValue("");
+	}
+}
+
+/**
+ * Saves all items from a map into the 'grpname' section.
+ * @param ini IniFile handle to the ini file where the destination data is saved.
+ * @param grpname Character string identifying the section-header of the ini file.
+ * @param map Reference to a map that will be used as the source to be saved into the relevant ini section.
+ */
+static void IniSaveSettingMap(IniFile &ini, std::string_view grpname, std::map<std::string, std::string> &map)
+{
+	IniGroup &group = ini.GetOrCreateGroup(grpname);
+	group.Clear();
+
+	for (const auto &[name, value] : map) {
+		group.GetOrCreateItem(name).SetValue(value);
 	}
 }
 
@@ -1277,8 +1313,17 @@ static void GRFSaveConfig(IniFile &ini, std::string_view grpname, const GRFConfi
 	}
 }
 
-/* Common handler for saving/loading variables to the configuration file */
-static void HandleSettingDescs(IniFile &generic_ini, IniFile &private_ini, IniFile &secrets_ini, SettingDescProc *proc, SettingDescProcList *proc_list, bool only_startup = false)
+/**
+ * Common handler for saving/loading variables to the configuration file.
+ * @param generic_ini Ini file with generic settings.
+ * @param private_ini Ini file with private settings.
+ * @param secrets_ini Ini file with secrets.
+ * @param proc Function to save/load a set of settings.
+ * @param proc_list Function to save/load a setting that is a list.
+ * @param proc_map Function to save/load a setting that is a map.
+ * @param only_startup Load the minimal amount of the configuration to "bootstrap" the blitter and such.
+ */
+static void HandleSettingDescs(IniFile &generic_ini, IniFile &private_ini, IniFile &secrets_ini, SettingDescProc *proc, SettingDescProcList *proc_list, SettingDescProcMap *proc_map, bool only_startup = false)
 {
 	proc(generic_ini, _misc_settings, "misc", nullptr, only_startup);
 #if defined(_WIN32) && !defined(DEDICATED)
@@ -1405,9 +1450,9 @@ void LoadFromConfig(bool startup)
 
 	/* Before the split of private/secrets, we have to look in the generic for these settings. */
 	if (generic_version < IniFileVersion::PrivateSecrets) {
-		HandleSettingDescs(generic_ini, generic_ini, generic_ini, IniLoadSettings, IniLoadSettingList, startup);
+		HandleSettingDescs(generic_ini, generic_ini, generic_ini, IniLoadSettings, IniLoadSettingList, IniLoadSettingMap, startup);
 	} else {
-		HandleSettingDescs(generic_ini, private_ini, secrets_ini, IniLoadSettings, IniLoadSettingList, startup);
+		HandleSettingDescs(generic_ini, private_ini, secrets_ini, IniLoadSettings, IniLoadSettingList, IniLoadSettingMap, startup);
 	}
 
 	/* Load basic settings only during bootstrap, load other settings not during bootstrap */
@@ -1538,7 +1583,7 @@ void SaveToConfig()
 		}
 	}
 
-	HandleSettingDescs(generic_ini, private_ini, secrets_ini, IniSaveSettings, IniSaveSettingList);
+	HandleSettingDescs(generic_ini, private_ini, secrets_ini, IniSaveSettings, IniSaveSettingList, IniSaveSettingMap);
 	GraphicsSetSaveConfig(generic_ini);
 	GRFSaveConfig(generic_ini, "newgrf", _grfconfig_newgame);
 	GRFSaveConfig(generic_ini, "newgrf-static", _grfconfig_static);
