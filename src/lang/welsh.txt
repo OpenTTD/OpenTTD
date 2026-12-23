@@ -640,7 +640,7 @@ STR_GRAPH_CARGO_ENABLE_ALL                                      :{TINY_FONT}{BLA
 STR_GRAPH_CARGO_DISABLE_ALL                                     :{TINY_FONT}{BLACK}Dim
 STR_GRAPH_CARGO_TOOLTIP_ENABLE_ALL                              :{BLACK}Dangos pob llwyth ar y graff
 STR_GRAPH_CARGO_TOOLTIP_DISABLE_ALL                             :{BLACK}Peidio a dangos llwythi ar y graff
-STR_GRAPH_CARGO_PAYMENT_TOGGLE_CARGO                            :{BLACK}Toglu'r graff ar gyfer y math llwyth yma
+STR_GRAPH_CARGO_PAYMENT_TOGGLE_CARGO                            :{BLACK}Toglo'r graff ar gyfer y math llwyth yma
 STR_GRAPH_CARGO_PAYMENT_CARGO                                   :{TINY_FONT}{BLACK}{STRING}
 
 STR_GRAPH_INDUSTRY_CAPTION                                      :{WHITE}{INDUSTRY} - Hanes Llwyth
@@ -654,6 +654,10 @@ STR_GRAPH_TOWN_RANGE_PRODUCED                                   :Cyflenwad
 STR_GRAPH_TOWN_RANGE_TRANSPORTED                                :Cludwyd
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Danfonwyd
 
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Derbynir
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Toglo'r graff o lwythi a dderbynir gan yr orsaf yma
+STR_GRAPH_STATION_RANGE_WAITING                                 :Yn aros
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Cyflenwad
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Dangos manwl amcangyfrif perfformiad
 
@@ -3138,6 +3142,7 @@ STR_FUND_INDUSTRY_REMOVE_ALL_INDUSTRIES_QUERY                   :{YELLOW}Ydych c
 STR_INDUSTRY_CARGOES_INDUSTRY_CAPTION                           :{WHITE}Cadwyn Diwydiant - {STRING}
 STR_INDUSTRY_CARGOES_CARGO_CAPTION                              :{WHITE}Cadwyn llwythi - {STRING}
 STR_INDUSTRY_CARGOES_HOUSES                                     :{WHITE}Tai
+STR_INDUSTRY_CARGOES_ACCEPTS_PRODUCES_TOOLTIP                   :{STRING}{}Derbyn: {CARGO_LIST}{}Cynhyrchu: {CARGO_LIST}
 STR_INDUSTRY_DISPLAY_CHAIN                                      :{BLACK}Cadwyn Diwydiant
 STR_INDUSTRY_DISPLAY_CHAIN_TOOLTIP                              :{BLACK}Dangos diwydiannau sy'n cyflenwi a derbyn llwythi
 STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP                            :{BLACK}Cyfuno a'r map bychan

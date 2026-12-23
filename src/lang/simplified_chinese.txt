@@ -720,6 +720,14 @@ STR_PERFORMANCE_DETAIL_TOTAL_TOOLTIP                            :{BLACK}总的�
 
 # Music window
 STR_MUSIC_JAZZ_JUKEBOX_CAPTION                                  :{WHITE}音乐点唱机
+STR_MUSIC_PLAYLIST_ALL                                          :{BLACK}全部
+STR_MUSIC_PLAYLIST_OLD_STYLE                                    :{BLACK}旧风格
+STR_MUSIC_PLAYLIST_NEW_STYLE                                    :{BLACK}新风格
+STR_MUSIC_PLAYLIST_EZY_STREET                                   :{BLACK}Ezy 街头
+STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}自定义 1
+STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}自定义 2
+STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}音乐音量
+STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}音效音量
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}跳到上一首
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}跳到下一首
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}停止播放音乐

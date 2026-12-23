@@ -730,6 +730,23 @@ STR_PERFORMANCE_DETAIL_TOTAL_TOOLTIP                            :{BLACK}Total de
 
 # Music window
 STR_MUSIC_JAZZ_JUKEBOX_CAPTION                                  :{WHITE}Reproductor de música
+STR_MUSIC_PLAYLIST_ALL                                          :{BLACK}Tot
+STR_MUSIC_PLAYLIST_OLD_STYLE                                    :{BLACK}Estil antic
+STR_MUSIC_PLAYLIST_NEW_STYLE                                    :{BLACK}Estil nou
+STR_MUSIC_PLAYLIST_EZY_STREET                                   :{BLACK}Ezy Street
+STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}Personalitzat 1
+STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}Personalitzat 2
+STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}Volum de la música
+STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}Volum dels efectes
+STR_MUSIC_TRACK_NONE                                            :{DKGREEN}--
+STR_MUSIC_TRACK_DIGIT                                           :{DKGREEN}{ZEROFILL_NUM}
+STR_MUSIC_TITLE_NONE                                            :{DKGREEN}------
+STR_MUSIC_TITLE_NOMUSIC                                         :{DKGREEN}No hi ha peces musicals disponibles.
+STR_MUSIC_TITLE_NAME                                            :{DKGREEN}«{STRING}»
+STR_MUSIC_TRACK                                                 :{BLACK}Pista
+STR_MUSIC_XTITLE                                                :{BLACK}Títol
+STR_MUSIC_SHUFFLE                                               :{BLACK}Aleatori
+STR_MUSIC_PROGRAM                                               :{BLACK}Programa
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}Salta a la pista anterior de la selecció
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}Salta a la pista següent de la selecció
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}Para la música
@@ -746,6 +763,10 @@ STR_MUSIC_TOOLTIP_SHOW_MUSIC_TRACK_SELECTION                    :{BLACK}Mostra l
 
 # Playlist window
 STR_PLAYLIST_MUSIC_SELECTION_SETNAME                            :{WHITE}Programació de pistes - «{STRING}»
+STR_PLAYLIST_TRACK_NAME                                         :{LTBLUE}{ZEROFILL_NUM} «{STRING}»
+STR_PLAYLIST_TRACK_INDEX                                        :{BLACK}Índex de pistes
+STR_PLAYLIST_PROGRAM                                            :{BLACK}Llista «{STRING}»
+STR_PLAYLIST_CLEAR                                              :{BLACK}Esborra
 STR_PLAYLIST_CHANGE_SET                                         :{BLACK}Canvia conjunt
 STR_PLAYLIST_TOOLTIP_CLEAR_CURRENT_PROGRAM_CUSTOM1              :{BLACK}Esborra la llista actual (només les llistes personalitzables)
 STR_PLAYLIST_TOOLTIP_CHANGE_SET                                 :{BLACK}Canvia la selecció musical a un altre conjunt instal·lat.
