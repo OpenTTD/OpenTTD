@@ -664,6 +664,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :Afficher/Cacher
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :Livré
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :Afficher/Cacher le graphique des marchandises livrées à cette ville
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - Historique des cargaisons
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :Accepté
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :Afficher/Cacher le graphique des marchandises acceptées par cette station
+STR_GRAPH_STATION_RANGE_WAITING                                 :En attente
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :Afficher/Cacher le graphique des marchandises en attente dans cette station
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :Fourni
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :Afficher/Cacher le graphique des marchandises fournie à cette station
+STR_GRAPH_STATION_RANGE_LOST                                    :Perdu
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :Afficher/Cacher le graphique des marchandises perdues dans cette station
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Afficher le détail de l'évaluation de la performance
 
@@ -721,6 +730,23 @@ STR_PERFORMANCE_DETAIL_TOTAL_TOOLTIP                            :{BLACK}Total de
 
 # Music window
 STR_MUSIC_JAZZ_JUKEBOX_CAPTION                                  :{WHITE}Jukebox Jazz
+STR_MUSIC_PLAYLIST_ALL                                          :{BLACK}Tout
+STR_MUSIC_PLAYLIST_OLD_STYLE                                    :{BLACK}Ancien style
+STR_MUSIC_PLAYLIST_NEW_STYLE                                    :{BLACK}Nouveau style
+STR_MUSIC_PLAYLIST_EZY_STREET                                   :{BLACK}Ezy Street
+STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}Personnalisé 1
+STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}Personnalisé 2
+STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}Volume de la musique
+STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}Volume des effets sonores
+STR_MUSIC_TRACK_NONE                                            :{DKGREEN}--
+STR_MUSIC_TRACK_DIGIT                                           :{DKGREEN}{ZEROFILL_NUM}
+STR_MUSIC_TITLE_NONE                                            :{DKGREEN}------
+STR_MUSIC_TITLE_NOMUSIC                                         :{DKGREEN}Aucune musique disponible
+STR_MUSIC_TITLE_NAME                                            :{DKGREEN}"{STRING}"
+STR_MUSIC_TRACK                                                 :{BLACK}Piste
+STR_MUSIC_XTITLE                                                :{BLACK}Titre
+STR_MUSIC_SHUFFLE                                               :{BLACK}Aléatoire
+STR_MUSIC_PROGRAM                                               :{BLACK}Programme
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}Sauter à la piste précédente dans la sélection
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}Sauter à la piste suivante dans la sélection
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}Arrêter la musique
@@ -737,6 +763,10 @@ STR_MUSIC_TOOLTIP_SHOW_MUSIC_TRACK_SELECTION                    :{BLACK}Afficher
 
 # Playlist window
 STR_PLAYLIST_MUSIC_SELECTION_SETNAME                            :{WHITE}Programme musical - «{NBSP}{STRING}{NBSP}»
+STR_PLAYLIST_TRACK_NAME                                         :{LTBLUE}{ZEROFILL_NUM} «{NBSP}{STRING}{NBSP}»
+STR_PLAYLIST_TRACK_INDEX                                        :{BLACK}Index des pistes
+STR_PLAYLIST_PROGRAM                                            :{BLACK}Programme - «{NBSP}{STRING}{NBSP}»
+STR_PLAYLIST_CLEAR                                              :{BLACK}Effacer
 STR_PLAYLIST_CHANGE_SET                                         :{BLACK}Changer d'ensemble
 STR_PLAYLIST_TOOLTIP_CLEAR_CURRENT_PROGRAM_CUSTOM1              :{BLACK}Effacer le programme actuel (Personnalisé 1 ou Personnalisé 2 seulement)
 STR_PLAYLIST_TOOLTIP_CHANGE_SET                                 :{BLACK}Choisir un autre ensemble de musique
@@ -1071,7 +1101,7 @@ STR_GAME_OPTIONS_VIDEO_DRIVER_INFO                              :Pilote actif{NB
 STR_GAME_OPTIONS_INTERFACE                                      :Interface
 
 STR_GAME_OPTIONS_GUI_SCALE_FRAME                                :Taille de l'interface
-STR_GAME_OPTIONS_GUI_SCALE_TOOLTIP                              :Faites glisser la souris pour définir la taille de l'interface. Maintenir Ctrl pour un réglage en continu
+STR_GAME_OPTIONS_GUI_SCALE_TOOLTIP                              :Faites glisser la souris pour définir la taille de l'interface. L'échelle est limitée par la taille de la fenêtre. Maintenir Ctrl pour un réglage en continu
 STR_GAME_OPTIONS_GUI_SCALE_AUTO                                 :Détection automatique de la taille
 STR_GAME_OPTIONS_GUI_SCALE_AUTO_TOOLTIP                         :Activer pour détecter automatiquement la taille de l'interface
 
@@ -1605,6 +1635,8 @@ STR_CONFIG_SETTING_TERRAIN_TYPE_HELPTEXT                        :Chosir la haute
 STR_CONFIG_SETTING_INDUSTRY_DENSITY                             :Densité des industries{NBSP}: {STRING}
 STR_CONFIG_SETTING_INDUSTRY_DENSITY_HELPTEXT                    :Définit combien d'industries doivent être générée et quel niveau doit être maintenu pendant la partie
 
+STR_CONFIG_SETTING_SPAWN_PRIMARY_INDUSTRY_ONLY                  :Générer uniquement des industries primaires{NBSP}: {STRING}
+STR_CONFIG_SETTING_SPAWN_PRIMARY_INDUSTRY_ONLY_HELPTEXT         :Si activé, seules les industries primaires sont générées lors de la création de la carte et durant la partie.
 
 STR_CONFIG_SETTING_OIL_REF_EDGE_DISTANCE                        :Distance maximum depuis les bords pour les industries pétrolières{NBSP}: {STRING}
 STR_CONFIG_SETTING_OIL_REF_EDGE_DISTANCE_HELPTEXT               :Limite de distance par rapport au bord de la carte où les raffineries et les plateformes pétrolières peuvent être construites. Sur les cartes d'îles cela assure qu'elles sont près de la côte. Sur les cartes plus large que 256 tuiles, cette valeur est mise à l'échelle
@@ -1715,8 +1747,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Aucune
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Propre compagnie
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Toutes les compagnies
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Préférer le clavardage d'équipe avec <ENTER>{NBSP}: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Basculer la liaison du clavardage interne à la compagnie et public sur <ENTER> resp. <Ctrl-ENTER>
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Si disponible, ouvrir le clavardage interne à la compagnie sans touche modificatrice{NBSP}: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Basculer l'effet de la touche 'clavardage' pour qu'elle ouvre le clavardage interne à la compagnie au lieu du clavardage public, sous réserve que ce soit disponible i.e. pas en spectateur et que plus d'un joueur contrôlent une compagnie
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Vitesse de défilement de la carte avec la molette{NBSP}: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Contrôle la sensibilité du défilement à la molette
@@ -1930,8 +1962,14 @@ STR_CONFIG_SETTING_NEWS_COMPANY_INFORMATION_HELPTEXT            :Afficher un jou
 STR_CONFIG_SETTING_NEWS_INDUSTRY_OPEN                           :Ouvertures d'industries{NBSP}: {STRING}
 STR_CONFIG_SETTING_NEWS_INDUSTRY_OPEN_HELPTEXT                  :Afficher un journal quand une industrie ouvre
 
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY                  :Fermeture des industries desservies par la compagnie{NBSP}: {STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_COMPANY_HELPTEXT         :Afficher un journal lors de la fermeture d'une industrie desservie par la compagnie
 
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER                    :Fermeture des industries desservies par les concurrents{NBSP}: {STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_OTHER_HELPTEXT           :Afficher un journal lors de la fermeture d'une industrie desservie par les concurrents
 
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED                 :Fermeture des industries non desservies{NBSP}: {STRING}
+STR_CONFIG_SETTING_NEWS_INDUSTRY_CLOSE_UNSERVED_HELPTEXT        :Afficher un journal lors de la fermeture d'une industrie qui n'est desservie ni par la compagnie, ni par les concurrents
 
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES                         :Changements économiques{NBSP}: {STRING}
 STR_CONFIG_SETTING_NEWS_ECONOMY_CHANGES_HELPTEXT                :Afficher un journal au sujet des changements globaux de l'économie
@@ -3157,17 +3195,20 @@ STR_FUND_INDUSTRY_REMOVE_ALL_INDUSTRIES_CAPTION                 :{WHITE}Enlever 
 STR_FUND_INDUSTRY_REMOVE_ALL_INDUSTRIES_QUERY                   :{YELLOW}Êtes-vous sûr de vouloir enlever toutes les industries{NBSP}?
 
 # Industry cargoes window
-STR_INDUSTRY_CARGOES_INDUSTRY_CAPTION                           :{WHITE}Chaîne industrielle - «{NBSP}{STRING}{NBSP}»
-STR_INDUSTRY_CARGOES_CARGO_CAPTION                              :{WHITE}Chaîne de chargement - «{NBSP}{STRING}{NBSP}»
-STR_INDUSTRY_CARGOES_HOUSES                                     :{WHITE}Maisons
-STR_INDUSTRY_DISPLAY_CHAIN                                      :{BLACK}Chaîne d'industries
-STR_INDUSTRY_DISPLAY_CHAIN_TOOLTIP                              :{BLACK}Afficher la chaîne des industries fournisseuses et clientes de ce type de marchandise
-STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP                            :{BLACK}Lier à la mini-carte
-STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP_TOOLTIP                    :{BLACK}Afficher les industries correspondantes sur la mini-carte
-STR_INDUSTRY_CARGOES_SELECT_CARGO                               :{BLACK}Selectionner la marchandise
-STR_INDUSTRY_CARGOES_SELECT_CARGO_TOOLTIP                       :{BLACK}Choisir la marchandise à afficher
-STR_INDUSTRY_CARGOES_SELECT_INDUSTRY                            :{BLACK}Sélectionner l'industrie
-STR_INDUSTRY_CARGOES_SELECT_INDUSTRY_TOOLTIP                    :{BLACK}Choisir l'industrie à afficher
+STR_INDUSTRY_CARGOES_INDUSTRY_CAPTION                           :Chaîne d'industries - «{NBSP}{STRING}{NBSP}»
+STR_INDUSTRY_CARGOES_CARGO_CAPTION                              :Chaîne de marchandise - «{NBSP}{STRING}{NBSP}»
+STR_INDUSTRY_CARGOES_SOURCES                                    :Sources
+STR_INDUSTRY_CARGOES_DESTINATIONS                               :Destinations
+STR_INDUSTRY_CARGOES_HOUSES                                     :Maisons
+STR_INDUSTRY_CARGOES_ACCEPTS_PRODUCES_TOOLTIP                   :{STRING}{}Accepte{NBSP}: {CARGO_LIST}{}Produit{NBSP}: {CARGO_LIST}
+STR_INDUSTRY_DISPLAY_CHAIN                                      :Chaîne d'industries
+STR_INDUSTRY_DISPLAY_CHAIN_TOOLTIP                              :Afficher la chaîne des industries fournisseuses et clientes de ce type de marchandise
+STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP                            :Lier à la mini-carte
+STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP_TOOLTIP                    :Afficher les industries correspondantes sur la mini-carte
+STR_INDUSTRY_CARGOES_SELECT_CARGO                               :Sélectionner la marchandise
+STR_INDUSTRY_CARGOES_SELECT_CARGO_TOOLTIP                       :Choisir la marchandise à afficher
+STR_INDUSTRY_CARGOES_SELECT_INDUSTRY                            :Sélectionner l'industrie
+STR_INDUSTRY_CARGOES_SELECT_INDUSTRY_TOOLTIP                    :Choisir l'industrie à afficher
 
 # Land area window
 STR_LAND_AREA_INFORMATION_CAPTION                               :{WHITE}Informations sur le terrain
@@ -3914,6 +3955,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}Cargaiso
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}Cargaison reçue par minute et qualité du service{NBSP}:
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}: {YELLOW}{COMMA} / {STRING} ({COMMA}%)
 
+STR_STATION_VIEW_GRAPH                                          :Graphe
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :Affiche le graphe de l'historique des cargaisons de la station
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}Regrouper par
 STR_STATION_VIEW_WAITING_STATION                                :Station{NBSP}: En attente
@@ -4128,9 +4171,9 @@ STR_VEHICLE_LIST_AIRCRAFT_CAPTION                               :{WHITE}{STRING}
 
 ###length VEHICLE_TYPES
 STR_VEHICLE_LIST_TRAIN_LIST_TOOLTIP                             :{BLACK}Trains - Cliquer sur un train pour obtenir des informations. Maintenir Ctrl+Shift pour afficher les types de cargo
-STR_VEHICLE_LIST_ROAD_VEHICLE_TOOLTIP                           :{BLACK}Véhicules routiers - Cliquer sur un véhicule pour obtenir des informations. Maintenir Ctrl+Shift pour afficher les types de cargo
+STR_VEHICLE_LIST_ROAD_VEHICLE_TOOLTIP                           :{BLACK}Véhicules routiers - Cliquer sur un véhicule pour obtenir des informations. Maintenir Ctrl-Shift pour afficher les types de marchandise
 STR_VEHICLE_LIST_SHIP_TOOLTIP                                   :{BLACK}Navires - Cliquer sur un navire pour obtenir des informations. Maintenir Ctrl+Shift pour afficher les types de cargo
-STR_VEHICLE_LIST_AIRCRAFT_TOOLTIP                               :{BLACK}Aéronef - Cliquer sur un aéronef pour obtenir des informations. Maintenir Ctrl+Shift pour afficher les types de cargo
+STR_VEHICLE_LIST_AIRCRAFT_TOOLTIP                               :{BLACK}Aéronef - Cliquer sur un aéronef pour obtenir des informations. Maintenir Ctrl-Shift pour afficher les types de marchandise
 
 ###length VEHICLE_TYPES
 STR_VEHICLE_LIST_AVAILABLE_TRAINS                               :Trains disponibles
@@ -4338,10 +4381,10 @@ STR_DEPOT_VEHICLE_TOOLTIP_CHAIN                                 :{BLACK}{NUM} v�
 STR_DEPOT_VEHICLE_TOOLTIP_CARGO                                 :{}{CARGO_LONG} ({CARGO_SHORT})
 
 ###length VEHICLE_TYPES
-STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Trains - Glisser un élément pour l'ajouter/le supprimer du train, cliquer droit pour obtenir des information sur l'élément. Maintenir Ctrl pour que les deux fonctions s'appliquent à la chaine qui suit.
-STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Véhicules - Cliquer droit sur un véhicule pour obtenir des informations
-STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Navires - Cliquer droit sur un navire pour obtenir des informations
-STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Aéronef - Cliquer droit sur un aéronef pour obtenir des informations
+STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Trains - Glisser un élément pour l'ajouter/le supprimer du train, cliquer droit pour obtenir des information sur l'élément. Ctrl-clic pour que les deux fonctions s'appliquent à la chaine qui suit. Maintenir Ctrl-Shift pour afficher les types de marchandise
+STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Véhicules - Cliquer droit sur un véhicule pour obtenir des informations. Maintenir Ctrl-Shift pour afficher les types de marchandises
+STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Navires - Cliquer droit sur un navire pour obtenir des informations. Maintenir Ctrl-Shift pour afficher les types de marchandise
+STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Aéronef - Cliquer droit sur un aéronef pour obtenir des informations. Maintenir Ctrl-Shift pour afficher les types de marchandise
 
 ###length VEHICLE_TYPES
 STR_DEPOT_TRAIN_SELL_TOOLTIP                                    :{BLACK}Glisser le véhicule ici pour le vendre
@@ -4636,10 +4679,13 @@ STR_QUERY_RENAME_AIRCRAFT_CAPTION                               :{WHITE}Renommer
 STR_VEHICLE_DETAILS_TRAIN_ENGINE_BUILT_AND_VALUE                :{LTBLUE}{ENGINE}{BLACK} − Construit en{NBSP}: {LTBLUE}{NUM}{BLACK} − Valeur{NBSP}: {LTBLUE}{CURRENCY_LONG}
 STR_VEHICLE_DETAILS_TRAIN_WAGON_VALUE                           :{LTBLUE}{ENGINE}{BLACK} − Valeur{NBSP}: {LTBLUE}{CURRENCY_LONG}
 
+STR_VEHICLE_DETAILS_TRAIN_LENGTH                                :{BLACK}Longueur du train{NBSP}: {LTBLUE}{DECIMAL} case{P "" s}
 
 STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY_TEXT                   :{BLACK}Capacité totale de ce train{NBSP}:
 STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY                        :{LTBLUE}{CARGO_LONG} ({CARGO_SHORT})
 
+STR_VEHICLE_DETAILS_TRAIN_CARGO_EMPTY                           :{LTBLUE}Vide ({CARGO_LONG}){STRING}
+STR_VEHICLE_DETAILS_TRAIN_CARGO_FROM                            :{LTBLUE}{CARGO_LONG} ({CARGO_SHORT}) de {STATION}{STRING}
 
 STR_VEHICLE_DETAILS_CARGO_EMPTY                                 :{LTBLUE}Vide
 STR_VEHICLE_DETAILS_CARGO_FROM                                  :{LTBLUE}{CARGO_LONG} de {STATION}
@@ -4648,6 +4694,8 @@ STR_VEHICLE_DETAIL_TAB_CARGO                                    :{BLACK}Cargaiso
 STR_VEHICLE_DETAILS_TRAIN_CARGO_TOOLTIP                         :{BLACK}Afficher des informations sur les marchandises transportées
 STR_VEHICLE_DETAIL_TAB_INFORMATION                              :{BLACK}Informations
 STR_VEHICLE_DETAILS_TRAIN_INFORMATION_TOOLTIP                   :{BLACK}Afficher des informations sur la locomotive et les wagons
+STR_VEHICLE_DETAIL_TAB_TOTALS                                   :{BLACK}Totaux
+STR_VEHICLE_DETAILS_TRAIN_TOTALS_TOOLTIP                        :{BLACK}Afficher le chargement total, la capacité et la longueur du train
 
 STR_VEHICLE_DETAILS_TRAIN_ARTICULATED_RV_CAPACITY               :{BLACK}Capacité{NBSP}: {LTBLUE}{STRING}
 

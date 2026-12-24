@@ -1108,6 +1108,23 @@ STR_PERFORMANCE_DETAIL_TOTAL_TOOLTIP                            :{BLACK}Suma prz
 
 # Music window
 STR_MUSIC_JAZZ_JUKEBOX_CAPTION                                  :{WHITE}Szafa Grająca
+STR_MUSIC_PLAYLIST_ALL                                          :{BLACK}Wszystko
+STR_MUSIC_PLAYLIST_OLD_STYLE                                    :{BLACK}Stary styl
+STR_MUSIC_PLAYLIST_NEW_STYLE                                    :{BLACK}Nowy styl
+STR_MUSIC_PLAYLIST_EZY_STREET                                   :{BLACK}Ezy Street
+STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}Własny 1
+STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}Własny 2
+STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}Głośność muzyki
+STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}Głośność efektów
+STR_MUSIC_TRACK_NONE                                            :{DKGREEN}--
+STR_MUSIC_TRACK_DIGIT                                           :{DKGREEN}{ZEROFILL_NUM}
+STR_MUSIC_TITLE_NONE                                            :{DKGREEN}------
+STR_MUSIC_TITLE_NOMUSIC                                         :{DKGREEN}Brak dostępnej muzyki
+STR_MUSIC_TITLE_NAME                                            :{DKGREEN}„{STRING}”
+STR_MUSIC_TRACK                                                 :{BLACK}Ścieżka
+STR_MUSIC_XTITLE                                                :{BLACK}Tytuł
+STR_MUSIC_SHUFFLE                                               :{BLACK}Losowo
+STR_MUSIC_PROGRAM                                               :{BLACK}Program
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}Przejdź do następnej ścieżki
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}Przejdź do następnej ścieżki
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}Zatrzymaj muzykę
@@ -1124,6 +1141,10 @@ STR_MUSIC_TOOLTIP_SHOW_MUSIC_TRACK_SELECTION                    :{BLACK}Pokaż o
 
 # Playlist window
 STR_PLAYLIST_MUSIC_SELECTION_SETNAME                            :{WHITE}Program muzyczny - „{STRING}”
+STR_PLAYLIST_TRACK_NAME                                         :{LTBLUE}{ZEROFILL_NUM} „{STRING}”
+STR_PLAYLIST_TRACK_INDEX                                        :{BLACK}Wykaz ścieżek
+STR_PLAYLIST_PROGRAM                                            :{BLACK}Program - „{STRING}”
+STR_PLAYLIST_CLEAR                                              :{BLACK}Wyczyść
 STR_PLAYLIST_CHANGE_SET                                         :{BLACK}Zmień zestaw
 STR_PLAYLIST_TOOLTIP_CLEAR_CURRENT_PROGRAM_CUSTOM1              :{BLACK}Wyczyść obecny program (tylko Wlasny1 lub Wlasny2)
 STR_PLAYLIST_TOOLTIP_CHANGE_SET                                 :{BLACK}Zmień wybór muzyki na następny zainstalowany zestaw

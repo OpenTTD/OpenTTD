@@ -663,6 +663,15 @@ STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :切换显示从
 STR_GRAPH_TOWN_RANGE_DELIVERED                                  :已接受
 STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :切换显示运往该城镇的货物图表
 
+STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - 货物历史
+STR_GRAPH_STATION_RANGE_ACCEPTED                                :已接受
+STR_GRAPH_STATION_RANGE_ACCEPTED_TOOLTIP                        :切换显示该车站的交付货物图表
+STR_GRAPH_STATION_RANGE_WAITING                                 :库存
+STR_GRAPH_STATION_RANGE_WAITING_TOOLTIP                         :切换显示该车站的待运输货物图表
+STR_GRAPH_STATION_RANGE_SUPPLY                                  :供应
+STR_GRAPH_STATION_RANGE_SUPPLY_TOOLTIP                          :切换显示该车站的货物供应图表
+STR_GRAPH_STATION_RANGE_LOST                                    :流失
+STR_GRAPH_STATION_RANGE_LOST_TOOLTIP                            :切换显示该车站的货物流失图表
 
 STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}查看详细数据
 
@@ -728,6 +737,15 @@ STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}自定�
 STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}自定义 2
 STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}音乐音量
 STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}音效音量
+STR_MUSIC_TRACK_NONE                                            :{DKGREEN}--
+STR_MUSIC_TRACK_DIGIT                                           :{DKGREEN}{ZEROFILL_NUM}
+STR_MUSIC_TITLE_NONE                                            :{DKGREEN}------
+STR_MUSIC_TITLE_NOMUSIC                                         :{DKGREEN}没有可用的音乐
+STR_MUSIC_TITLE_NAME                                            :{DKGREEN}"{STRING}"
+STR_MUSIC_TRACK                                                 :{BLACK}音轨
+STR_MUSIC_XTITLE                                                :{BLACK}乐曲主题
+STR_MUSIC_SHUFFLE                                               :{BLACK}随机播放
+STR_MUSIC_PROGRAM                                               :{BLACK}列表播放
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}跳到上一首
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}跳到下一首
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}停止播放音乐
@@ -744,6 +762,10 @@ STR_MUSIC_TOOLTIP_SHOW_MUSIC_TRACK_SELECTION                    :{BLACK}打开�
 
 # Playlist window
 STR_PLAYLIST_MUSIC_SELECTION_SETNAME                            :{WHITE}音乐列表 - “{STRING}”
+STR_PLAYLIST_TRACK_NAME                                         :{LTBLUE}{ZEROFILL_NUM} "{STRING}"
+STR_PLAYLIST_TRACK_INDEX                                        :{BLACK}全部音轨列表
+STR_PLAYLIST_PROGRAM                                            :{BLACK}当前选用“{STRING}”列表
+STR_PLAYLIST_CLEAR                                              :{BLACK}清除
 STR_PLAYLIST_CHANGE_SET                                         :更改设置
 STR_PLAYLIST_TOOLTIP_CLEAR_CURRENT_PROGRAM_CUSTOM1              :{BLACK}清除当前列表中曲目{}（仅限自定义 1 或自定义 2）
 STR_PLAYLIST_TOOLTIP_CHANGE_SET                                 :{BLACK}选择其他已安装的音乐包
@@ -1724,8 +1746,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :不显示
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :本公司
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :所有公司
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :使用 <Enter> 与团队交谈：{STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :选择是否使用 <Enter> 键取代 <Ctrl> + <Enter> 组合键以切换公共谈话与内部谈话
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :优先使用团队聊天：{STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :非旁观者，且在一家有多名玩家的公司时，按下聊天键，将打开团队聊天框，而非全体聊天框
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :地图滚动速度：{STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :本选项控制鼠标滚轮灵敏度
@@ -3932,6 +3954,8 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}每月�
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}每分钟供应量与本地评价：
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}：{YELLOW}{COMMA} / {STRING}（{COMMA}%）
 
+STR_STATION_VIEW_GRAPH                                          :货物图表
+STR_STATION_VIEW_GRAPH_TOOLTIP                                  :显示车站货物历史图表
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}群组方式
 STR_STATION_VIEW_WAITING_STATION                                :等候装载的货物，按站名排序

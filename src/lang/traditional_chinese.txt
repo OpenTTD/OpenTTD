@@ -729,15 +729,32 @@ STR_PERFORMANCE_DETAIL_TOTAL_TOOLTIP                            :{BLACK}全部�
 
 # Music window
 STR_MUSIC_JAZZ_JUKEBOX_CAPTION                                  :{WHITE}音樂點唱機
+STR_MUSIC_PLAYLIST_ALL                                          :{BLACK}全部
+STR_MUSIC_PLAYLIST_OLD_STYLE                                    :{BLACK}懷舊風格
+STR_MUSIC_PLAYLIST_NEW_STYLE                                    :{BLACK}現代風格
+STR_MUSIC_PLAYLIST_EZY_STREET                                   :{BLACK}輕鬆風格
+STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}自訂一
+STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}自訂二
+STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}音樂音量
+STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}音效音量
+STR_MUSIC_TRACK_NONE                                            :{DKGREEN}--
+STR_MUSIC_TRACK_DIGIT                                           :{DKGREEN}{ZEROFILL_NUM}
+STR_MUSIC_TITLE_NONE                                            :{DKGREEN}------
+STR_MUSIC_TITLE_NOMUSIC                                         :{DKGREEN}沒有可用音樂
+STR_MUSIC_TITLE_NAME                                            :{DKGREEN}「{STRING}」
+STR_MUSIC_TRACK                                                 :{BLACK}音軌
+STR_MUSIC_XTITLE                                                :{BLACK}標題
+STR_MUSIC_SHUFFLE                                               :{BLACK}隨機播放
+STR_MUSIC_PROGRAM                                               :{BLACK}播放清單
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}跳至所選的上一首樂軌
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}跳至所選的下一首樂軌
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}停止播放音樂
 STR_MUSIC_TOOLTIP_START_PLAYING_MUSIC                           :{BLACK}開始播放音樂
 STR_MUSIC_TOOLTIP_DRAG_SLIDERS_TO_SET_MUSIC                     :{BLACK}拖曳滑動以設定音樂和音效的音量
 STR_MUSIC_TOOLTIP_SELECT_ALL_TRACKS_PROGRAM                     :{BLACK}選擇「全部音軌」播放清單
-STR_MUSIC_TOOLTIP_SELECT_OLD_STYLE_MUSIC                        :{BLACK}選擇「舊格調」播放清單
-STR_MUSIC_TOOLTIP_SELECT_NEW_STYLE_MUSIC                        :{BLACK}選擇「新格調」播放清單
-STR_MUSIC_TOOLTIP_SELECT_EZY_STREET_STYLE                       :{BLACK}選擇「街頭音樂」播放清單
+STR_MUSIC_TOOLTIP_SELECT_OLD_STYLE_MUSIC                        :{BLACK}選擇「懷舊音樂」播放清單
+STR_MUSIC_TOOLTIP_SELECT_NEW_STYLE_MUSIC                        :{BLACK}選擇「現代音樂」播放清單
+STR_MUSIC_TOOLTIP_SELECT_EZY_STREET_STYLE                       :{BLACK}選擇「輕鬆音樂」播放清單
 STR_MUSIC_TOOLTIP_SELECT_CUSTOM_1_USER_DEFINED                  :{BLACK}選擇「自訂一」播放清單
 STR_MUSIC_TOOLTIP_SELECT_CUSTOM_2_USER_DEFINED                  :{BLACK}選擇「自訂二」播放清單
 STR_MUSIC_TOOLTIP_TOGGLE_PROGRAM_SHUFFLE                        :{BLACK}切換播放清單亂序播放
@@ -745,6 +762,10 @@ STR_MUSIC_TOOLTIP_SHOW_MUSIC_TRACK_SELECTION                    :{BLACK}於選�
 
 # Playlist window
 STR_PLAYLIST_MUSIC_SELECTION_SETNAME                            :{WHITE}音樂列表 -「{STRING}」
+STR_PLAYLIST_TRACK_NAME                                         :{LTBLUE}{ZEROFILL_NUM}「{STRING}」
+STR_PLAYLIST_TRACK_INDEX                                        :{BLACK}音軌索引
+STR_PLAYLIST_PROGRAM                                            :{BLACK}播放清單 - 「{STRING}」
+STR_PLAYLIST_CLEAR                                              :{BLACK}清除
 STR_PLAYLIST_CHANGE_SET                                         :{BLACK}變更設定
 STR_PLAYLIST_TOOLTIP_CLEAR_CURRENT_PROGRAM_CUSTOM1              :{BLACK}清除現有播放清單（只適用「自訂一」或「自訂二」）
 STR_PLAYLIST_TOOLTIP_CHANGE_SET                                 :{BLACK}選擇另一種已經安裝的音樂包
