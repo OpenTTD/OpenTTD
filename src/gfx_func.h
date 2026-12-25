@@ -62,6 +62,7 @@ extern Palette _cur_palette; ///< Current palette
 
 extern ControlInputs _input_pressed;
 extern ControlInputs _input_clicked;
+extern ControlInputs _input_inverted;
 
 /**
  * Test if the left mouse button is pressed.
@@ -79,13 +80,13 @@ inline bool IsRightButtonDown() { return _input_pressed.Test(ControlInput::Right
  * Test if the ctrl key is pressed.
  * @return \c true if the ctrl key is pressed.
  */
-inline bool IsCtrlPressed() { return _input_pressed.Test(ControlInput::Ctrl); }
+inline bool IsCtrlPressed() { return ControlInputs{_input_pressed}.Flip(_input_inverted).Test(ControlInput::Ctrl); }
 
 /**
  * Test if the shift key is pressed.
  * @return \c true if the shift is pressed.
  */
-inline bool IsShiftPressed() { return _input_pressed.Test(ControlInput::Shift); }
+inline bool IsShiftPressed() { return ControlInputs{_input_pressed}.Flip(_input_inverted).Test(ControlInput::Shift); }
 
 void HandleToolbarHotkey(int hotkey);
 void HandleKeypress(uint keycode, char32_t key);

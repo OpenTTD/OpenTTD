@@ -239,6 +239,7 @@ struct GUISettings {
 	uint8_t loading_indicators; ///< show loading indicators
 	DefaultRailRoadType default_rail_road_type; ///< the default rail type for the rail/road/tram GUI
 	uint8_t toolbar_pos; ///< position of toolbars, 0=left, 1=center, 2=right
+	bool toolbar_modifier_keys; ///< Whether to show toggles for modifier keys in main toolbar.
 	uint8_t statusbar_pos; ///< position of statusbar, 0=left, 1=center, 2=right
 	uint8_t window_snap_radius; ///< windows snap at each other if closer than this
 	uint8_t window_soft_limit; ///< soft limit of maximum number of non-stickied non-vital windows (0 = no limit)
