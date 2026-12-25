@@ -1746,7 +1746,7 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :不顯示
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :自家公司
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :所有公司
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :若情況許可則無需按修飾鍵直接開啟隊伍聊天：{STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :優先使用隊伍聊天：{STRING}
 STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :設定按「聊天」鍵時優先開啟公司內部聊天，而非公開聊天（僅在非觀眾模式，且該公司有多名玩家操控時生效）
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :滾輪地圖捲動速度：{STRING}
@@ -3954,7 +3954,7 @@ STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MONTH                     :{BLACK}每月�
 STR_STATION_VIEW_SUPPLY_RATINGS_TITLE_MINUTE                    :{BLACK}每分鐘供應量和本地評價︰
 STR_STATION_VIEW_CARGO_SUPPLY_RATING                            :{WHITE}{STRING}：{YELLOW}{COMMA} / {STRING}（{COMMA}%）
 
-STR_STATION_VIEW_GRAPH                                          :圖表
+STR_STATION_VIEW_GRAPH                                          :貨物圖表
 STR_STATION_VIEW_GRAPH_TOOLTIP                                  :檢視車站貨物記錄圖表
 
 STR_STATION_VIEW_GROUP                                          :{BLACK}群組方式
