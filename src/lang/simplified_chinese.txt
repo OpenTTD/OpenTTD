@@ -1747,7 +1747,7 @@ STR_CONFIG_SETTING_LIVERIES_OWN                                 :本公司
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :所有公司
 
 STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :优先使用团队聊天：{STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :非旁观者，且在一家有多名玩家的公司时，按下聊天键，将打开团队聊天框，而非全体聊天框
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :开启后，当你不是旁观者，且在一家有多名玩家的公司时，按下聊天键，将打开团队聊天框，而非全体聊天框
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :地图滚动速度：{STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :本选项控制鼠标滚轮灵敏度
