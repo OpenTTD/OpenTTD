@@ -1135,15 +1135,6 @@ static bool AircraftController(Aircraft *v)
 		}
 
 		if (amd.flags.Test(AirportMovingDataFlag::Land)) {
-			if (st->airport.blocks.Test(AirportBlock::Zeppeliner)) {
-				/* Zeppeliner blocked the runway, abort landing */
-				v->state = FLYING;
-				UpdateAircraftCache(v);
-				SetAircraftPosition(v, gp.x, gp.y, GetAircraftFlightLevel(v));
-				v->pos = v->previous_pos;
-				continue;
-			}
-
 			if (st->airport.IsEmpty()) {
 				/* Airport has been removed, abort the landing procedure */
 				v->state = FLYING;
@@ -1680,7 +1671,7 @@ static void AircraftEventHandler_Flying(Aircraft *v, const AirportFTAClass *apc)
 	Station *st = Station::Get(v->targetairport);
 
 	/* Runway busy, not allowed to use this airstation or closed, circle. */
-	if (CanVehicleUseStation(v, st) && (st->owner == OWNER_NONE || st->owner == v->owner) && !st->airport.blocks.Test(AirportBlock::AirportClosed)) {
+	if (CanVehicleUseStation(v, st) && (st->owner == OWNER_NONE || st->owner == v->owner) && !st->airport.blocks.Any({AirportBlock::AirportClosed, AirportBlock::Zeppeliner})) {
 		/* {32,FLYING,AirportBlock::Nothing,37}, {32,LANDING,N,33}, {32,HELILANDING,N,41},
 		 * if it is an airplane, look for LANDING, for helicopter HELILANDING
 		 * it is possible to choose from multiple landing runways, so loop until a free one is found */
