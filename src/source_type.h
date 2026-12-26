@@ -55,4 +55,19 @@ public:
 	StringID GetFormat() const;
 };
 
+/** Instantiation of a hash for a Source. */
+template <> struct std::hash<Source> {
+	/**
+	 * Hash the source.
+	 * @param source The source to hash.
+	 * @return The hashed value.
+	 */
+	std::size_t operator()(const Source &source) const noexcept
+	{
+		size_t h1 = std::hash<SourceID>{}(source.id);
+		size_t h2 = std::hash<SourceType>{}(source.type);
+		return h1 ^ (h2 << 1);
+	}
+};
+
 #endif /* SOURCE_TYPE_H */

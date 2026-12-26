@@ -25,6 +25,7 @@
 #include "rail_gui.h"
 #include "signal_type.h"
 #include "timetable.h"
+#include "game/game_type.hpp"
 
 /** Settings profiles and highscore tables. */
 enum SettingsProfile : uint8_t {
@@ -713,7 +714,7 @@ struct CompanySettings {
 struct ScriptConfigSettings
 {
 	TypedIndexContainer<std::array<std::unique_ptr<class AIConfig>, MAX_COMPANIES>, CompanyID> ai; ///< settings per company
-	std::unique_ptr<class GameConfig> game; ///< settings for gamescript
+	TypedIndexContainer<std::vector<std::unique_ptr<class GameConfig>>, GameID> game{}; ///< settings for gamescript
 
 	ScriptConfigSettings();
 	~ScriptConfigSettings();
