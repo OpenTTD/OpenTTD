@@ -2066,7 +2066,7 @@ void NetworkServerDoMove(ClientID client_id, CompanyID company_id)
 		Company::Get(company_id)->months_empty = 0; // Reset upon joining as client might not remain the whole month.
 	}
 
-	InvalidateWindowData(WindowClass::NetworkClientList, 0);
+	InvalidateWindowClassesData(WindowClass::NetworkClientList);
 }
 
 /**

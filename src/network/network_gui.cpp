@@ -1284,11 +1284,16 @@ static constexpr std::initializer_list<NWidgetPart> _nested_client_list_widgets 
 					EndContainer(),
 				EndContainer(),
 			EndContainer(),
-			NWidget(WWT_FRAME, Colours::Grey), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER),
-				NWidget(NWID_HORIZONTAL), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
-					NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME),
-					NWidget(WWT_TEXT, Colours::Invalid, WID_CL_CLIENT_NAME), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME_TOOLTIP), SetAlignment({AlignmentH::End, AlignmentV::Middle}),
-					NWidget(WWT_PUSHIMGBTN, Colours::Grey, WID_CL_CLIENT_NAME_EDIT), SetAspect(WidgetDimensions::ASPECT_RENAME), SetSpriteTip(SPR_RENAME, STR_NETWORK_CLIENT_LIST_PLAYER_NAME_EDIT_TOOLTIP),
+			NWidget(NWID_HORIZONTAL),
+				NWidget(WWT_FRAME, Colours::Grey), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER),
+					NWidget(NWID_HORIZONTAL), SetPIP(0, WidgetDimensions::unscaled.hsep_normal, 0),
+						NWidget(WWT_TEXT, Colours::Invalid), SetStringTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME),
+						NWidget(WWT_TEXT, Colours::Invalid, WID_CL_CLIENT_NAME), SetFill(1, 0), SetResize(1, 0), SetToolTip(STR_NETWORK_CLIENT_LIST_PLAYER_NAME_TOOLTIP), SetAlignment({AlignmentH::End, AlignmentV::Middle}),
+						NWidget(WWT_PUSHIMGBTN, Colours::Grey, WID_CL_CLIENT_NAME_EDIT), SetAspect(WidgetDimensions::ASPECT_RENAME), SetSpriteTip(SPR_RENAME, STR_NETWORK_CLIENT_LIST_PLAYER_NAME_EDIT_TOOLTIP),
+					EndContainer(),
+				EndContainer(),
+				NWidget(WWT_FRAME, Colours::Grey), SetPadding(4, 0, 0, 4), SetPIP(WidgetDimensions::unscaled.vsep_normal, 0, 0),
+					NWidget(WWT_PUSHIMGBTN, Colours::Grey, WID_CL_OPEN_FRIENDS_WINDOW), SetAspect(WidgetDimensions::ASPECT_RENAME), SetSpriteTip(SPR_CARGO_PASSENGERS, STR_NETWORK_CLIENT_LIST_OPEN_FRIEND_LIST_WINDOW_TOOLTIP),
 				EndContainer(),
 			EndContainer(),
 		EndContainer(),
@@ -1311,6 +1316,31 @@ static WindowDesc _client_list_desc(
 	WindowClass::NetworkClientList, WindowClass::None,
 	{},
 	_nested_client_list_widgets
+);
+
+/** Widgets and the structure of the FriendListWindow. */
+static constexpr std::initializer_list<NWidgetPart> _nested_friend_list_widgets = {
+	NWidget(NWID_HORIZONTAL),
+		NWidget(WWT_CLOSEBOX, Colours::Grey),
+		NWidget(WWT_CAPTION, Colours::Grey), SetStringTip(STR_NETWORK_FRIEND_LIST_CAPTION, STR_TOOLTIP_WINDOW_TITLE_DRAG_THIS),
+		NWidget(WWT_DEFSIZEBOX, Colours::Grey),
+		NWidget(WWT_STICKYBOX, Colours::Grey),
+	EndContainer(),
+	NWidget(NWID_HORIZONTAL),
+		NWidget(WWT_MATRIX, Colours::Grey, WID_CL_MATRIX), SetMinimalSize(180, 0), SetResize(1, 1), SetFill(1, 1), SetMatrixDataTip(1, 0), SetScrollbar(WID_CL_SCROLLBAR),
+		NWidget(NWID_VERTICAL),
+			NWidget(NWID_VSCROLLBAR, Colours::Grey, WID_CL_SCROLLBAR),
+			NWidget(WWT_RESIZEBOX, Colours::Grey),
+		EndContainer(),
+	EndContainer(),
+};
+
+/** Description of the FriendListWindow. */
+static WindowDesc _friend_list_desc(
+	WindowPosition::Automatic, "list_friends", 220, 300,
+	WindowClass::NetworkClientList, WindowClass::None,
+	{},
+	_nested_friend_list_widgets
 );
 
 /**
@@ -1384,16 +1414,18 @@ public:
 	 * @param w The window the click was in.
 	 * @param pt The location the click was at.
 	 */
-	virtual void OnClick(struct NetworkClientListWindow *w, Point pt) = 0;
+	virtual void OnClick(Window *w, Point pt) = 0;
 };
 
 /**
  * Template version of Button, with callback support.
+ * @tparam T The type of id.
+ * @tparam W The window class that uses this button.
  */
-template <typename T>
+template <typename T, class W>
 class Button : public ButtonCommon {
 private:
-	typedef void (*ButtonCallback)(struct NetworkClientListWindow *w, Point pt, T id); ///< Callback function to call on click.
+	using ButtonCallback = void (*)(W *w, Point pt, T id); ///< Callback function to call on click.
 	T id;                 ///< ID this button belongs to.
 	ButtonCallback proc;  ///< Callback proc to call when button is pressed.
 
@@ -1415,16 +1447,13 @@ public:
 		assert(proc != nullptr);
 	}
 
-	void OnClick(struct NetworkClientListWindow *w, Point pt) override
+	void OnClick(Window *w, Point pt) override
 	{
+		static_assert(std::is_base_of_v<Window, W>);
 		if (this->disabled) return;
-
-		this->proc(w, pt, this->id);
+		this->proc(static_cast<W *>(w), pt, this->id);
 	}
 };
-
-using CompanyButton = Button<CompanyID>; ///< Button linked to a company.
-using ClientButton = Button<ClientID>; ///< Button linked to a client.
 
 /**
  * Base interface for a network client list line.
@@ -1569,6 +1598,12 @@ public:
 			tr = tr.Indent(d.width + WidgetDimensions::scaled.hsep_normal, rtl);
 		}
 
+		if (_settings_client.network.friends.contains(ci->public_key)) {
+			Dimension d = GetScaledSpriteSize(SPR_FLAG_VEH_RUNNING);
+			DrawSpriteIgnorePadding(SPR_FLAG_VEH_RUNNING, PALETTE_TO_GREY, tr.WithWidth(d.width, rtl), {AlignmentH::Centre, AlignmentV::Middle});
+			tr = tr.Indent(d.width + WidgetDimensions::scaled.hsep_normal, rtl);
+		}
+
 		DrawString(tr, GetString(STR_JUST_RAW_STRING, ci->client_name), TextColour::Black);
 	}
 
@@ -1595,11 +1630,262 @@ private:
 	ClientPoolID client_pool_id; ///< The client to show on this line.
 };
 
+/** A line in the NetworkClientList with a friend on it. */
+class FriendButtonLine : public ButtonLine {
+public:
+	/**
+	 * Create the line.
+	 * @param friend_public_key The public key of friend to show on this line.
+	 */
+	FriendButtonLine(PublicKey friend_public_key) : friend_public_key(friend_public_key) {}
+
+	void Draw(Rect r) const override
+	{
+		const auto iter = _settings_client.network.friends.find(this->friend_public_key);
+		if (iter == _settings_client.network.friends.end()) return;
+
+		bool rtl = _current_text_dir == TD_RTL;
+		r = this->DrawButtons(r);
+
+		Dimension d = GetScaledSpriteSize(SPR_PLAYER_SELF);
+		DrawSpriteIgnorePadding(SPR_PLAYER_SELF, PALETTE_TO_GREY, r.WithWidth(d.width, rtl), {AlignmentH::Centre, AlignmentV::Middle});
+		Rect tr = r.CentreToHeight(GetCharacterHeight(FontSize::Normal)).Indent(d.width + WidgetDimensions::scaled.hsep_normal, rtl);
+
+		DrawString(tr, GetString(STR_JUST_RAW_STRING, iter->second), TextColour::Black);
+	}
+
+private:
+	PublicKey friend_public_key; ///< The friend to show on this line.
+};
+
+/** Common part of NetworkClientListWindow and FriendListWindow. */
+class NetworkClientListWindowCommon : public Window {
+protected:
+	ClientListWidgets query_widget{}; ///< During a query this tracks what widget caused the query.
+
+	Scrollbar *vscroll = nullptr; ///< Vertical scrollbar of this window.
+	uint line_height = 0; ///< Current lineheight of each entry in the matrix.
+	int hover_index = -1; ///< Index of the current line we are hovering over, or -1 if none.
+
+	std::vector<std::unique_ptr<ButtonLine>> buttons{}; ///< Per line which buttons are available.
+
+	/**
+	 * Create the window.
+	 * @param desc The description of the window.
+	 */
+	NetworkClientListWindowCommon(WindowDesc &desc) : Window(desc)
+	{
+		this->CreateNestedTree();
+		this->vscroll = this->GetScrollbar(WID_CL_SCROLLBAR);
+	}
+
+public:
+	void UpdateWidgetSize(WidgetID widget, Dimension &size, [[maybe_unused]] const Dimension &padding, [[maybe_unused]] Dimension &fill, [[maybe_unused]] Dimension &resize) override
+	{
+		switch (widget) {
+			case WID_CL_SERVER_NAME:
+			case WID_CL_CLIENT_NAME: {
+				std::string str;
+				if (widget == WID_CL_SERVER_NAME) {
+					str = GetString(STR_JUST_RAW_STRING, _network_server ? _settings_client.network.server_name : _network_server_name);
+				} else {
+					const NetworkClientInfo *own_ci = NetworkClientInfo::GetByClientID(_network_own_client_id);
+					str = GetString(STR_JUST_RAW_STRING, own_ci != nullptr ? own_ci->client_name : _settings_client.network.client_name);
+				}
+				size = GetStringBoundingBox(str);
+				size.width = std::min(size.width, static_cast<uint>(ScaleGUITrad(200))); // By default, don't open the window too wide.
+				break;
+			}
+
+			case WID_CL_SERVER_VISIBILITY:
+				size = maxdim(maxdim(GetStringBoundingBox(STR_NETWORK_SERVER_VISIBILITY_LOCAL), GetStringBoundingBox(STR_NETWORK_SERVER_VISIBILITY_PUBLIC)), GetStringBoundingBox(STR_NETWORK_SERVER_VISIBILITY_INVITE_ONLY));
+				size.width += padding.width;
+				size.height += padding.height;
+				break;
+
+			case WID_CL_MATRIX: {
+				uint height = std::max({GetScaledSpriteSize(SPR_COMPANY_ICON).height, GetScaledSpriteSize(SPR_JOIN).height, GetScaledSpriteSize(SPR_ADMIN).height, GetScaledSpriteSize(SPR_CHAT).height, GetScaledSpriteSize(SPR_CARGO_PASSENGERS).height});
+				height += WidgetDimensions::scaled.framerect.Vertical();
+				this->line_height = std::max(height, (uint)GetCharacterHeight(FontSize::Normal)) + padding.height;
+
+				resize.width = 1;
+				fill.height = resize.height = this->line_height;
+				size.height = std::max(size.height, 5 * this->line_height);
+				break;
+			}
+		}
+	}
+
+	void OnResize() override
+	{
+		this->vscroll->SetCapacityFromWidget(this, WID_CL_MATRIX);
+	}
+
+	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
+	{
+		switch (widget) {
+			case WID_CL_SERVER_NAME_EDIT:
+				if (!_network_server) break;
+
+				this->query_widget = WID_CL_SERVER_NAME_EDIT;
+				ShowQueryString(_settings_client.network.server_name, STR_NETWORK_CLIENT_LIST_SERVER_NAME_QUERY_CAPTION, NETWORK_NAME_LENGTH, this, CS_ALPHANUMERAL, QueryStringFlag::LengthIsInChars);
+				break;
+
+			case WID_CL_CLIENT_NAME_EDIT: {
+				const NetworkClientInfo *own_ci = NetworkClientInfo::GetByClientID(_network_own_client_id);
+				this->query_widget = WID_CL_CLIENT_NAME_EDIT;
+				ShowQueryString(own_ci != nullptr ? own_ci->client_name : _settings_client.network.client_name, STR_NETWORK_CLIENT_LIST_PLAYER_NAME_QUERY_CAPTION, NETWORK_CLIENT_NAME_LENGTH, this, CS_ALPHANUMERAL, QueryStringFlag::LengthIsInChars);
+				break;
+			}
+			case WID_CL_SERVER_VISIBILITY:
+				if (!_network_server) break;
+
+				ShowDropDownList(this, BuildVisibilityDropDownList(), to_underlying(_settings_client.network.server_game_type), WID_CL_SERVER_VISIBILITY);
+				break;
+
+			case WID_CL_MATRIX: {
+				auto it = this->vscroll->GetScrolledItemFromWidget(this->buttons, pt.y, this, WID_CL_MATRIX);
+				if (it == std::end(this->buttons)) break;
+
+				Rect r = this->GetWidget<NWidgetBase>(WID_CL_MATRIX)->GetCurrentRect().Shrink(WidgetDimensions::scaled.framerect);
+				ButtonCommon *button = (*it)->GetButton(r, pt);
+				if (button == nullptr) break;
+
+				button->OnClick(this, pt);
+				break;
+			}
+		}
+	}
+
+	bool OnTooltip([[maybe_unused]] Point pt, WidgetID widget, TooltipCloseCondition close_cond) override
+	{
+		switch (widget) {
+			case WID_CL_MATRIX: {
+				auto it = this->vscroll->GetScrolledItemFromWidget(this->buttons, pt.y, this, WID_CL_MATRIX);
+				if (it == std::end(this->buttons)) break;
+
+				Rect r = this->GetWidget<NWidgetBase>(WID_CL_MATRIX)->GetCurrentRect().Shrink(WidgetDimensions::scaled.framerect);
+				auto tooltip = (*it)->GetTooltip(r, pt);
+				if (!tooltip.has_value()) break;
+
+				GuiShowTooltips(this, std::move(*tooltip), close_cond);
+				return true;
+			};
+		}
+
+		return false;
+	}
+
+	void DrawWidget(const Rect &r, WidgetID widget) const override
+	{
+		switch (widget) {
+			case WID_CL_MATRIX: {
+				Rect ir = r.WithHeight(this->line_height).Shrink(WidgetDimensions::scaled.framerect, RectPadding::zero);
+
+				if (this->hover_index >= 0) {
+					Rect br = r.WithHeight(this->line_height).Translate(0, this->hover_index * this->line_height);
+					GfxFillRect(br.Shrink(WidgetDimensions::scaled.bevel), GREY_SCALE(9));
+				}
+
+				auto [first, last] = this->vscroll->GetVisibleRangeIterators(this->buttons);
+				for (auto it = first; it != last; ++it) {
+					(*it)->Draw(ir);
+					ir = ir.Translate(0, this->line_height);
+				}
+
+				break;
+			}
+		}
+	}
+
+	void OnMouseOver([[maybe_unused]] Point pt, WidgetID widget) override
+	{
+		if (widget != WID_CL_MATRIX) {
+			if (this->hover_index != -1) {
+				this->hover_index = -1;
+				this->SetWidgetDirty(WID_CL_MATRIX);
+			}
+		} else {
+			int index = this->GetRowFromWidget(pt.y, widget, 0, -1);
+			if (index != this->hover_index) {
+				this->hover_index = index;
+				this->SetWidgetDirty(WID_CL_MATRIX);
+			}
+		}
+	}
+};
+
+/** Window used to display, modify and interact with friends. */
+class FriendListWindow : public NetworkClientListWindowCommon {
+	using FriendButton = Button<PublicKey, FriendListWindow>; ///< Button linked to a client.
+
+	/**
+	 * Authorize button on a Friend is clicked.
+	 * @param public_key The friend this button was assigned to.
+	 */
+	static void OnClickFriendAuthorize(FriendListWindow *, Point, const PublicKey public_key)
+	{
+		AutoRestoreBackup cur_company(_current_company, NetworkClientInfo::GetByClientID(_network_own_client_id)->client_playas);
+		Command<Commands::CompanyAllowListControl>::Post(CompanyAllowListCtrlAction::AddKey, public_key);
+	}
+
+	/**
+	 * Remove from friends button on a Friend is clicked.
+	 * @param w The instance of this window.
+	 * @param public_key The friend this button was assigned to.
+	 */
+	static void OnRemoveFriend(FriendListWindow *w, Point, const PublicKey public_key)
+	{
+		auto iter = _settings_client.network.friends.find(public_key);
+		assert(iter != _settings_client.network.friends.end());
+		_settings_client.network.friends.erase(iter);
+		w->RebuildList();
+		SetWindowClassesDirty(WindowClass::NetworkClientList);
+	}
+
+	/** Rebuild the list, meaning: calculate the lines needed and what buttons go on which line. */
+	void RebuildList()
+	{
+		this->buttons.clear();
+
+		const NetworkClientInfo *ci = NetworkClientInfo::GetByClientID(_network_own_client_id);
+		const Company *client_playas = ci == nullptr ? nullptr : Company::GetIfValid(ci->client_playas);
+
+		for (const PublicKey &pb_key : std::views::keys(_settings_client.network.friends)) {
+			ButtonLine &line = *this->buttons.emplace_back(std::make_unique<FriendButtonLine>(pb_key));
+			line.AddButton<FriendButton>(SPR_CARGO_PASSENGERS, STR_NETWORK_FRIEND_LIST_COMPANY_REMOVE_FRIEND_TOOLTIP, Colours::Red, pb_key, &FriendListWindow::OnRemoveFriend);
+			if (client_playas != nullptr && !client_playas->IsClientWithPublicKeyAllowed(pb_key)) line.AddButton<FriendButton>(SPR_JOIN, STR_NETWORK_FRIEND_LIST_COMPANY_AUTHORIZE_TOOLTIP, Colours::Green, pb_key, &FriendListWindow::OnClickFriendAuthorize);
+		}
+
+		this->vscroll->SetCount(this->buttons.size());
+	}
+
+public:
+	/**
+	 * @copydoc NetworkClientListWindowCommon::NetworkClientListWindowCommon
+	 * @param window_number The window number for this window.
+	 */
+	FriendListWindow(WindowDesc &desc, WindowNumber window_number) : NetworkClientListWindowCommon(desc)
+	{
+		this->OnInvalidateData();
+		this->FinishInitNested(window_number);
+	}
+
+	void OnInit() override
+	{
+		this->RebuildList();
+	}
+
+	void OnInvalidateData([[maybe_unused]] int data = 0, [[maybe_unused]] bool gui_scope = true) override
+	{
+		this->RebuildList();
+	}
+};
+
 /**
  * Main handle for clientlist
  */
-struct NetworkClientListWindow : Window {
-private:
+class NetworkClientListWindow : public NetworkClientListWindowCommon {
 	/**
 	 * The possible entries in a DropDown for an admin action.
 	 * Client and companies are mixed; they just have to be unique.
@@ -1612,16 +1898,11 @@ private:
 		CompanyAllowListed, ///< Allow only listed clients.
 	};
 
-	ClientListWidgets query_widget{}; ///< During a query this tracks what widget caused the query.
+	using CompanyButton = Button<CompanyID, NetworkClientListWindow>; ///< Button linked to a company.
+	using ClientButton = Button<ClientID, NetworkClientListWindow>; ///< Button linked to a client.
 
 	ClientID dd_client_id{}; ///< During admin dropdown, track which client this was for.
 	CompanyID dd_company_id = CompanyID::Invalid(); ///< During admin dropdown, track which company this was for.
-
-	Scrollbar *vscroll = nullptr; ///< Vertical scrollbar of this window.
-	uint line_height = 0; ///< Current lineheight of each entry in the matrix.
-	int hover_index = -1; ///< Index of the current line we are hovering over, or -1 if none.
-
-	std::vector<std::unique_ptr<ButtonLine>> buttons{}; ///< Per line which buttons are available.
 
 	/**
 	 * Chat button on a Company is clicked.
@@ -1721,6 +2002,22 @@ private:
 	}
 
 	/**
+	 * Friend toggle on a Client is clicked.
+	 * @param w The instance of this window.
+	 * @param client_id The client this toggle was assigned to.
+	 */
+	static void ClientOnFriendToggled(NetworkClientListWindow *w, Point, ClientID client_id)
+	{
+		const NetworkClientInfo *ci = NetworkClientInfo::GetByClientID(client_id);
+		if (ci == nullptr) return; // The client has disconnected while the toggle was clicked.
+		auto [iter, success] = _settings_client.network.friends.insert({ci->public_key, ci->client_name}); // Add new friend.
+		w->SetDirty();
+		InvalidateWindowData(WindowClass::NetworkClientList, 1);
+		if (success) return;
+		_settings_client.network.friends.erase(iter); // If friend already existed, remove it.
+	}
+
+	/**
 	 * Part of RebuildList() to create the information for a single company.
 	 * @param company_id The company to build the list for.
 	 * @param client_playas The company the client is joined as.
@@ -1742,8 +2039,11 @@ private:
 
 			ButtonLine &line = *this->buttons.emplace_back(std::make_unique<ClientButtonLine>(ci->index));
 			if (_network_server) line.AddButton<ClientButton>(SPR_ADMIN, STR_NETWORK_CLIENT_LIST_ADMIN_CLIENT_TOOLTIP, Colours::Red, ci->client_id, &NetworkClientListWindow::OnClickClientAdmin, _network_own_client_id == ci->client_id);
-			if (_network_own_client_id != ci->client_id) line.AddButton<ClientButton>(SPR_CHAT, STR_NETWORK_CLIENT_LIST_CHAT_CLIENT_TOOLTIP, Colours::Orange, ci->client_id, &NetworkClientListWindow::OnClickClientChat);
-			if (_network_own_client_id != ci->client_id && client_playas != COMPANY_SPECTATOR && !ci->CanJoinCompany(client_playas)) line.AddButton<ClientButton>(SPR_JOIN, STR_NETWORK_CLIENT_LIST_COMPANY_AUTHORIZE_TOOLTIP, Colours::Green, ci->client_id, &NetworkClientListWindow::OnClickClientAuthorize);
+			if (_network_own_client_id != ci->client_id) {
+				line.AddButton<ClientButton>(SPR_CHAT, STR_NETWORK_CLIENT_LIST_CHAT_CLIENT_TOOLTIP, Colours::Orange, ci->client_id, &NetworkClientListWindow::OnClickClientChat);
+				if (client_playas != COMPANY_SPECTATOR && !ci->CanJoinCompany(client_playas)) line.AddButton<ClientButton>(SPR_JOIN, STR_NETWORK_CLIENT_LIST_COMPANY_AUTHORIZE_TOOLTIP, Colours::Green, ci->client_id, &NetworkClientListWindow::OnClickClientAuthorize);
+				line.AddButton<ClientButton>(SPR_CARGO_PASSENGERS, STR_NETWORK_CLIENT_LIST_COMPANY_FRIEND_TOGGLE_TOOLTIP, Colours::Yellow, ci->client_id, &NetworkClientListWindow::ClientOnFriendToggled);
+			}
 		}
 
 		/* Disable the chat button when there are no players in this company. */
@@ -1785,14 +2085,11 @@ private:
 
 public:
 	/**
-	 * Create the window.
-	 * @param desc The description of the window.
+	 * @copydoc NetworkClientListWindowCommon::NetworkClientListWindowCommon
 	 * @param window_number The window number for this window.
 	 */
-	NetworkClientListWindow(WindowDesc &desc, WindowNumber window_number) : Window(desc)
+	NetworkClientListWindow(WindowDesc &desc, WindowNumber window_number) : NetworkClientListWindowCommon(desc)
 	{
-		this->CreateNestedTree();
-		this->vscroll = this->GetScrollbar(WID_CL_SCROLLBAR);
 		this->OnInvalidateData();
 		this->FinishInitNested(window_number);
 	}
@@ -1809,47 +2106,6 @@ public:
 		/* Currently server information is not synced to clients, so we cannot show it on clients. */
 		this->GetWidget<NWidgetStacked>(WID_CL_SERVER_SELECTOR)->SetDisplayedPlane(_network_server ? 0 : SZSP_HORIZONTAL);
 		this->SetWidgetDisabledState(WID_CL_SERVER_NAME_EDIT, !_network_server);
-	}
-
-	void UpdateWidgetSize(WidgetID widget, Dimension &size, [[maybe_unused]] const Dimension &padding, [[maybe_unused]] Dimension &fill, [[maybe_unused]] Dimension &resize) override
-	{
-		switch (widget) {
-			case WID_CL_SERVER_NAME:
-			case WID_CL_CLIENT_NAME: {
-				std::string str;
-				if (widget == WID_CL_SERVER_NAME) {
-					str = GetString(STR_JUST_RAW_STRING, _network_server ? _settings_client.network.server_name : _network_server_name);
-				} else {
-					const NetworkClientInfo *own_ci = NetworkClientInfo::GetByClientID(_network_own_client_id);
-					str = GetString(STR_JUST_RAW_STRING, own_ci != nullptr ? own_ci->client_name : _settings_client.network.client_name);
-				}
-				size = GetStringBoundingBox(str);
-				size.width = std::min(size.width, static_cast<uint>(ScaleGUITrad(200))); // By default, don't open the window too wide.
-				break;
-			}
-
-			case WID_CL_SERVER_VISIBILITY:
-				size = maxdim(maxdim(GetStringBoundingBox(STR_NETWORK_SERVER_VISIBILITY_LOCAL), GetStringBoundingBox(STR_NETWORK_SERVER_VISIBILITY_PUBLIC)), GetStringBoundingBox(STR_NETWORK_SERVER_VISIBILITY_INVITE_ONLY));
-				size.width += padding.width;
-				size.height += padding.height;
-				break;
-
-			case WID_CL_MATRIX: {
-				uint height = std::max({GetScaledSpriteSize(SPR_COMPANY_ICON).height, GetScaledSpriteSize(SPR_JOIN).height, GetScaledSpriteSize(SPR_ADMIN).height, GetScaledSpriteSize(SPR_CHAT).height});
-				height += WidgetDimensions::scaled.framerect.Vertical();
-				this->line_height = std::max(height, (uint)GetCharacterHeight(FontSize::Normal)) + padding.height;
-
-				resize.width = 1;
-				fill.height = resize.height = this->line_height;
-				size.height = std::max(size.height, 5 * this->line_height);
-				break;
-			}
-		}
-	}
-
-	void OnResize() override
-	{
-		this->vscroll->SetCapacityFromWidget(this, WID_CL_MATRIX);
 	}
 
 	std::string GetWidgetString(WidgetID widget, StringID stringid) const override
@@ -1880,59 +2136,13 @@ public:
 		}
 	}
 
-	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
+	void OnClick(Point pt, WidgetID widget, int click_count) override
 	{
-		switch (widget) {
-			case WID_CL_SERVER_NAME_EDIT:
-				if (!_network_server) break;
-
-				this->query_widget = WID_CL_SERVER_NAME_EDIT;
-				ShowQueryString(_settings_client.network.server_name, STR_NETWORK_CLIENT_LIST_SERVER_NAME_QUERY_CAPTION, NETWORK_NAME_LENGTH, this, CS_ALPHANUMERAL, QueryStringFlag::LengthIsInChars);
-				break;
-
-			case WID_CL_CLIENT_NAME_EDIT: {
-				const NetworkClientInfo *own_ci = NetworkClientInfo::GetByClientID(_network_own_client_id);
-				this->query_widget = WID_CL_CLIENT_NAME_EDIT;
-				ShowQueryString(own_ci != nullptr ? own_ci->client_name : _settings_client.network.client_name, STR_NETWORK_CLIENT_LIST_PLAYER_NAME_QUERY_CAPTION, NETWORK_CLIENT_NAME_LENGTH, this, CS_ALPHANUMERAL, QueryStringFlag::LengthIsInChars);
-				break;
-			}
-			case WID_CL_SERVER_VISIBILITY:
-				if (!_network_server) break;
-
-				ShowDropDownList(this, BuildVisibilityDropDownList(), to_underlying(_settings_client.network.server_game_type), WID_CL_SERVER_VISIBILITY);
-				break;
-
-			case WID_CL_MATRIX: {
-				auto it = this->vscroll->GetScrolledItemFromWidget(this->buttons, pt.y, this, WID_CL_MATRIX);
-				if (it == std::end(this->buttons)) break;
-
-				Rect r = this->GetWidget<NWidgetBase>(WID_CL_MATRIX)->GetCurrentRect().Shrink(WidgetDimensions::scaled.framerect);
-				ButtonCommon *button = (*it)->GetButton(r, pt);
-				if (button == nullptr) break;
-
-				button->OnClick(this, pt);
-				break;
-			}
+		if (widget != WID_CL_OPEN_FRIENDS_WINDOW) {
+			this->NetworkClientListWindowCommon::OnClick(pt, widget, click_count);
+			return;
 		}
-	}
-
-	bool OnTooltip([[maybe_unused]] Point pt, WidgetID widget, TooltipCloseCondition close_cond) override
-	{
-		switch (widget) {
-			case WID_CL_MATRIX: {
-				auto it = this->vscroll->GetScrolledItemFromWidget(this->buttons, pt.y, this, WID_CL_MATRIX);
-				if (it == std::end(this->buttons)) break;
-
-				Rect r = this->GetWidget<NWidgetBase>(WID_CL_MATRIX)->GetCurrentRect().Shrink(WidgetDimensions::scaled.framerect);
-				auto tooltip = (*it)->GetTooltip(r, pt);
-				if (!tooltip.has_value()) break;
-
-				GuiShowTooltips(this, std::move(*tooltip), close_cond);
-				return true;
-			};
-		}
-
-		return false;
+		AllocateWindowDescFront<FriendListWindow>(_friend_list_desc, 1);
 	}
 
 	void OnDropdownClose(Point pt, WidgetID widget, int index, int click_result, bool instant_close) override
@@ -2029,44 +2239,6 @@ public:
 				SetSettingValue(GetSettingFromName("network.client_name")->AsStringSetting(), *str);
 				this->InvalidateData();
 				break;
-			}
-		}
-	}
-
-	void DrawWidget(const Rect &r, WidgetID widget) const override
-	{
-		switch (widget) {
-			case WID_CL_MATRIX: {
-				Rect ir = r.WithHeight(this->line_height).Shrink(WidgetDimensions::scaled.framerect, RectPadding::zero);
-
-				if (this->hover_index >= 0) {
-					Rect br = r.WithHeight(this->line_height).Translate(0, this->hover_index * this->line_height);
-					GfxFillRect(br.Shrink(WidgetDimensions::scaled.bevel), GREY_SCALE(9));
-				}
-
-				auto [first, last] = this->vscroll->GetVisibleRangeIterators(this->buttons);
-				for (auto it = first; it != last; ++it) {
-					(*it)->Draw(ir);
-					ir = ir.Translate(0, this->line_height);
-				}
-
-				break;
-			}
-		}
-	}
-
-	void OnMouseOver([[maybe_unused]] Point pt, WidgetID widget) override
-	{
-		if (widget != WID_CL_MATRIX) {
-			if (this->hover_index != -1) {
-				this->hover_index = -1;
-				this->SetWidgetDirty(WID_CL_MATRIX);
-			}
-		} else {
-			int index = this->GetRowFromWidget(pt.y, widget, 0, -1);
-			if (index != this->hover_index) {
-				this->hover_index = index;
-				this->SetWidgetDirty(WID_CL_MATRIX);
 			}
 		}
 	}

@@ -16,6 +16,7 @@
 #include "town_type.h"
 #include "transport_type.h"
 #include "network/network_type.h"
+#include "network/network_base.h"
 #include "company_type.h"
 #include "cargotype.h"
 #include "currency_type.h"
@@ -446,6 +447,7 @@ struct NetworkSettings {
 	std::string last_joined; ///< Last joined server
 	UseRelayService use_relay_service; ///< Use relay service?
 	ParticipateSurvey participate_survey; ///< Participate in the automated survey
+	Friends friends; ///< Public keys of clients that user has marked as friends.
 
 	bool AdminAuthenticationConfigured() const { return !this->admin_password.empty() || !this->admin_authorized_keys.empty(); }
 };

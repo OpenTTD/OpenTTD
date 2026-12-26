@@ -1181,6 +1181,7 @@ NetworkRecvStatus ClientNetworkGameSocketHandler::ReceiveServerMove(Packet &p)
 
 	if (client_id == _network_own_client_id) {
 		SetLocalCompany(company_id);
+		InvalidateWindowData(WindowClass::NetworkClientList, 1);
 	}
 
 	return NetworkRecvStatus::Okay;
