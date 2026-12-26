@@ -56,6 +56,7 @@
 #include "station_base.h"
 #include "aircraft.h"
 #include "aircraft_cmd.h"
+#include "toolbar_gui.h"
 
 #include "table/strings.h"
 #include "table/settings.h"
@@ -148,6 +149,14 @@ static std::pair<StringParameter, StringParameter> ServiceIntervalSettingsValueT
 static void v_PositionMainToolbar(int32_t)
 {
 	if (_game_mode != GameMode::Menu) PositionMainToolbar(nullptr);
+}
+
+/** Reallocate the main toolbar. Cousing its full reinitialization. */
+static void ReallocateToolbar(int32_t)
+{
+	if (_game_mode == GameMode::Menu) return;
+	CloseWindowByClass(WindowClass::MainToolbar);
+	AllocateToolbar();
 }
 
 /** Reposition the statusbar as the setting changed. */
