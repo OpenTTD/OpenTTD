@@ -44,28 +44,32 @@ extern void CocoaDialog(std::string_view title, std::string_view message, std::s
  * @param title Window title.
  * @param message Message text.
  * @param buttonLabel Button text.
+ * @param dedicated Whether we are a dedicated server.
  */
-void ShowMacDialog(std::string_view title, std::string_view message, std::string_view buttonLabel)
+void ShowMacDialog(std::string_view title, std::string_view message, std::string_view buttonLabel, [[maybe_unused]] bool dedicated)
 {
 #ifdef WITH_COCOA
-	CocoaDialog(title, message, buttonLabel);
-#else
-	fmt::print(stderr, "{}: {}\n", title, message);
+	if (!dedicated) {
+		CocoaDialog(title, message, buttonLabel);
+		return;
+	}
 #endif
+	fmt::print(stderr, "{}: {}\n", title, message);
 }
 
 /**
  * Show an error message.
  * @param buf Text with error message.
  * @param system Whether message text originates from OS.
+ * @param dedicated Whether we are a dedicated server or not.
  */
-void ShowOSErrorBox(std::string_view buf, bool system)
+void ShowOSErrorBox(std::string_view buf, bool system, bool dedicated)
 {
 	/* Display the error in the best way possible. */
 	if (system) {
-		ShowMacDialog("OpenTTD has encountered an error", buf, "Quit");
+		ShowMacDialog("OpenTTD has encountered an error", buf, "Quit", dedicated);
 	} else {
-		ShowMacDialog(buf, "See the readme for more info.", "Quit");
+		ShowMacDialog(buf, "See the readme for more info.", "Quit", dedicated);
 	}
 }
 
