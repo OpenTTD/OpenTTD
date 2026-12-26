@@ -802,7 +802,7 @@ private:
 	}
 
 	/** Sort by cargo production. @copydoc GUIList::SorterWithFilter */
-	static bool TownProductionSorter(const Town * const &a, const Town * const &b, const bool &filter)
+	static bool TownProductionSorter(const Town * const &a, const Town * const &b, [[maybe_unused]] const bool &filter)
 	{
 		constexpr auto sum_production = [](int v, const Town::SuppliedCargo &s) -> int {
 			return v + s.history[LAST_MONTH].production;
@@ -811,12 +811,11 @@ private:
 		int a_production = std::accumulate(a->supplied.begin(), a->supplied.end(), 0, sum_production);
 		int b_production = std::accumulate(b->supplied.begin(), b->supplied.end(), 0, sum_production);
 
-		if (a_production == b_production) TownDirectoryWindow::TownNameSorter(b, a, filter);
 		return a_production < b_production;
 	}
 
 	/** Sort by cargo transported. @copydoc GUIList::SorterWithFilter */
-	static bool TownTransportedSorter(const Town * const &a, const Town * const &b, const bool &filter)
+	static bool TownTransportedSorter(const Town * const &a, const Town * const &b, [[maybe_unused]] const bool &filter)
 	{
 		constexpr auto percent_transported = [](int v, const Town::SuppliedCargo &s) -> int {
 			if (s.history[LAST_MONTH].production == 0) return v;
@@ -826,7 +825,6 @@ private:
 		int a_transported = a->supplied.empty() ? 0 : std::accumulate(a->supplied.begin(), a->supplied.end(), 0, percent_transported) / static_cast<int>(a->supplied.size());
 		int b_transported = b->supplied.empty() ? 0 : std::accumulate(b->supplied.begin(), b->supplied.end(), 0, percent_transported) / static_cast<int>(b->supplied.size());
 
-		if (a_transported == b_transported) TownDirectoryWindow::TownNameSorter(b, a, filter);
 		return a_transported < b_transported;
 	}
 
