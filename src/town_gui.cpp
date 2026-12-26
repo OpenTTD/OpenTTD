@@ -811,7 +811,7 @@ private:
 		int a_production = std::accumulate(a->supplied.begin(), a->supplied.end(), 0, sum_production);
 		int b_production = std::accumulate(b->supplied.begin(), b->supplied.end(), 0, sum_production);
 
-		if (a_production == b_production) TownDirectoryWindow::TownNameSorter(b, a, filter);
+		if (a_production == b_production) return TownDirectoryWindow::TownNameSorter(a, b, filter);
 		return a_production < b_production;
 	}
 
@@ -826,7 +826,7 @@ private:
 		int a_transported = a->supplied.empty() ? 0 : std::accumulate(a->supplied.begin(), a->supplied.end(), 0, percent_transported) / static_cast<int>(a->supplied.size());
 		int b_transported = b->supplied.empty() ? 0 : std::accumulate(b->supplied.begin(), b->supplied.end(), 0, percent_transported) / static_cast<int>(b->supplied.size());
 
-		if (a_transported == b_transported) TownDirectoryWindow::TownNameSorter(b, a, filter);
+		if (a_transported == b_transported) return TownDirectoryWindow::TownNameSorter(a, b, filter);
 		return a_transported < b_transported;
 	}
 
