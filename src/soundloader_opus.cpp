@@ -67,7 +67,7 @@ public:
 			data.resize(datapos + DECODE_BUFFER_BYTES);
 
 			int link_index;
-			int read = op_read(of.get(), reinterpret_cast<opus_int16 *>(&data[datapos]), DECODE_BUFFER_BYTES, &link_index);
+			int read = op_read(of.get(), reinterpret_cast<opus_int16 *>(&data[datapos]), DECODE_BUFFER_SAMPLES, &link_index);
 			if (read == 0) break;
 
 			if (read < 0) {
@@ -84,6 +84,7 @@ public:
 			}
 
 			datapos += read * sizeof(opus_int16);
+			assert(datapos <= data.size()); // Buffer should never overrun, and it's already too late if it does.
 		}
 
 		/* OpusFile always decodes at 48kHz. */
