@@ -731,6 +731,23 @@ STR_PERFORMANCE_DETAIL_TOTAL_TOOLTIP                            :{BLACK}Totale p
 
 # Music window
 STR_MUSIC_JAZZ_JUKEBOX_CAPTION                                  :{WHITE}Jazz-jukeboks
+STR_MUSIC_PLAYLIST_ALL                                          :{BLACK}Alle
+STR_MUSIC_PLAYLIST_OLD_STYLE                                    :{BLACK}Gamle slagere
+STR_MUSIC_PLAYLIST_NEW_STYLE                                    :{BLACK}Nye godbiter
+STR_MUSIC_PLAYLIST_EZY_STREET                                   :{BLACK}Ezy Street
+STR_MUSIC_PLAYLIST_CUSTOM_1                                     :{BLACK}Egendefinert 1
+STR_MUSIC_PLAYLIST_CUSTOM_2                                     :{BLACK}Egendefinert 2
+STR_MUSIC_MUSIC_VOLUME                                          :{BLACK}Musikkvolum
+STR_MUSIC_EFFECTS_VOLUME                                        :{BLACK}Lydeffektvolum
+STR_MUSIC_TRACK_NONE                                            :{DKGREEN}--
+STR_MUSIC_TRACK_DIGIT                                           :{DKGREEN}{ZEROFILL_NUM}
+STR_MUSIC_TITLE_NONE                                            :{DKGREEN}------
+STR_MUSIC_TITLE_NOMUSIC                                         :{DKGREEN}Ingen musikk tilgjengelig
+STR_MUSIC_TITLE_NAME                                            :{DKGREEN}«{STRING}»
+STR_MUSIC_TRACK                                                 :{BLACK}Spor
+STR_MUSIC_XTITLE                                                :{BLACK}Tittel
+STR_MUSIC_SHUFFLE                                               :{BLACK}Tilfeldig
+STR_MUSIC_PROGRAM                                               :{BLACK}Program
 STR_MUSIC_TOOLTIP_SKIP_TO_PREVIOUS_TRACK                        :{BLACK}Spill forrige spor
 STR_MUSIC_TOOLTIP_SKIP_TO_NEXT_TRACK_IN_SELECTION               :{BLACK}Spill neste spor
 STR_MUSIC_TOOLTIP_STOP_PLAYING_MUSIC                            :{BLACK}Stopp musikken
@@ -747,6 +764,10 @@ STR_MUSIC_TOOLTIP_SHOW_MUSIC_TRACK_SELECTION                    :{BLACK}Vis musi
 
 # Playlist window
 STR_PLAYLIST_MUSIC_SELECTION_SETNAME                            :{WHITE}Musikkprogram - '{STRING}'
+STR_PLAYLIST_TRACK_NAME                                         :{LTBLUE}{ZEROFILL_NUM} "{STRING}"
+STR_PLAYLIST_TRACK_INDEX                                        :{BLACK}Sporliste
+STR_PLAYLIST_PROGRAM                                            :{BLACK}Program - '{STRING}'
+STR_PLAYLIST_CLEAR                                              :{BLACK}Tøm
 STR_PLAYLIST_CHANGE_SET                                         :{BLACK}Endre sett
 STR_PLAYLIST_TOOLTIP_CLEAR_CURRENT_PROGRAM_CUSTOM1              :{BLACK}Slett gjeldende program (gjelder bare Egendefinert 1 og 2)
 STR_PLAYLIST_TOOLTIP_CHANGE_SET                                 :{BLACK} Bytt musikk til et annet installert sett
@@ -1727,8 +1748,8 @@ STR_CONFIG_SETTING_LIVERIES_NONE                                :Ingen
 STR_CONFIG_SETTING_LIVERIES_OWN                                 :Eget selskap
 STR_CONFIG_SETTING_LIVERIES_ALL                                 :Alle selskaper
 
-STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Foretrekk lagsamtale med <ENTER>: {STRING}
-STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Bytte bindingen av selskapet interne og offentlige kommunikasjon til <ENTER>, henholdsvis <Ctrl+ENTER>
+STR_CONFIG_SETTING_PREFER_TEAMCHAT                              :Åpne lagsamtale uten modifikasjonstaster hvis tilgjengelig: {STRING}
+STR_CONFIG_SETTING_PREFER_TEAMCHAT_HELPTEXT                     :Bytte mellom hvorvidt 'Samtale'-tasten åpner fellessamtalen eller selskapssamtalen gitt at den er tilgjengelig (når flere enn én spillere kontrollerer et selskap og tilskuermodus ikke er aktiv)
 
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER                       :Rullehjulets hastighet på kartet: {STRING}
 STR_CONFIG_SETTING_SCROLLWHEEL_MULTIPLIER_HELPTEXT              :Kontroller følsomheten til panorering med musehjulet
