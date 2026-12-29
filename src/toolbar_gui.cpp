@@ -1359,8 +1359,8 @@ static MenuClickedProc * const _menu_clicked_procs[] = {
 	MenuClickShowRoad,    // 16
 	MenuClickShowShips,   // 17
 	MenuClickShowAir,     // 18
-	MenuClickMap,         // 19
-	nullptr,                 // 20
+	nullptr, // 19
+	nullptr, // 20
 	MenuClickBuildRail,   // 21
 	MenuClickBuildRoad,   // 22
 	MenuClickBuildTram,   // 23
