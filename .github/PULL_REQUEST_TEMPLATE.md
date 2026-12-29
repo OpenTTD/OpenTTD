@@ -33,6 +33,13 @@ Describe here shortly
     * How does it improve/solve the situation described under 'motivation'.
 -->
 
+### Use of AI
+
+<!--
+Describe your use of AI in writing this code.
+
+See https://github.com/OpenTTD/OpenTTD/blob/master/CONTRIBUTING.md#use-of-ai for our policy.
+-->
 
 ## Limitations
 
