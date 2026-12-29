@@ -351,7 +351,7 @@ STR_TOOLTIP_CLOSE_WINDOW                                        :{BLACK}Zavrieť
 STR_TOOLTIP_WINDOW_TITLE_DRAG_THIS                              :{BLACK}Nadpis okna - potiahni pre posun okna
 STR_TOOLTIP_SHADE                                               :{BLACK}Zabaliť okno - zobraziť len názov okna
 STR_TOOLTIP_DEBUG                                               :{BLACK}Zobraziť NewGRF debugové informácie
-STR_TOOLTIP_DEFSIZE                                             :{BLACK}Zmeniť veľkosť okna na predvolenú veľkosť. Ctrl+klik uloží aktuálnu veľkosť ako predvolenú
+STR_TOOLTIP_DEFSIZE                                             :{BLACK}Zmeniť veľkosť okna na predvolenú. Ctrl+klik uloží aktuálnu veľkosť ako predvolenú. Ctrl+dvojklik obnoví pôvodné predvolené nastavenie.
 STR_TOOLTIP_STICKY                                              :{BLACK}Zamknúť toto okno, nebude sa dať zatvoriť klávesou "Zavri všetky okná". Ctrl+klik uloží stav ako predvolený
 STR_TOOLTIP_RESIZE                                              :{BLACK}Uchop a ťahaj pre zmenu veľkosti okna
 STR_TOOLTIP_TOGGLE_LARGE_SMALL_WINDOW                           :{BLACK}Prepnúť veľkosť okna
@@ -708,8 +708,8 @@ STR_GRAPH_CARGO_PAYMENT_RATES_SECONDS                           :{TINY_FONT}{BLA
 STR_GRAPH_CARGO_PAYMENT_RATES_TITLE                             :{TINY_FONT}{BLACK}Platba za prepravu 10 jednotiek (alebo 10 000 litrov) nákladu cez 20 políčok
 STR_GRAPH_CARGO_ENABLE_ALL                                      :{TINY_FONT}{BLACK}Všetky
 STR_GRAPH_CARGO_DISABLE_ALL                                     :{TINY_FONT}{BLACK}Žiadne
-STR_GRAPH_CARGO_TOOLTIP_ENABLE_ALL                              :{BLACK}Zobraziť všetky tovary v grafickom prehľade cien
-STR_GRAPH_CARGO_TOOLTIP_DISABLE_ALL                             :{BLACK}Nezobraziť žiadne tovary v grafickom prehľade cien
+STR_GRAPH_CARGO_TOOLTIP_ENABLE_ALL                              :{BLACK}Zobraziť na grafe všetky tovary
+STR_GRAPH_CARGO_TOOLTIP_DISABLE_ALL                             :{BLACK}Nezobraziť na grafe žiadne tovary
 STR_GRAPH_CARGO_PAYMENT_TOGGLE_CARGO                            :{BLACK}Graf pre tento typ nákladu zap./vyp.
 STR_GRAPH_CARGO_PAYMENT_CARGO                                   :{TINY_FONT}{BLACK}{STRING}
 
@@ -745,7 +745,7 @@ STR_GRAPH_PERFORMANCE_DETAIL_TOOLTIP                            :{BLACK}Ukázať
 
 # Graph key window
 STR_GRAPH_KEY_CAPTION                                           :{WHITE}Výber položiek na grafe
-STR_GRAPH_KEY_COMPANY_SELECTION_TOOLTIP                         :{BLACK}Kliknúť pre zobrazenie tejto spoločnosti na grafe
+STR_GRAPH_KEY_COMPANY_SELECTION_TOOLTIP                         :{BLACK}Kliknúť pre zobrazenie grafu tejto spoločnosti
 
 # Company league window
 STR_COMPANY_LEAGUE_TABLE_CAPTION                                :{WHITE}Hodnotenie spoločností
@@ -918,8 +918,8 @@ STR_SMALLMAP_INDUSTRY                                           :{TINY_FONT}{STR
 STR_SMALLMAP_LINKSTATS                                          :{TINY_FONT}{STRING}
 STR_SMALLMAP_COMPANY                                            :{TINY_FONT}{COMPANY}
 STR_SMALLMAP_TOWN                                               :{TINY_FONT}{WHITE}{TOWN}
-STR_SMALLMAP_DISABLE_ALL                                        :{BLACK}Skryť všetko
-STR_SMALLMAP_ENABLE_ALL                                         :{BLACK}Zobraziť všetko
+STR_SMALLMAP_DISABLE_ALL                                        :{BLACK}Žiadne
+STR_SMALLMAP_ENABLE_ALL                                         :{BLACK}Všetko
 STR_SMALLMAP_SHOW_HEIGHT                                        :{BLACK}Ukázať výšku
 STR_SMALLMAP_SHOW_INDUSTRY_NAMES                                :{BLACK}Zobraziť názvy priemyslu
 STR_SMALLMAP_TOOLTIP_DISABLE_ALL_INDUSTRIES                     :{BLACK}Nezobraziť žiadny priemysel na mape
@@ -1029,7 +1029,7 @@ STR_NEWS_VEHICLE_UNPROFITABLE_PERIOD                            :{WHITE}{VEHICLE
 STR_NEWS_AIRCRAFT_DEST_TOO_FAR                                  :{WHITE}{VEHICLE} sa nemôže dostať do ďalšej stanice, pretože tá je príliš ďaleko
 
 STR_NEWS_ORDER_REFIT_FAILED                                     :{WHITE}Príkaz zmeňiť tovar po zlyhaní zastavil {VEHICLE}
-STR_NEWS_VEHICLE_AUTORENEW_FAILED                               :{WHITE}Autoobnovenie zlyhalo u {VEHICLE}{}{STRING}
+STR_NEWS_VEHICLE_AUTORENEW_FAILED                               :Automatické obnovenie zlyhalo u {VEHICLE}{}{STRING}
 
 STR_NEWS_NEW_VEHICLE_NOW_AVAILABLE                              :{BIG_FONT}{BLACK}Nov{G "ý" "á" "é"} {STRING} dostupn{G 0 "ý" "á" "é"}!
 STR_NEWS_NEW_VEHICLE_TYPE                                       :{BIG_FONT}{BLACK}{ENGINE}
@@ -1041,7 +1041,7 @@ STR_NEWS_STATION_NO_LONGER_ACCEPTS_CARGO_LIST                   :{WHITE}{STATION
 STR_NEWS_STATION_NOW_ACCEPTS_CARGO_LIST                         :{WHITE}{STATION} teraz prijíma: {CARGO_LIST}
 
 STR_NEWS_OFFER_OF_SUBSIDY_EXPIRED                               :{BIG_FONT}{BLACK}Ponuka dotácie skončila:{}{}Preprava {STRING.g} z {STRING} do {STRING} už nebude dotovaná
-STR_NEWS_SUBSIDY_WITHDRAWN_SERVICE                              :{BIG_FONT}{BLACK}Dotácie stiahnuté:{}{}Preprava {STRING.g} z {STRING} do {STRING} už nie je dotovaná
+STR_NEWS_SUBSIDY_WITHDRAWN_SERVICE                              :{BIG_FONT}{BLACK}Dotácie stiahnuté:{}{}Preprava {STRING.g} z {STRING} do {STRING} už nebude dotovaná
 STR_NEWS_SERVICE_SUBSIDY_OFFERED                                :{BIG_FONT}{BLACK}Ponuka dotácie:{}{}Prvá preprava {STRING.g} z {STRING} do {STRING} bude dotovaná miestnou správou počas {UNITS_YEARS_OR_MINUTES}!
 ###length 4
 STR_NEWS_SERVICE_SUBSIDY_AWARDED_HALF                           :{BIG_FONT}{BLACK}Dotácia udelená spoločnosti {STRING}!{}{}{STRING} z {STRING} do {STRING} bude o 50% výnosnejšia počas nasledujúcich {UNITS_YEARS_OR_MINUTES}!
@@ -1153,7 +1153,7 @@ STR_GAME_OPTIONS_LANGUAGE_TOOLTIP                               :Výber jazyka r
 STR_GAME_OPTIONS_LANGUAGE_PERCENTAGE                            :{STRING} ({NUM}% hotovo)
 
 STR_GAME_OPTIONS_FULLSCREEN                                     :Celá obrazovka
-STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Zaškrtnite, ak chcete hrať OpenTTD na celej obrazovke
+STR_GAME_OPTIONS_FULLSCREEN_TOOLTIP                             :Aktivujte, ak chcete hrať OpenTTD v režime celej obrazovky
 
 STR_GAME_OPTIONS_RESOLUTION                                     :Rozlíšenie obrazovky
 STR_GAME_OPTIONS_RESOLUTION_TOOLTIP                             :Výber rozlíšenia obrazovky
@@ -1206,7 +1206,7 @@ STR_GAME_OPTIONS_BASE_GRF_TOOLTIP                               :Výber sady gra
 STR_GAME_OPTIONS_BASE_GRF_DESCRIPTION_TOOLTIP                   :Dodatočné informácie o základnej sade grafiky
 
 STR_GAME_OPTIONS_BASE_SFX                                       :Základná sada zvukov
-STR_GAME_OPTIONS_BASE_SFX_TOOLTIP                               :Výber sady zvukov, ktorá má byť použitá (nie je možné zmeniť v hre, iba z hlavného menu)
+STR_GAME_OPTIONS_BASE_SFX_TOOLTIP                               :Vyberte základnú sadu zvukov, ktoré chcete použiť
 STR_GAME_OPTIONS_BASE_SFX_DESCRIPTION_TOOLTIP                   :Dodatočné informácie o základnej sade zvukov
 
 STR_GAME_OPTIONS_BASE_MUSIC                                     :Základná sada hudby
@@ -1232,8 +1232,8 @@ STR_GAME_OPTIONS_SOCIAL_PLUGIN_STATE_INVALID_SIGNATURE          :{RED}Neplatný 
 
 STR_BASESET_STATUS                                              :{STRING} {RED}({NUM} chýbajúc{P i e ch}/poškoden{P ý é ých} súbor{P "" y ov})
 
-STR_ERROR_RESOLUTION_LIST_FAILED                                :{WHITE}Nepodarilo sa načítať zoznam podporovaných rozlíšení
-STR_ERROR_FULLSCREEN_FAILED                                     :{WHITE}Zobrazovanie na celú obrazovku zlyhalo
+STR_ERROR_RESOLUTION_LIST_FAILED                                :Nepodarilo sa načítať zoznam podporovaných rozlíšení
+STR_ERROR_FULLSCREEN_FAILED                                     :Zobrazenie v režime celej obrazovky zlyhalo
 
 # Custom currency window
 
@@ -1279,11 +1279,11 @@ STR_VARIETY_HIGH                                                :Vysoká
 STR_VARIETY_VERY_HIGH                                           :Veľmi vysoká
 
 ###length 5
-STR_AI_SPEED_VERY_SLOW                                          :Veľmi pomalé
-STR_AI_SPEED_SLOW                                               :Pomalé
-STR_AI_SPEED_MEDIUM                                             :Stredné
-STR_AI_SPEED_FAST                                               :Rýchle
-STR_AI_SPEED_VERY_FAST                                          :Veľmi rýchle
+STR_AI_SPEED_VERY_SLOW                                          :Veľmi pomalá
+STR_AI_SPEED_SLOW                                               :Pomalá
+STR_AI_SPEED_MEDIUM                                             :Stredná
+STR_AI_SPEED_FAST                                               :Rýchla
+STR_AI_SPEED_VERY_FAST                                          :Veľmi rýchla
 
 ###length 6
 STR_SEA_LEVEL_VERY_LOW                                          :Veľmi nízka
@@ -1339,7 +1339,7 @@ STR_CONFIG_SETTING_EXPAND_ALL                                   :Rozbaliť všet
 STR_CONFIG_SETTING_COLLAPSE_ALL                                 :Zabaliť všetko
 STR_CONFIG_SETTING_RESET_ALL                                    :Resetovať všetky hodnoty
 STR_CONFIG_SETTING_NO_EXPLANATION_AVAILABLE_HELPTEXT            :(nie je dostupné vysvetlenie)
-STR_CONFIG_SETTING_VALUE                                        :{PUSH_COLOUR}{ORANGE}{STRING}{POP_COLOUR}
+STR_CONFIG_SETTING_VALUE                                        :{ORANGE}{STRING}
 STR_CONFIG_SETTING_DEFAULT_VALUE                                :{LTBLUE}Predvolená hodnota: {ORANGE}{STRING}
 STR_CONFIG_SETTING_TYPE                                         :{LTBLUE}Nastavenie typu: {ORANGE}{STRING}
 STR_CONFIG_SETTING_TYPE_CLIENT                                  :Nastavenie klienta (neukladané v uložených hrách; ovplyvní všetky hry)
@@ -1417,7 +1417,7 @@ STR_CONFIG_SETTING_RUNNING_COSTS_HIGH                           :Vysoké
 STR_CONFIG_SETTING_CONSTRUCTION_SPEED                           :Rýchlosť výstavby: {STRING}
 STR_CONFIG_SETTING_CONSTRUCTION_SPEED_HELPTEXT                  :Obmezdenie počtu stavebných akcí pre počítačových hráčov
 
-STR_CONFIG_SETTING_VEHICLE_BREAKDOWNS                           :Poruchy vozidla: {STRING}
+STR_CONFIG_SETTING_VEHICLE_BREAKDOWNS                           :Poruchy vozidiel: {STRING}
 STR_CONFIG_SETTING_VEHICLE_BREAKDOWNS_HELPTEXT                  :Zvoľte ako často budú mať zle udržiavané vozidlá poruchy
 
 STR_CONFIG_SETTING_SUBSIDY_MULTIPLIER                           :Násobiteľ dotácii: {STRING}
@@ -1432,8 +1432,8 @@ STR_CONFIG_SETTING_SUBSIDY_DURATION_VALUE                       :{UNITS_YEARS_OR
 ###setting-zero-is-special
 STR_CONFIG_SETTING_SUBSIDY_DURATION_DISABLED                    :Žiadne ponúknuté dotácie
 
-STR_CONFIG_SETTING_CONSTRUCTION_COSTS                           :Cena stavby: {STRING}
-STR_CONFIG_SETTING_CONSTRUCTION_COSTS_HELPTEXT                  :Zvoľte úroveň cien výstavby a nákupov
+STR_CONFIG_SETTING_CONSTRUCTION_COSTS                           :Náklady na výstavbu: {STRING}
+STR_CONFIG_SETTING_CONSTRUCTION_COSTS_HELPTEXT                  :Nastaviť úroveň nákladov na výstavbu a nakupovanie
 ###length 3
 STR_CONFIG_SETTING_CONSTRUCTION_COSTS_LOW                       :Nízke
 STR_CONFIG_SETTING_CONSTRUCTION_COSTS_MEDIUM                    :Stredné
@@ -1461,7 +1461,7 @@ STR_CONFIG_SETTING_MAP_HEIGHT_LIMIT_HELPTEXT                    :Zvoľte maximá
 STR_CONFIG_SETTING_MAP_HEIGHT_LIMIT_VALUE                       :{NUM}
 ###setting-zero-is-special
 STR_CONFIG_SETTING_MAP_HEIGHT_LIMIT_AUTO                        :(automatický)
-STR_CONFIG_SETTING_TOO_HIGH_MOUNTAIN                            :{WHITE}Nemôžete nastaviť výškový limit mapy na túto hodnotu. Najmenej jeden vrch na mape je vyšší
+STR_CONFIG_SETTING_TOO_HIGH_MOUNTAIN                            :Nemôžete nastaviť výškový limit mapy na túto hodnotu. Najmenej jeden vrch na mape je vyšší
 
 STR_CONFIG_SETTING_AUTOSLOPE                                    :Povoliť úpravy terénu pod budovami, koľajami, atď.: {STRING}
 STR_CONFIG_SETTING_AUTOSLOPE_HELPTEXT                           :Umožňuje úpravy terénu pod budovami a traťami bez potreby ich odstránenia
@@ -1516,7 +1516,7 @@ STR_CONFIG_SETTING_MAX_TUNNEL_LENGTH_HELPTEXT                   :Maximálna dĺ�
 STR_CONFIG_SETTING_RAW_INDUSTRY_CONSTRUCTION_METHOD             :Spôsob výstavby priemyslu produkujúceho suroviny: {STRING}
 STR_CONFIG_SETTING_RAW_INDUSTRY_CONSTRUCTION_METHOD_HELPTEXT    :Spôsob financovania prvovýrobného priemyslu (ťažba). „Žiadny“ znamená, že financovanie nie je možné vôbec; „Vyhľadávanie“ znamená, že financovanie je možné, avšak výstavba prebehne na náhodnom mieste na mape a môže aj zlyhať; „Ako ostatný priemysel“ znamená, že prvovýrobný priemysel môže byť vybudovaný na ľubovoľnom mieste rovnako ako spracovateľský priemysel.
 ###length 3
-STR_CONFIG_SETTING_RAW_INDUSTRY_CONSTRUCTION_METHOD_NONE        :žiadny
+STR_CONFIG_SETTING_RAW_INDUSTRY_CONSTRUCTION_METHOD_NONE        :Žiadny
 STR_CONFIG_SETTING_RAW_INDUSTRY_CONSTRUCTION_METHOD_NORMAL      :Ako ostatný priemysel
 STR_CONFIG_SETTING_RAW_INDUSTRY_CONSTRUCTION_METHOD_PROSPECTING :Vyhľadávanie
 
@@ -1530,7 +1530,7 @@ STR_CONFIG_SETTING_SIGNALSIDE                                   :Zobrazovať ná
 STR_CONFIG_SETTING_SIGNALSIDE_HELPTEXT                          :Zvoľte stranu trate na ktorej sa budú umiestňovať návestidlá
 ###length 3
 STR_CONFIG_SETTING_SIGNALSIDE_LEFT                              :Vľavo
-STR_CONFIG_SETTING_SIGNALSIDE_DRIVING_SIDE                      :Na strane kde sa jazdí
+STR_CONFIG_SETTING_SIGNALSIDE_DRIVING_SIDE                      :Na strane, na ktorej sa jazdí
 STR_CONFIG_SETTING_SIGNALSIDE_RIGHT                             :Vpravo
 
 ###length 2
@@ -1589,7 +1589,7 @@ STR_CONFIG_SETTING_PLANE_CRASHES                                :Počet havári�
 STR_CONFIG_SETTING_PLANE_CRASHES_HELPTEXT                       :Nastav pravdepodobnosť pádu lietadiel
 ###length 3
 STR_CONFIG_SETTING_PLANE_CRASHES_NONE                           :Žiadne
-STR_CONFIG_SETTING_PLANE_CRASHES_REDUCED                        :Obmedzené
+STR_CONFIG_SETTING_PLANE_CRASHES_REDUCED                        :Obmedzený
 STR_CONFIG_SETTING_PLANE_CRASHES_NORMAL                         :Normálny
 
 STR_CONFIG_SETTING_CROSSING_WITH_COMPETITOR                     :Povoliť výstavbu križovatiek na cestách či koľajniciach vlastnených protihráčom: {STRING}
@@ -1634,8 +1634,8 @@ STR_CONFIG_SETTING_WARN_OLD_VEHICLE_HELPTEXT                    :Ak je zapnuté,
 STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES                        :Nikdy neprestať s výrobou starých vozidiel: {STRING}
 STR_CONFIG_SETTING_NEVER_EXPIRE_VEHICLES_HELPTEXT               :Ak je zapnuté, všetky vozidlá zostanú k dispozícii navždy.
 
-STR_CONFIG_SETTING_TIMEKEEPING_UNITS                            :Časovač: {STRING}
-STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Zvoliť jednotky pre časovač. Toto nie je možné neskôr zmeniť.{}{}Kalendárový základ je klasický OpenTTD mód, kde rok má 12 mesiacov, a každý mesiac 28-31 dní.{}{}V hodinovom móde, produkcia tovaru a financie sú založené na minútových krokoch, čo je zhruba tak dlho, ako trvá 30 dní v kalendárovom móde. Zoskupené sú po 12 minútových obdobiach, čo je ekvivalent jedného roka v kalendárovom móde.{}{}V oboch módoch je klasický kalendár, ktorý je použitý na predstavenie nových vozidiel, domov, a inej infraštruktúry
+STR_CONFIG_SETTING_TIMEKEEPING_UNITS                            :Meranie času: {STRING}
+STR_CONFIG_SETTING_TIMEKEEPING_UNITS_HELPTEXT                   :Zvoľte spôsob merania času v hre. Toto nastavenie už neskôr nebude možné zmeniť.{}{}Režim založený na kalendári predstavuje klasický OpenTTD mód, kde rok pozostáva z 12 mesiacov a každý mesiac má 28 až 31 dní.{}{}V režime založenom na reálnom čase (tzv. „wallclock“) sa produkcia nákladu a finančné záležitosti riadia minútovými intervalmi – jedna minúta približne zodpovedá 30-dňovému mesiacu v kalendárnom režime. Tieto intervaly sú zoskupené do 12-minútových úsekov, ktoré zodpovedajú jednému roku v kalendárnom režime.{}{}V oboch režimoch je vždy prítomný klasický kalendár, ktorý slúži na určovanie dátumov sprístupnenia vozidiel, budov a ďalšej infraštruktúry.
 ###length 2
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_CALENDAR                   :Kalendár
 STR_CONFIG_SETTING_TIMEKEEPING_UNITS_WALLCLOCK                  :Hodiny
@@ -1700,7 +1700,7 @@ STR_CONFIG_SETTING_LAND_GENERATOR_HELPTEXT                      :Pôvodný gener
 STR_CONFIG_SETTING_LAND_GENERATOR_ORIGINAL                      :Pôvodný
 STR_CONFIG_SETTING_LAND_GENERATOR_TERRA_GENESIS                 :TerraGenesis
 
-STR_CONFIG_SETTING_TERRAIN_TYPE                                 :Typ terénu: {STRING}
+STR_CONFIG_SETTING_TERRAIN_TYPE                                 :Predvoľba maximálnej výšky: {STRING}
 STR_CONFIG_SETTING_TERRAIN_TYPE_HELPTEXT                        :Zvoľte výšku hôr a kopcov
 
 STR_CONFIG_SETTING_INDUSTRY_DENSITY                             :Hustota priemyslu: {STRING}
@@ -1724,7 +1724,7 @@ STR_CONFIG_SETTING_DESERT_COVERAGE_HELPTEXT                     :Zvoľte pribli�
 STR_CONFIG_SETTING_DESERT_COVERAGE_VALUE                        :{NUM}%
 
 STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN                         :Členitosť terénu : {STRING}
-STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_HELPTEXT                :Vyberte tvar a hustotu kopcov. Rovinaté krajiny majú menej, viac pozdĺžných kopcov. Hornaté krajiny majú veľa menších kopcov
+STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_HELPTEXT                :Zvoľte tvar a počet kopcov. Rovinaté krajiny majú menej širších kopcov, zatiaľ čo členité krajiny majú viac menších kopcov
 ###length 4
 STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_VERY_SMOOTH             :Veľmi rovný
 STR_CONFIG_SETTING_ROUGHNESS_OF_TERRAIN_SMOOTH                  :Rovný
@@ -1740,7 +1740,7 @@ STR_CONFIG_SETTING_AVERAGE_HEIGHT_NORMAL                        :Normálna
 STR_CONFIG_SETTING_AVERAGE_HEIGHT_PLATEAUS                      :Náhorné plošiny
 
 STR_CONFIG_SETTING_VARIETY                                      :Rozmanitosť distribúcie: {STRING}
-STR_CONFIG_SETTING_VARIETY_HELPTEXT                             :Zvoliť, či mapa obsahuje oba terény aj horský aj nížinný. Čím väčšia rozmanitosť, tým väčšie budú rozdiely v prevýšeniach medzi rovinami a horami
+STR_CONFIG_SETTING_VARIETY_HELPTEXT                             :Zvoľte, či mapa obsahuje hory aj roviny. Čím je rozmanitosť vyššia, tým väčšie sú výškové rozdiely medzi horskými a rovinnými oblasťami.
 
 STR_CONFIG_SETTING_RIVER_AMOUNT                                 :Množstvo riek: {STRING}
 STR_CONFIG_SETTING_RIVER_AMOUNT_HELPTEXT                        :Vyberte koľko riek sa má generovať
@@ -1870,13 +1870,13 @@ STR_CONFIG_SETTING_DATE_FORMAT_IN_SAVE_NAMES_ISO                :ISO (2008-12-31
 STR_CONFIG_SETTING_PAUSE_ON_NEW_GAME                            :Automatická pauza pri štarte novej hry: {STRING}
 STR_CONFIG_SETTING_PAUSE_ON_NEW_GAME_HELPTEXT                   :Ak je zapnuté, hra sa automaticky pozastaví ked začne nová hra. Toto umožňuje lepšie preskúmanie mapy hry pred začatím.
 
-STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL                          :Ak je hra pozastavená povol: {STRING}
+STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL                          :Ak je hra pozastavená, povoľ: {STRING}
 STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_HELPTEXT                 :Zvoľte ktoré akcie môžu byt vykonané keď je hra pozastavená.
 ###length 4
-STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_NO_ACTIONS               :žiadne akcie
-STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_ALL_NON_CONSTRUCTION     :všetky nekonštrukčné akcie
-STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_ALL_NON_LANDSCAPING      :všetky akcie okrem úpravy terénu
-STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_ALL_ACTIONS              :všetky činnosti
+STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_NO_ACTIONS               :Žiadne akcie
+STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_ALL_NON_CONSTRUCTION     :Všetky nekonštrukčné akcie
+STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_ALL_NON_LANDSCAPING      :Všetky akcie okrem úpravy terénu
+STR_CONFIG_SETTING_COMMAND_PAUSE_LEVEL_ALL_ACTIONS              :Všetky činnosti
 
 STR_CONFIG_SETTING_ADVANCED_VEHICLE_LISTS                       :Použit skupiny v zozname vozidiel: {STRING}
 STR_CONFIG_SETTING_ADVANCED_VEHICLE_LISTS_HELPTEXT              :Povolí použitie rozšíreného zoznamu vozidiel pre skupiny
@@ -2003,7 +2003,7 @@ STR_CONFIG_SETTING_SERVINT_DISABLED                             :vypnuté
 STR_CONFIG_SETTING_NOSERVICE                                    :Vypnúť servisy, ak sú vypnuté poruchy: {STRING}
 STR_CONFIG_SETTING_NOSERVICE_HELPTEXT                           :Ak je zapnuté, vozidlá nebudú servisované ak sú vypnuté poruchy.
 
-STR_CONFIG_SETTING_STATION_LENGTH_LOADING_PENALTY               :Pokuta za rýchlosť nakládky pre vlaky, ktoré sú dlhšie ako stanica: {STRING}
+STR_CONFIG_SETTING_STATION_LENGTH_LOADING_PENALTY               :Penalizácia rýchlosti nakladania pre vlaky, ktoré sú dlhšie než stanica: {STRING}
 STR_CONFIG_SETTING_STATION_LENGTH_LOADING_PENALTY_HELPTEXT      :Keď je táto možnosť povolená, vlaky, ktoré sú pre stanicu príliš dlhé, nakladajú pomalšie ako vlak, ktorý sa do stanice zmestí. Toto nastavenie neovplyvňuje hľadanie cesty
 
 STR_CONFIG_SETTING_WAGONSPEEDLIMITS                             :Obmedzenie rýchlosti pre vagóny: {STRING}
@@ -2074,7 +2074,7 @@ STR_CONFIG_SETTING_NEWS_MESSAGES_SUMMARY                        :Obsah
 STR_CONFIG_SETTING_NEWS_MESSAGES_FULL                           :Plné
 
 STR_CONFIG_SETTING_COLOURED_NEWS_YEAR                           :Zobraziť správy farebne od roku: {STRING}
-STR_CONFIG_SETTING_COLOURED_NEWS_YEAR_HELPTEXT                  :Rok od ktorého začnú vychádzať farebné noviny. Pred týmto rokom budú noviny čierno/biele.
+STR_CONFIG_SETTING_COLOURED_NEWS_YEAR_HELPTEXT                  :Rok od ktorého začnú vychádzať noviny farebne. Pred týmto rokom budú noviny čierno-biele.
 STR_CONFIG_SETTING_STARTING_YEAR                                :Začiatok hry v roku: {STRING}
 
 STR_CONFIG_SETTING_ENDING_YEAR                                  :Rok ukončenia skórovania: {STRING}
@@ -2120,16 +2120,16 @@ STR_CONFIG_SETTING_SIGNAL_GUI_MODE_ALL_CYCLE_PATH               :Všetky návest
 STR_CONFIG_SETTING_TOWN_LAYOUT                                  :Návrh ciest pre nové mestá: {STRING}
 STR_CONFIG_SETTING_TOWN_LAYOUT_HELPTEXT                         :Rozloženie cestnej siete v mestách.
 ###length 5
-STR_CONFIG_SETTING_TOWN_LAYOUT_DEFAULT                          :štandardná
-STR_CONFIG_SETTING_TOWN_LAYOUT_BETTER_ROADS                     :zdokonalená
-STR_CONFIG_SETTING_TOWN_LAYOUT_2X2_GRID                         :bloky 2x2
-STR_CONFIG_SETTING_TOWN_LAYOUT_3X3_GRID                         :bloky 3x3
-STR_CONFIG_SETTING_TOWN_LAYOUT_RANDOM                           :náhodne
+STR_CONFIG_SETTING_TOWN_LAYOUT_DEFAULT                          :Pôvodné
+STR_CONFIG_SETTING_TOWN_LAYOUT_BETTER_ROADS                     :Lepšie cesty
+STR_CONFIG_SETTING_TOWN_LAYOUT_2X2_GRID                         :Bloky 2x2
+STR_CONFIG_SETTING_TOWN_LAYOUT_3X3_GRID                         :Bloky 3x3
+STR_CONFIG_SETTING_TOWN_LAYOUT_RANDOM                           :Náhodne
 
-STR_CONFIG_SETTING_ALLOW_TOWN_ROADS                             :Mestá môžu staviať cesty: {STRING}
+STR_CONFIG_SETTING_ALLOW_TOWN_ROADS                             :Mestá môžu stavať cesty: {STRING}
 STR_CONFIG_SETTING_ALLOW_TOWN_ROADS_HELPTEXT                    :Povolí mestám budovať cesty kvôli potrebe rozšírenia. Vypnite na zamedzenie mestám budovať cesty kdekoľvek.
-STR_CONFIG_SETTING_ALLOW_TOWN_LEVEL_CROSSINGS                   :Mestá umožňujú stavbu železničných priecestí: {STRING}
-STR_CONFIG_SETTING_ALLOW_TOWN_LEVEL_CROSSINGS_HELPTEXT          :Povolením nastavenia sa umožní mestám stavať železničné priecestia
+STR_CONFIG_SETTING_ALLOW_TOWN_LEVEL_CROSSINGS                   :Mestá môžu budovať železničné priecestia: {STRING}
+STR_CONFIG_SETTING_ALLOW_TOWN_LEVEL_CROSSINGS_HELPTEXT          :Povolenie tohto nastavenia umožňuje mestám budovať úrovňové železničné priecestia.
 
 STR_CONFIG_SETTING_NOISE_LEVEL                                  :Obmedziť plánovanie letiska na základe úrovne hluku: {STRING}
 STR_CONFIG_SETTING_NOISE_LEVEL_HELPTEXT                         :Povolí mestám zakázať výstavbu letiska na základe ich maximálnej povolenej úrovne hluku, ktorá závisí na počte obyvateľov, veľkosti letiska a vzdialenosti od mesta. Ak je toto nastavenie vypnuté, mestá dovoľujú maximálne 2 letiská, pokiaľ vzťah s mestom nie je nastavený na "Zhovievavý"
@@ -2137,9 +2137,9 @@ STR_CONFIG_SETTING_NOISE_LEVEL_HELPTEXT                         :Povolí mestám
 STR_CONFIG_SETTING_TOWN_FOUNDING                                :Zakladanie nových miest počas hry: {STRING}
 STR_CONFIG_SETTING_TOWN_FOUNDING_HELPTEXT                       :Povolením nastavenia umožní hráčom zakladať nové mestá na mape.
 ###length 3
-STR_CONFIG_SETTING_TOWN_FOUNDING_FORBIDDEN                      :zakázané
-STR_CONFIG_SETTING_TOWN_FOUNDING_ALLOWED                        :povolené
-STR_CONFIG_SETTING_TOWN_FOUNDING_ALLOWED_CUSTOM_LAYOUT          :povolené, vlastné rozloženie mesta
+STR_CONFIG_SETTING_TOWN_FOUNDING_FORBIDDEN                      :Zakázané
+STR_CONFIG_SETTING_TOWN_FOUNDING_ALLOWED                        :Povolené
+STR_CONFIG_SETTING_TOWN_FOUNDING_ALLOWED_CUSTOM_LAYOUT          :Povolené, vlastné rozloženie mesta
 
 STR_CONFIG_SETTING_HOUSE_PLACER                                 :Umiestňovanie jednotlivých mestských domov: {STRING}
 STR_CONFIG_SETTING_HOUSE_PLACER_HELPTEXT                        :Aktivovanie tohto nastavenia umožňuje hráčom manuálne umiestňovať mestské domy
@@ -2199,17 +2199,17 @@ STR_CONFIG_SETTING_SPRITE_ZOOM_LVL_NORMAL                       :1x
 STR_CONFIG_SETTING_TOWN_GROWTH                                  :Rozvoj miest: {STRING}
 STR_CONFIG_SETTING_TOWN_GROWTH_HELPTEXT                         :Rýchlosť rastu miest
 ###length 5
-STR_CONFIG_SETTING_TOWN_GROWTH_NONE                             :žiadny
-STR_CONFIG_SETTING_TOWN_GROWTH_SLOW                             :pomalý
-STR_CONFIG_SETTING_TOWN_GROWTH_NORMAL                           :normálny
-STR_CONFIG_SETTING_TOWN_GROWTH_FAST                             :rýchly
+STR_CONFIG_SETTING_TOWN_GROWTH_NONE                             :Žiadny
+STR_CONFIG_SETTING_TOWN_GROWTH_SLOW                             :Pomalý
+STR_CONFIG_SETTING_TOWN_GROWTH_NORMAL                           :Normálny
+STR_CONFIG_SETTING_TOWN_GROWTH_FAST                             :Rýchly
 STR_CONFIG_SETTING_TOWN_GROWTH_VERY_FAST                        :Veľmi rýchly
 
 STR_CONFIG_SETTING_LARGER_TOWNS                                 :Podiel miest ktoré sa stanú veľkomestami: {STRING}
 STR_CONFIG_SETTING_LARGER_TOWNS_HELPTEXT                        :Množstvo miest, ktoré sa stanú veľkomestami, teda tie ktoré začali väčšie a rastú rýchlejšie.
 STR_CONFIG_SETTING_LARGER_TOWNS_VALUE                           :1 z {COMMA}
 ###setting-zero-is-special
-STR_CONFIG_SETTING_LARGER_TOWNS_DISABLED                        :žiadne
+STR_CONFIG_SETTING_LARGER_TOWNS_DISABLED                        :Žiadne
 STR_CONFIG_SETTING_CITY_SIZE_MULTIPLIER                         :Násobok počiatočnej veľkosti mesta: {STRING}
 STR_CONFIG_SETTING_CITY_SIZE_MULTIPLIER_HELPTEXT                :Priemerná veľkosť veľkomiest v porovnaní k mestám na začiatku hry.
 STR_CONFIG_SETTING_TOWN_MIN_DISTANCE                            :Minimálna vzdialenosť medzi mestami: {STRING}
@@ -2342,7 +2342,7 @@ STR_CONFIG_ERROR_INVALID_BASE_SOUNDS_NOT_FOUND                  :ignorujem zákl
 STR_CONFIG_ERROR_INVALID_BASE_MUSIC_NOT_FOUND                   :ignorujem základnú sadu hudby '{STRING}': nenájdené
 
 # Video initialization errors
-STR_VIDEO_DRIVER_ERROR                                          :{WHITE}Chyba v nastavení videa...
+STR_VIDEO_DRIVER_ERROR                                          :Chyba v nastavení videa...
 STR_VIDEO_DRIVER_ERROR_NO_HARDWARE_ACCELERATION                 :nenašlo sa kompatibilné GPU. Hardvérové zrýchlenie vypnuté
 STR_VIDEO_DRIVER_ERROR_HARDWARE_ACCELERATION_CRASH              :Hra spadla kvôli ovládaču GPU. Hardvérová akcelerácia bola vypnutá
 
@@ -2711,8 +2711,8 @@ STR_NETWORK_ERROR_SERVER_START                                  :Nepodarilo sa s
 STR_NETWORK_ERROR_SERVER_ERROR                                  :Bola zistená chyba protokolu a spojenie bolo ukončené
 STR_NETWORK_ERROR_BAD_PLAYER_NAME                               :Meno vášho hráča nebolo nastavené. Meno si môžete zmeniť v hlavičke okna Hra pre viac hráčov
 STR_NETWORK_ERROR_BAD_SERVER_NAME                               :Názov vášho servera nebol nastavený. Názov si môžete zmeniť v hlavičke okna Hra pre viac hráčov
-STR_NETWORK_ERROR_WRONG_REVISION                                :{WHITE}Revizia hry u tohto klienta nezodpoveda revizii hry na serveri.
-STR_NETWORK_ERROR_WRONG_PASSWORD                                :{WHITE}Nesprávne heslo
+STR_NETWORK_ERROR_WRONG_REVISION                                :Verzia tohto klienta sa nezhoduje s verziou na serveri
+STR_NETWORK_ERROR_WRONG_PASSWORD                                :Nesprávne heslo
 STR_NETWORK_ERROR_NOT_ON_ALLOW_LIST                             :Nie ste na zozname povolených klientov
 STR_NETWORK_ERROR_SERVER_FULL                                   :Server je plný
 STR_NETWORK_ERROR_SERVER_BANNED                                 :Máš ban na tomto serveri
@@ -2790,7 +2790,7 @@ STR_NETWORK_ERROR_COORDINATOR_ISOLATED                          :Váš server ne
 STR_NETWORK_ERROR_COORDINATOR_ISOLATED_DETAIL                   :Ostatní hráči sa nebudú môcť pripojiť k vášmu serveru
 
 # Content downloading window
-STR_CONTENT_TITLE                                               :{WHITE}Sťahovanie obsahu
+STR_CONTENT_TITLE                                               :Online obsah
 STR_CONTENT_TYPE_CAPTION                                        :{BLACK}Typ
 STR_CONTENT_TYPE_CAPTION_TOOLTIP                                :{BLACK}Typ obsahu
 STR_CONTENT_NAME_CAPTION                                        :{BLACK}Meno
@@ -2857,7 +2857,7 @@ STR_CONTENT_DOWNLOAD_PROGRESS_SIZE                              :{WHITE}{BYTES} 
 STR_CONTENT_ERROR_COULD_NOT_CONNECT                             :Nepodarilo sa pripojiť k serveru s obsahom...
 STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD                            :Sťahovanie zlyhalo...
 STR_CONTENT_ERROR_COULD_NOT_DOWNLOAD_FILE_NOT_WRITABLE          :do súboru sa nedá zapisovať
-STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :{WHITE}Nemôžem rozbaliť stiahnutý súbor
+STR_CONTENT_ERROR_COULD_NOT_EXTRACT                             :Nepodarilo sa rozbaliť stiahnutý súbor
 
 STR_MISSING_GRAPHICS_SET_CAPTION                                :{WHITE}Chýbajúca grafika
 STR_MISSING_GRAPHICS_SET_MESSAGE                                :{BLACK}OpenTTD potrebuje grafické súbory, ale žiadne nenašiel. Povolíte, aby OpenTTD stiahol a nainštaloval tieto súbory?
@@ -3118,7 +3118,7 @@ STR_STATION_BUILD_CARGO_TRAM_ORIENTATION_TOOLTIP                :{BLACK}Vybrať 
 # Waterways toolbar (last two for SE only)
 STR_WATERWAYS_TOOLBAR_CAPTION                                   :{WHITE}Výstavba vodných ciest
 STR_WATERWAYS_TOOLBAR_CAPTION_SE                                :{WHITE}Vodné cesty
-STR_WATERWAYS_TOOLBAR_BUILD_CANALS_TOOLTIP                      :{BLACK}Postaviť časť vodného kanálu. Shift zobrazí odhadovanú cenu
+STR_WATERWAYS_TOOLBAR_BUILD_CANALS_TOOLTIP                      :{BLACK}Postaviť časť vodného kanálu. Ctrl+klik+ťah umožní diagonálny výber. Shift zobrazí odhadovanú cenu
 STR_WATERWAYS_TOOLBAR_BUILD_LOCKS_TOOLTIP                       :{BLACK}Postaviť stavidlá. Shift zobrazí odhadovanú cenu
 STR_WATERWAYS_TOOLBAR_BUILD_DEPOT_TOOLTIP                       :{BLACK}Postaviť lodenicu (na výrobu a opravu lodí). Shift zobrazí odhadovanú cenu
 STR_WATERWAYS_TOOLBAR_BUILD_DOCK_TOOLTIP                        :{BLACK}Postaviť prístav. Ctrl+Klik umožní spájanie staníc. Shift zobrazí odhadovanú cenu
@@ -3192,7 +3192,7 @@ STR_TREES_MODE_FOREST_LG_TOOLTIP                                :{BLACK}Sadiť v
 
 # Land generation window (SE)
 STR_TERRAFORM_TOOLBAR_LAND_GENERATION_CAPTION                   :{WHITE}Generovanie územia
-STR_TERRAFORM_TOOLTIP_PLACE_ROCKY_AREAS_ON_LANDSCAPE            :{BLACK}Umiestniť náhodne skaly
+STR_TERRAFORM_TOOLTIP_PLACE_ROCKY_AREAS_ON_LANDSCAPE            :{BLACK}Umiestniť skalnaté oblasti do krajiny.{}Ctrl+klik skalnaté oblasti odstráni
 STR_TERRAFORM_TOOLTIP_PLACE_ROUGH_AREAS_ON_LANDSCAPE            :{BLACK}Umiestnite členité plochy do krajiny.{}Ctrl+klik členité plochy odstráni
 STR_TERRAFORM_TOOLTIP_DEFINE_DESERT_AREA                        :{BLACK}Vytvoriť oblasť púšte.{}Ctrl+Klik ju odstránite
 STR_TERRAFORM_TOOLTIP_INCREASE_SIZE_OF_LAND_AREA                :{BLACK}Pre zvýšenie/zníženie oblasti je potrebné zväčšiť územie
@@ -3245,11 +3245,11 @@ STR_FOUND_TOWN_EXPAND_ROADS_TOOLTIP                             :Rozšíriť ces
 
 STR_FOUND_TOWN_ROAD_LAYOUT                                      :{YELLOW}Návrh ciest mesta:
 STR_FOUND_TOWN_SELECT_LAYOUT_TOOLTIP                            :{BLACK}Vyberte plán ciest používaných v tomto meste
-STR_FOUND_TOWN_SELECT_LAYOUT_ORIGINAL                           :{BLACK}Originál
+STR_FOUND_TOWN_SELECT_LAYOUT_ORIGINAL                           :{BLACK}Pôvodné
 STR_FOUND_TOWN_SELECT_LAYOUT_BETTER_ROADS                       :{BLACK}Lepšie cesty
-STR_FOUND_TOWN_SELECT_LAYOUT_2X2_GRID                           :{BLACK}Mriežka 2x2
-STR_FOUND_TOWN_SELECT_LAYOUT_3X3_GRID                           :{BLACK}Mriežka 3x3
-STR_FOUND_TOWN_SELECT_LAYOUT_RANDOM                             :{BLACK}Náhodný
+STR_FOUND_TOWN_SELECT_LAYOUT_2X2_GRID                           :{BLACK}Bloky 2x2
+STR_FOUND_TOWN_SELECT_LAYOUT_3X3_GRID                           :{BLACK}Bloky 3x3
+STR_FOUND_TOWN_SELECT_LAYOUT_RANDOM                             :{BLACK}Náhodne
 
 # Fund new industry window
 STR_FUND_INDUSTRY_CAPTION                                       :{WHITE}Financovanie priemyslu
@@ -3274,8 +3274,8 @@ STR_INDUSTRY_CARGOES_SOURCES                                    :Zdroje
 STR_INDUSTRY_CARGOES_DESTINATIONS                               :Cieľové destinácie
 STR_INDUSTRY_CARGOES_HOUSES                                     :Domy
 STR_INDUSTRY_CARGOES_ACCEPTS_PRODUCES_TOOLTIP                   :{STRING}{}Prijíma: {CARGO_LIST}{}Produkuje: {CARGO_LIST}
-STR_INDUSTRY_DISPLAY_CHAIN                                      :{BLACK}Priemyselné reťaze
-STR_INDUSTRY_DISPLAY_CHAIN_TOOLTIP                              :{BLACK}Zobraziť náklad dodávaného a prijímaného priemyslu
+STR_INDUSTRY_DISPLAY_CHAIN                                      :Priemyselné reťazce
+STR_INDUSTRY_DISPLAY_CHAIN_TOOLTIP                              :Zobraziť náklad dodávaného a prijímaného priemyslu
 STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP                            :Odkaz na malú mapu
 STR_INDUSTRY_CARGOES_NOTIFY_SMALLMAP_TOOLTIP                    :Vybrať zobrazený priemysel taktiež v malej mape
 STR_INDUSTRY_CARGOES_SELECT_CARGO                               :Vyberte tovar
@@ -3537,7 +3537,7 @@ STR_MAPGEN_DESERT_COVERAGE                                      :{BLACK}Pokrytie
 STR_MAPGEN_DESERT_COVERAGE_UP_TOOLTIP                           :{BLACK}Zvýšiť pokrytie púšťou o desať percent
 STR_MAPGEN_DESERT_COVERAGE_DOWN_TOOLTIP                         :{BLACK}Znížiť pokrytie púšťou o desať percent
 STR_MAPGEN_DESERT_COVERAGE_TEXT                                 :{BLACK}{NUM}%
-STR_MAPGEN_TERRAIN_TYPE                                         :{BLACK}Typ terénu:
+STR_MAPGEN_TERRAIN_TYPE                                         :{BLACK}Maximálna výška:
 STR_MAPGEN_AVERAGE_HEIGHT                                       :{BLACK}Priemerná výška:
 STR_MAPGEN_SEA_LEVEL                                            :{BLACK}Rozloha mora:
 STR_MAPGEN_SEA_LEVEL_TOOLTIP                                    :{BLACK}Zvoľte výšku hladiny mora
@@ -3592,8 +3592,8 @@ STR_MAPGEN_BORDER_WATER                                         :{BLACK}Voda
 STR_MAPGEN_BORDER_RANDOM                                        :{BLACK}Náhodne
 
 ###length 3
-STR_MAPGEN_BORDER_RANDOMIZE                                     :{BLACK}Náhodne
-STR_MAPGEN_BORDER_MANUAL                                        :{BLACK}Manuálne
+STR_MAPGEN_BORDER_RANDOMIZE                                     :Náhodne
+STR_MAPGEN_BORDER_MANUAL                                        :Manuálne
 STR_MAPGEN_BORDER_INFINITE_WATER                                :Nekonečná voda
 
 STR_MAPGEN_HEIGHTMAP_ROTATION                                   :{BLACK}Orientácia výškovej mapy:
@@ -3765,8 +3765,8 @@ STR_NEWGRF_ERROR_MSG_INFO                                       :{SILVER}{STRING
 STR_NEWGRF_ERROR_MSG_WARNING                                    :{RED}Upozornenie: {SILVER}{STRING}
 STR_NEWGRF_ERROR_MSG_ERROR                                      :{RED}Chyba: {SILVER}{STRING}
 STR_NEWGRF_ERROR_MSG_FATAL                                      :{RED}Kritická chyba: {SILVER}{STRING}
-STR_NEWGRF_ERROR_FATAL_POPUP                                    :{WHITE}NewGRF "{STRING}" vrátil fatálnu chybu:{}{STRING}
-STR_NEWGRF_ERROR_POPUP                                          :{WHITE}NewGRF "{STRING}" vrátil chybu:{}{STRING}
+STR_NEWGRF_ERROR_FATAL_POPUP                                    :NewGRF "{STRING}" vrátil fatálnu chybu:{}{STRING}
+STR_NEWGRF_ERROR_POPUP                                          :NewGRF "{STRING}" vrátil chybu:{}{STRING}
 STR_NEWGRF_ERROR_VERSION_NUMBER                                 :{1:STRING} nebude fungovať s TTDPatch verziou nahlásenou OpenTTD.
 STR_NEWGRF_ERROR_DOS_OR_WINDOWS                                 :{1:STRING} je pre verziu {2:STRING} TTD
 STR_NEWGRF_ERROR_UNSET_SWITCH                                   :{1:STRING} je navrhnutý pre použitie s {2:STRING}
@@ -3783,7 +3783,7 @@ STR_NEWGRF_ERROR_INVALID_ID                                     :Pokus o použit
 STR_NEWGRF_ERROR_CORRUPT_SPRITE                                 :{YELLOW}{STRING} obsahuje poškodený sprite. Všetky poškodené sprajty budú zobrazené ako červený otáznik (?).
 STR_NEWGRF_ERROR_MULTIPLE_ACTION_8                              :Obsahuje viacnásobné záznamy Action 8 (sprite {3:NUM})
 STR_NEWGRF_ERROR_READ_BOUNDS                                    :Čítanie za koncom pseudo-sprite (sprite {3:NUM})
-STR_NEWGRF_ERROR_GRM_FAILED                                     :Požadované GRF prostriedky nie sú dosupné (sprite {3:NUM})
+STR_NEWGRF_ERROR_GRM_FAILED                                     :Požadované NewGRF zdroje nie sú dosupné (sprite {3:NUM})
 STR_NEWGRF_ERROR_FORCEFULLY_DISABLED                            :{1:STRING} bol vypnutý {STRING}
 STR_NEWGRF_ERROR_INVALID_SPRITE_LAYOUT                          :Nesprávny/neznámy formát rozloženia sprite(ov) (sprite {3:NUM})
 STR_NEWGRF_ERROR_LIST_PROPERTY_TOO_LONG                         :Príliš veľa hodnôt vlastnosti v zozname (sprite {3:NUM}, vlastnosť {4:HEX})
@@ -3793,12 +3793,12 @@ STR_NEWGRF_ERROR_INDPROD_CALLBACK                               :Neplatný výsl
 STR_NEWGRF_POPUP_CAUTION_CAPTION                                :{WHITE}Upozornenie!
 STR_NEWGRF_CONFIRMATION_TEXT                                    :{YELLOW}Chystáte sa vykonať zmeny počas spustenej hry, čo môže spôsobiť pád hry alebo poškodiť uloženú hru. Neposielajte chybové hlásenia o tejto skutočnosti.{}Ste si naozaj istý, že chcete zmeny vykonať?
 
-STR_NEWGRF_DUPLICATE_GRFID                                      :{WHITE}Nie je možné pridať súbor: duplicitné GRF ID
-STR_NEWGRF_COMPATIBLE_LOADED                                    :{ORANGE}Príslušný súbor nenájdený (použitý kompatibilný GRF)
-STR_NEWGRF_TOO_MANY_NEWGRFS                                     :{WHITE}Nie je možné pridať súbor. Bol dosiahnutý limit pre NewGRF súbory.
+STR_NEWGRF_DUPLICATE_GRFID                                      :Súbor nemožno pridať: duplicitné ID NewGRF
+STR_NEWGRF_COMPATIBLE_LOADED                                    :{ORANGE}Príslušný súbor nenájdený (použitý kompatibilný NewGRF)
+STR_NEWGRF_TOO_MANY_NEWGRFS                                     :Súbor nie je možné pridať: dosiahnutý limit NewGRF súborov
 
-STR_NEWGRF_COMPATIBLE_LOAD_WARNING                              :{WHITE}Kompatibilné súbory GRF použité namiesto chýbajúcich
-STR_NEWGRF_DISABLED_WARNING                                     :{WHITE}Chýbajúce súbory GRF boli vypnuté
+STR_NEWGRF_COMPATIBLE_LOAD_WARNING                              :Kompatibilné NewGRF použité namiesto chýbajúcich súborov
+STR_NEWGRF_DISABLED_WARNING                                     :Chýbajúce súbory NewGRF boli vypnuté
 STR_NEWGRF_UNPAUSE_WARNING_TITLE                                :{YELLOW}Chýba(jú) GRF súbor(y)
 STR_NEWGRF_UNPAUSE_WARNING                                      :{WHITE}Odpauzovanie môže spôsobit pád OpenTTD. Nenahlasujte súvisiace chyby.{}Naozaj chcete odpauzovať?
 
@@ -3820,7 +3820,7 @@ STR_NEWGRF_BUGGY                                                :NewGRF '{STRING
 STR_NEWGRF_BUGGY_ARTICULATED_CARGO                              :Informácie o náklade/možnosti prestavby pre '{1:ENGINE}' sa po nákupe zmenili. To môže spôsobiť problémy pri automatickej výmene vozidiel
 STR_NEWGRF_BUGGY_ENDLESS_PRODUCTION_CALLBACK                    :'{1:STRING}' spôsobil nekonečnú slučku v spätnom volaní produkcie.
 STR_NEWGRF_BUGGY_UNKNOWN_CALLBACK_RESULT                        :Spätné volanie {1:HEX} vrátilo neznámy/neplatný výsledok {2:HEX}
-STR_NEWGRF_BUGGY_INVALID_CARGO_PRODUCTION_CALLBACK              :{WHITE}'{1:STRING}' vrátil neplatný druh nákladu v produkcii v {2:HEX}
+STR_NEWGRF_BUGGY_INVALID_CARGO_PRODUCTION_CALLBACK              :'{1:STRING}' vrátil neplatný typ nákladu v produkčnom spätnom volaní na {2:HEX}
 
 # 'User removed essential NewGRFs'-placeholders for stuff without specs
 STR_NEWGRF_INVALID_CARGO                                        :<neplatný náklad>
@@ -4243,9 +4243,9 @@ STR_VEHICLE_LIST_SHIP_CAPTION                                   :{WHITE}{STRING}
 STR_VEHICLE_LIST_AIRCRAFT_CAPTION                               :{WHITE}{STRING} - {COMMA} Lietad{P lo lá iel}
 
 ###length VEHICLE_TYPES
-STR_VEHICLE_LIST_TRAIN_LIST_TOOLTIP                             :{BLACK}Vlaky - kliknúť pre zobrazenie detailov
+STR_VEHICLE_LIST_TRAIN_LIST_TOOLTIP                             :{BLACK}Vlaky - kliknite pre zobrazenie detailov. Ctrl+Shift zobrazí typ nákladu
 STR_VEHICLE_LIST_ROAD_VEHICLE_TOOLTIP                           :{BLACK}Cestné vozidlá – kliknutím na vozidlo zobrazíte detaily. Stlačením Ctrl+Shift zobrazíte typ nákladu.
-STR_VEHICLE_LIST_SHIP_TOOLTIP                                   :{BLACK}Lode - kliknúť pre zobrazenie detailov
+STR_VEHICLE_LIST_SHIP_TOOLTIP                                   :{BLACK}Lode - kliknite pre zobrazenie detailov. Podržaním Ctrl+Shift zobrazíte typ nákladu
 STR_VEHICLE_LIST_AIRCRAFT_TOOLTIP                               :{BLACK}Lietadlo – kliknutím na lietadlo zobrazíte detaily. Stlačením Ctrl+Shift zobrazíte typ nákladu.
 
 ###length VEHICLE_TYPES
@@ -4454,10 +4454,10 @@ STR_DEPOT_VEHICLE_TOOLTIP_CHAIN                                 :{BLACK}{NUM} vo
 STR_DEPOT_VEHICLE_TOOLTIP_CARGO                                 :{}{CARGO_LONG} ({CARGO_SHORT})
 
 ###length VEHICLE_TYPES
-STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :{BLACK}Vlaky - ťahaj ľavým kliknutím pre pridanie/odoberanie vozidiel, pravým kliknutím sa zobrazia informácie o vozidle. Podržte Ctrl pre aplikovanie oboch funkcií na reťaz
+STR_DEPOT_TRAIN_LIST_TOOLTIP                                    :Vlaky - ľavým kliknutím + ťahaním premiestňujte/odoberajte vagóny, pravým kliknutím sa zobrazia informácie o vagónoch. Ctrl+klik aplikujte funkciu na vagóny napravo od kurzora. Podržaním Ctrl+Shift zobrazíte typ nákladu.
 STR_DEPOT_ROAD_VEHICLE_LIST_TOOLTIP                             :{BLACK}Vozidlá - pravým kliknutím na vozidlo sa zobrazia informácie. Podržaním Ctrl+Shift zobrazíte typ nákladu
-STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Lode - pravým kliknutím na loď sa zobrazia informácie
-STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Lietadlá - pravým kliknutím na lietadlo sa zobrazia informácie
+STR_DEPOT_SHIP_LIST_TOOLTIP                                     :{BLACK}Lode - pravým kliknutím na loď sa zobrazia informácie. Podržaním Ctrl+Shift zobrazíte typ nákladu
+STR_DEPOT_AIRCRAFT_LIST_TOOLTIP                                 :{BLACK}Lietadlá - pravým kliknutím na lietadlo sa zobrazia informácie. Podržaním Ctrl+Shift zobrazíte typ nákladu
 
 ###length VEHICLE_TYPES
 STR_DEPOT_TRAIN_SELL_TOOLTIP                                    :{BLACK}Presunutím lokomotívy bude predaná
@@ -4653,10 +4653,10 @@ STR_VEHICLE_VIEW_SHIP_ORDERS_TOOLTIP                            :{BLACK}Zobrazi�
 STR_VEHICLE_VIEW_AIRCRAFT_ORDERS_TOOLTIP                        :{BLACK}Zobraziť príkazy lietadla. Ctrl+klik zobrazí cestovný poriadok lietadla
 
 ###length VEHICLE_TYPES
-STR_VEHICLE_VIEW_TRAIN_SHOW_DETAILS_TOOLTIP                     :{BLACK}Zobraziť detaily o vlaku
+STR_VEHICLE_VIEW_TRAIN_SHOW_DETAILS_TOOLTIP                     :{BLACK}Zobraziť detaily o vlaku. Ctrl+klik zobrazí skupinu vlaku
 STR_VEHICLE_VIEW_ROAD_VEHICLE_SHOW_DETAILS_TOOLTIP              :{BLACK}Zobraziť podrobnosti o vozidle. Ctrl+klik zobrazí skupinu vozidla
-STR_VEHICLE_VIEW_SHIP_SHOW_DETAILS_TOOLTIP                      :{BLACK}Zobraziť detaily o lodi
-STR_VEHICLE_VIEW_AIRCRAFT_SHOW_DETAILS_TOOLTIP                  :{BLACK}Zobraziť detaily o lietadle
+STR_VEHICLE_VIEW_SHIP_SHOW_DETAILS_TOOLTIP                      :{BLACK}Zobraziť podrobnosti o lodi. Ctrl+klik zobrazí skupinu lode
+STR_VEHICLE_VIEW_AIRCRAFT_SHOW_DETAILS_TOOLTIP                  :{BLACK}Zobraziť podrobnosti o lietadle. Ctrl+klik zobrazí skupinu lietadla
 
 ###length VEHICLE_TYPES
 STR_VEHICLE_VIEW_TRAIN_STATUS_START_STOP_TOOLTIP                :{BLACK}Činnosť aktuálneho vlaku - kliknite na zastavenie/spustenie vlaku
@@ -4667,7 +4667,7 @@ STR_VEHICLE_VIEW_AIRCRAFT_STATUS_START_STOP_TOOLTIP             :{BLACK}Činnos�
 # Messages in the start stop button in the vehicle view
 STR_VEHICLE_STATUS_LOADING_UNLOADING                            :{LTBLUE}Nakladá / Vykladá
 STR_VEHICLE_STATUS_LEAVING                                      :{LTBLUE}Opúšta
-STR_VEHICLE_STATUS_WAITING_UNBUNCHING                           :{LTBLUE}Čakám na rozloženie
+STR_VEHICLE_STATUS_WAITING_UNBUNCHING                           :{LTBLUE}Čakám na rozptýlenie
 STR_VEHICLE_STATUS_CRASHED                                      :{RED}Zničené!
 STR_VEHICLE_STATUS_BROKEN_DOWN                                  :{RED}Pokazený
 STR_VEHICLE_STATUS_STOPPED                                      :{RED}Zastavené
@@ -4681,7 +4681,7 @@ STR_VEHICLE_STATUS_NO_ORDERS_VEL                                :{LTBLUE}{VELOCI
 STR_VEHICLE_STATUS_HEADING_FOR_WAYPOINT_VEL                     :{LTBLUE}{1:VELOCITY} - Smeruje do {0:WAYPOINT}
 STR_VEHICLE_STATUS_HEADING_FOR_DEPOT_VEL                        :{ORANGE}{1:VELOCITY} - Smeruje do {0:DEPOT}
 STR_VEHICLE_STATUS_HEADING_FOR_DEPOT_SERVICE_VEL                :{LTBLUE}{1:VELOCITY} - Servis v {0:DEPOT}
-STR_VEHICLE_STATUS_HEADING_FOR_DEPOT_UNBUNCH_VEL                :{LTBLUE}{1:VELOCITY} - Rozbaliť a poslať do servisu v {0:DEPOT}
+STR_VEHICLE_STATUS_HEADING_FOR_DEPOT_UNBUNCH_VEL                :{LTBLUE}{1:VELOCITY} - Rozptýliť a poslať do servisu v {0:DEPOT}
 
 STR_VEHICLE_STATUS_CANNOT_REACH_STATION_VEL                     :{LTBLUE}{1:VELOCITY} - Nedokáže sa dostať do {0:STATION}
 STR_VEHICLE_STATUS_CANNOT_REACH_WAYPOINT_VEL                    :{LTBLUE}{1:VELOCITY} - Nedokáže sa dostať do {0:WAYPOINT}
@@ -4754,7 +4754,7 @@ STR_VEHICLE_DETAILS_TRAIN_WAGON_VALUE                           :{LTBLUE}{ENGINE
 
 STR_VEHICLE_DETAILS_TRAIN_LENGTH                                :{BLACK}Dĺžka vlaku: {LTBLUE}{DECIMAL} políč{P ko ka ok}
 
-STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY_TEXT                   :{BLACK}Celkový náklad (kapacita) tohto vlaku:
+STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY_TEXT                   :{BLACK}Celkový náklad tohto vlaku:
 STR_VEHICLE_DETAILS_TRAIN_TOTAL_CAPACITY                        :{LTBLUE}{CARGO_LONG} ({CARGO_SHORT})
 
 STR_VEHICLE_DETAILS_TRAIN_CARGO_EMPTY                           :{LTBLUE}Prázdny ({CARGO_LONG}){STRING}
@@ -4842,7 +4842,7 @@ STR_ORDER_DROP_REFIT_AUTO_ANY                                   :Dostupný nákl
 STR_ORDER_DROP_GO_ALWAYS_DEPOT                                  :Vždy choď
 STR_ORDER_DROP_SERVICE_DEPOT                                    :Servis, ak je potrebný
 STR_ORDER_DROP_HALT_DEPOT                                       :Zastav
-STR_ORDER_DROP_UNBUNCH                                          :Rozdeliť
+STR_ORDER_DROP_UNBUNCH                                          :Rozptýliť
 
 # Depot action tooltips, one per vehicle type
 ###length VEHICLE_TYPES
@@ -4920,7 +4920,7 @@ STR_ORDER_REFIT_ORDER                                           :{SPACE}(Prestav
 STR_ORDER_REFIT_STOP_ORDER                                      :{SPACE}(Prestavba na {STRING} a zastav)
 STR_ORDER_STOP_ORDER                                            :{SPACE}(Zastav)
 
-STR_ORDER_WAIT_TO_UNBUNCH                                       :(Počkať na rozdelenie)
+STR_ORDER_WAIT_TO_UNBUNCH                                       :{SPACE}(Počkať na rozptýlenie)
 
 STR_ORDER_GO_TO_STATION                                         :{STRING} {STATION}
 STR_ORDER_GO_TO_STATION_CAN_T_USE_STATION                       :{PUSH_COLOUR}{RED}(Nemožno použiť stanicu){POP_COLOUR} {STRING} {STATION}
@@ -4933,7 +4933,7 @@ STR_ORDER_NO_LOAD                                               :{SPACE}(Nenakla
 STR_ORDER_UNLOAD                                                :{SPACE}(Vylož a zober náklad)
 STR_ORDER_UNLOAD_FULL_LOAD                                      :{SPACE}(Vylož a čakaj na plné naloženie)
 STR_ORDER_UNLOAD_FULL_LOAD_ANY                                  :{SPACE}(Vylož a čakaj na plné naloženie čohokoľvek)
-STR_ORDER_UNLOAD_NO_LOAD                                        :(Vylož a nechaj prázdne)
+STR_ORDER_UNLOAD_NO_LOAD                                        :{SPACE}(Vylož a nechaj prázdne)
 STR_ORDER_TRANSFER                                              :{SPACE}(Prelož a zober náklad)
 STR_ORDER_TRANSFER_FULL_LOAD                                    :{SPACE}(Prelož a čakaj na plné naloženie)
 STR_ORDER_TRANSFER_FULL_LOAD_ANY                                :{SPACE}(Prelož a čakaj na plné naloženie čohokoľvek)
@@ -4946,7 +4946,7 @@ STR_ORDER_NO_UNLOAD_NO_LOAD                                     :{SPACE}(Žiadne
 STR_ORDER_AUTO_REFIT                                            :{SPACE}(Prestavať na {STRING})
 STR_ORDER_FULL_LOAD_REFIT                                       :{SPACE}(Plne nalož s prestavbou na {STRING})
 STR_ORDER_FULL_LOAD_ANY_REFIT                                   :{SPACE}(Plne nalož čokoľvek s prestavbou na {STRING})
-STR_ORDER_UNLOAD_REFIT                                          :(Vylož a zober náklad s prestavbou na {STRING})
+STR_ORDER_UNLOAD_REFIT                                          :{SPACE}(Vylož a vezmi náklad s prestavbou na {STRING})
 STR_ORDER_UNLOAD_FULL_LOAD_REFIT                                :{SPACE}(Vylož a čakaj na plné naloženie s prestavbou na {STRING})
 STR_ORDER_UNLOAD_FULL_LOAD_ANY_REFIT                            :{SPACE}(Vylož a čakaj na plné naloženie čohokoľvek s prestavbou na {STRING})
 STR_ORDER_TRANSFER_REFIT                                        :{SPACE}(Prelož a zober náklad s prestavbou na {STRING})
@@ -5076,7 +5076,7 @@ STR_AI_CONFIG_GAMELIST_TOOLTIP                                  :{BLACK}Skript, 
 STR_AI_CONFIG_AILIST_TOOLTIP                                    :{BLACK}AI, ktoré budú načítané v ďalšiej hre
 STR_AI_CONFIG_HUMAN_PLAYER                                      :Človek
 STR_AI_CONFIG_RANDOM_AI                                         :Náhodná AI
-STR_AI_CONFIG_NONE                                              :(žiadne)
+STR_AI_CONFIG_NONE                                              :(Žiadne)
 STR_AI_CONFIG_NAME_VERSION                                      :{STRING} {YELLOW}v{NUM}
 STR_AI_CONFIG_MAX_COMPETITORS                                   :{LTBLUE}Maximálny počet konkurentov: {ORANGE}{COMMA}
 STR_AI_CONFIG_COMPETITORS_INTERVAL                              :{LTBLUE}Interval medzi začiatkami súperov: {ORANGE}{COMMA} minút{P a y ""}
@@ -5162,17 +5162,17 @@ STR_MESSAGE_ESTIMATED_COST                                      :{WHITE}Odhadova
 STR_MESSAGE_ESTIMATED_INCOME                                    :{WHITE}Odhadovaný zisk: {CURRENCY_LONG}
 
 # Saveload messages
-STR_ERROR_SAVE_STILL_IN_PROGRESS                                :{WHITE}Ukladanie hry ešte beží,{}počkajte prosím na dokončenie!
-STR_ERROR_AUTOSAVE_FAILED                                       :{WHITE}Automatické ukladanie zlyhalo
+STR_ERROR_SAVE_STILL_IN_PROGRESS                                :Ukladanie hry ešte beží,{}počkajte prosím na dokončenie!
+STR_ERROR_AUTOSAVE_FAILED                                       :Automatické ukladanie zlyhalo
 STR_ERROR_UNABLE_TO_READ_DRIVE                                  :{BLACK}Zariadenie je nečitateľné
-STR_ERROR_GAME_SAVE_FAILED                                      :{WHITE}Uloženie hry zlyhalo...
+STR_ERROR_GAME_SAVE_FAILED                                      :Uloženie hry zlyhalo...
 STR_ERROR_UNABLE_TO_DELETE_FILE                                 :Súbor sa nedá vymazať
 STR_ERROR_CANNOT_CREATE_DIRECTORY                               :Nie je možné vytvoriť priečinok...
 STR_ERROR_DIRECTORY_NAME_IN_USE                                 :Súbor alebo priečinok s týmto názvom už existuje
 STR_ERROR_DIRECTORY_ILLEGAL_NAME                                :Názov priečinka nesmie obsahovať špeciálne znaky
 STR_ERROR_DIRECTORY_LEADING_DOT                                 :Názov priečinka sa nemôže začínať bodkou
 STR_ERROR_DIRECTORY_PERMISSION_DENIED                           :Nemáte oprávnenie vytvoriť tu priečinok
-STR_ERROR_GAME_LOAD_FAILED                                      :{WHITE}Nahratie hry zlyhalo...
+STR_ERROR_GAME_LOAD_FAILED                                      :Nahratie hry zlyhalo...
 STR_GAME_SAVELOAD_ERROR_BROKEN_INTERNAL_ERROR                   :Interná chyba: {STRING}
 STR_GAME_SAVELOAD_ERROR_BROKEN_SAVEGAME                         :Poškodená uložená hra - {STRING}
 STR_GAME_SAVELOAD_ERROR_TOO_NEW_SAVEGAME                        :Hra bola uložená vo vyššej verzii
@@ -5184,16 +5184,16 @@ STR_GAME_SAVELOAD_NOT_AVAILABLE                                 :<nedostupné>
 STR_WARNING_LOADGAME_REMOVED_TRAMS                              :{WHITE}Hra bola uložená vo verzii bez električiek. Vsetky električky boli odstránené
 
 # Map generation messages
-STR_ERROR_COULD_NOT_CREATE_TOWN                                 :{WHITE}Generovanie mapy zrušené...{}... žiadne vhodné lokality mesta
+STR_ERROR_COULD_NOT_CREATE_TOWN                                 :Generovanie mapy prerušené...{}... žiadne vhodné lokality pre mestá
 STR_ERROR_NO_TOWN_IN_SCENARIO                                   :tento scenár neobsahuje žiadne mesto
 
-STR_ERROR_PNGMAP                                                :{WHITE}Nie je možné načítať krajinu z PNG súboru...
-STR_ERROR_PNGMAP_FILE_NOT_FOUND                                 :{WHITE}... subor nenájdený
-STR_ERROR_PNGMAP_IMAGE_TYPE                                     :{WHITE}... nie je možné zkonvertovať formát obrázku. Potrebné 8 alebo 24 bitové PNG
-STR_ERROR_PNGMAP_MISC                                           :{WHITE}... niečo sa pokazilo (pravdepodobne poškodený súbor)
+STR_ERROR_PNGMAP                                                :Nie je možné načítať krajinu z PNG súboru...
+STR_ERROR_PNGMAP_FILE_NOT_FOUND                                 :súbor nebol nájdený
+STR_ERROR_PNGMAP_IMAGE_TYPE                                     :nie je možné skonvertovať typ obrázku. Potrebné 8 alebo 24-bitové PNG
+STR_ERROR_PNGMAP_MISC                                           :niečo sa pokazilo (pravdepodobne poškodený súbor)
 
-STR_ERROR_BMPMAP                                                :{WHITE}Nie je možné načítať krajinu z BMP súboru...
-STR_ERROR_BMPMAP_IMAGE_TYPE                                     :{WHITE}... nie je možné zkonvertovať formát obrázku
+STR_ERROR_BMPMAP                                                :Nie je možné načítať krajinu z BMP súboru...
+STR_ERROR_BMPMAP_IMAGE_TYPE                                     :nepodarilo sa skonvertovať typ obrázka
 
 STR_ERROR_HEIGHTMAP_TOO_LARGE                                   :obrázok je veľmi veľký
 
@@ -5207,9 +5207,9 @@ STR_WARNING_FALLBACK_SOUNDSET                                   :{WHITE}Bola ná
 STR_WARNING_SCREENSHOT_SIZE_CAPTION                             :{WHITE}Obrovská snímka
 STR_WARNING_SCREENSHOT_SIZE_MESSAGE                             :{YELLOW}Snímka bude mať rozlíšenie {COMMA} x {COMMA} pixelov. Jej vytvorenie ale môže chvíľu trvať. Naozaj chcete pokračovať?
 
-STR_MESSAGE_HEIGHTMAP_SUCCESSFULLY                              :{WHITE}Výšková mapa úspešne uložená ako '{STRING}'. Najvyšší vrchol je {NUM}
-STR_MESSAGE_SCREENSHOT_SUCCESSFULLY                             :{WHITE}Snímka bola uložená na disk ako '{STRING}'
-STR_ERROR_SCREENSHOT_FAILED                                     :{WHITE}Uloženie snímky zlyhalo!
+STR_MESSAGE_HEIGHTMAP_SUCCESSFULLY                              :Výšková mapa úspešne uložená ako '{STRING}'. Najvyšší vrchol je {NUM}
+STR_MESSAGE_SCREENSHOT_SUCCESSFULLY                             :Snímka bola uložená na disk ako '{STRING}'
+STR_ERROR_SCREENSHOT_FAILED                                     :Uloženie snímky zlyhalo!
 
 # Error message titles
 STR_ERROR_MESSAGE_CAPTION                                       :{YELLOW}Správa
@@ -5220,18 +5220,18 @@ STR_ERROR_OFF_EDGE_OF_MAP                                       :za okrajom mapy
 STR_ERROR_TOO_CLOSE_TO_EDGE_OF_MAP                              :príliš blízko okraja mapy.
 STR_ERROR_NOT_ENOUGH_CASH_REQUIRES_CURRENCY                     :malá hotovosť - potrebných {CURRENCY_LONG}
 STR_ERROR_FLAT_LAND_REQUIRED                                    :potrebuješ rovný terén
-STR_ERROR_LAND_SLOPED_IN_WRONG_DIRECTION                        :{WHITE}Teren ma nevhodny sklon
-STR_ERROR_CAN_T_DO_THIS                                         :{WHITE}Nemôže to vykonať...
+STR_ERROR_LAND_SLOPED_IN_WRONG_DIRECTION                        :terén má nevhodný sklon
+STR_ERROR_CAN_T_DO_THIS                                         :Nemožno to vykonať...
 STR_ERROR_BUILDING_MUST_BE_DEMOLISHED                           :budovu musíš najskôr zbúrať
 STR_ERROR_BUILDING_IS_PROTECTED                                 :budova je chránená
 STR_ERROR_CAN_T_CLEAR_THIS_AREA                                 :Oblasť nie je možné vyčistiť...
 STR_ERROR_SITE_UNSUITABLE                                       :nevhodné miesto
 STR_ERROR_ALREADY_BUILT                                         :už bolo vybudované
-STR_ERROR_OWNED_BY                                              :{WHITE}... vlastníkom je {STRING}
+STR_ERROR_OWNED_BY                                              :vlastníkom je {STRING}
 STR_ERROR_AREA_IS_OWNED_BY_ANOTHER                              :oblasť vlastní iná spoločnosť
-STR_ERROR_TERRAFORM_LIMIT_REACHED                               :{WHITE}... limit úpravy terénu dosiahnutý
+STR_ERROR_TERRAFORM_LIMIT_REACHED                               :limit úprav terénu dosiahnutý
 STR_ERROR_CLEARING_LIMIT_REACHED                                :limit čistenia políčok dosiahnutý
-STR_ERROR_TREE_PLANT_LIMIT_REACHED                              :{WHITE}... dosiahol si limit sadenia stromov
+STR_ERROR_TREE_PLANT_LIMIT_REACHED                              :dosiahnutý limit pre výsadbu stromov
 STR_ERROR_NAME_MUST_BE_UNIQUE                                   :meno musí byť jedinečné
 STR_ERROR_GENERIC_OBJECT_IN_THE_WAY                             :{STRING} v ceste
 STR_ERROR_NOT_ALLOWED_WHILE_PAUSED                              :nie je povolené, ak je hra pozastavená
@@ -5240,15 +5240,15 @@ STR_ERROR_NOT_ALLOWED_WHILE_PAUSED                              :nie je povolen�
 STR_ERROR_LOCAL_AUTHORITY_REFUSES_TO_ALLOW_THIS                 :Samospráva mesta {TOWN} to nedovolí
 STR_ERROR_LOCAL_AUTHORITY_REFUSES_AIRPORT                       :Samospráva mesta {TOWN} odmieta povoliť výstavbu ďalšieho letiska.
 STR_ERROR_LOCAL_AUTHORITY_REFUSES_NOISE                         :Samospráva mesta {TOWN} odmieta povoliť výstavbu ďalšieho letiska kvôli obavám z hluku
-STR_ERROR_BRIBE_FAILED                                          :{WHITE}Tvoj pokus o podplácanie bol odhalený vyšetrovateľom
+STR_ERROR_BRIBE_FAILED                                          :Váš pokus o podplácanie bol odhalený regionálnym vyšetrovateľom
 
 # Levelling errors
-STR_ERROR_CAN_T_RAISE_LAND_HERE                                 :{WHITE}Nemôžete tu zvýšiť terén...
+STR_ERROR_CAN_T_RAISE_LAND_HERE                                 :Nemôžete tu zvýšiť terén...
 STR_ERROR_CAN_T_LOWER_LAND_HERE                                 :Nemôžete tu znížiť terén...
 STR_ERROR_CAN_T_LEVEL_LAND_HERE                                 :Nemôžete tu upraviť terén...
-STR_ERROR_EXCAVATION_WOULD_DAMAGE                               :{WHITE}Vyhĺbenie by poškodilo tunel
+STR_ERROR_EXCAVATION_WOULD_DAMAGE                               :výkop by poškodil tunel
 STR_ERROR_ALREADY_AT_SEA_LEVEL                                  :už na úrovni mora
-STR_ERROR_TOO_HIGH                                              :{WHITE}... príliš vysoko
+STR_ERROR_TOO_HIGH                                              :príliš vysoko
 STR_ERROR_ALREADY_LEVELLED                                      :už vyrovnané
 STR_ERROR_BRIDGE_TOO_HIGH_AFTER_LOWER_LAND                      :potom by most nad ním bol príliš vysoko.
 STR_ERROR_MUST_DEMOLISH_RIVER_FIRST                             :najprv treba odstrániť rieku
@@ -5257,13 +5257,13 @@ STR_ERROR_MUST_DEMOLISH_RIVER_FIRST                             :najprv treba od
 STR_ERROR_CAN_T_CHANGE_COMPANY_NAME                             :Názov spoločnosti sa nedá zmeniť...
 STR_ERROR_CAN_T_CHANGE_PRESIDENT                                :Meno prezidenta sa nedá zmeniť...
 
-STR_ERROR_MAXIMUM_PERMITTED_LOAN                                :{WHITE}... úverovy limit je {CURRENCY_LONG}
+STR_ERROR_MAXIMUM_PERMITTED_LOAN                                :úverovy limit je {CURRENCY_LONG}
 STR_ERROR_CAN_T_BORROW_ANY_MORE_MONEY                           :Nemôžete si požičať viac peňazí...
-STR_ERROR_LOAN_ALREADY_REPAID                                   :{WHITE}... úver už bol splatený
-STR_ERROR_CURRENCY_REQUIRED                                     :{WHITE}... Potrebuješ {CURRENCY_LONG}
-STR_ERROR_CAN_T_REPAY_LOAN                                      :{WHITE}Úver sa nedá splatiť...
-STR_ERROR_INSUFFICIENT_FUNDS                                    :{WHITE}Nie je možné presunúť peniaze, ktoré sú požičané z banky...
-STR_ERROR_CAN_T_GIVE_MONEY                                      :{WHITE}Nie je možné presunúť peniaze tejto spoločnosti...
+STR_ERROR_LOAN_ALREADY_REPAID                                   :úver už bol splatený
+STR_ERROR_CURRENCY_REQUIRED                                     :Potrebných {CURRENCY_LONG}
+STR_ERROR_CAN_T_REPAY_LOAN                                      :Úver sa nedá splatiť...
+STR_ERROR_INSUFFICIENT_FUNDS                                    :Nie je možné rozdávať peniaze, ktoré sú požičané z banky...
+STR_ERROR_CAN_T_GIVE_MONEY                                      :Nie je možné presunúť peniaze do tejto spoločnosti...
 STR_ERROR_CAN_T_BUY_COMPANY                                     :Spoločnosť nie je možné kúpiť ...
 STR_ERROR_CAN_T_BUILD_COMPANY_HEADQUARTERS                      :Nemôžete tu postaviť sídlo spoločnosti...
 
@@ -5271,11 +5271,11 @@ STR_ERROR_CAN_T_BUILD_COMPANY_HEADQUARTERS                      :Nemôžete tu p
 STR_ERROR_CAN_T_GENERATE_TOWN                                   :Nie je možné postaviť viac miest...
 STR_ERROR_CAN_T_RENAME_TOWN                                     :Mesto nemožno premenovať...
 STR_ERROR_CAN_T_FOUND_TOWN_HERE                                 :Nemôžete tu založiť mesto...
-STR_ERROR_CAN_T_EXPAND_TOWN                                     :{WHITE}Nemožno rozšíriť mesto...
+STR_ERROR_CAN_T_EXPAND_TOWN                                     :Nemožno rozšíriť mesto...
 STR_ERROR_TOO_CLOSE_TO_ANOTHER_TOWN                             :príliš blízko iného mesta
 STR_ERROR_TOO_MANY_TOWNS                                        :priveľa miest
 STR_ERROR_NO_SPACE_FOR_TOWN                                     :na mape už nie je žiadne miesto.
-STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :{WHITE}Prebiehajú cestné práce
+STR_ERROR_ROAD_WORKS_IN_PROGRESS                                :prebiehajú cestné práce
 STR_ERROR_TOWN_CAN_T_DELETE                                     :Toto mesto nie je možné odstrániť...{}{}Stanica alebo depo sú naviazané na toto mesto, alebo parcela vo vlastníctve mesta nemôže byť odstránená
 STR_ERROR_STATUE_NO_SUITABLE_PLACE                              :v centre mesta sa nenachádza žiadne vhodné miesto pre sochu
 STR_ERROR_CAN_T_BUILD_HOUSE                                     :Dom nie je možné postaviť...
@@ -5285,22 +5285,22 @@ STR_ERROR_TOO_MANY_INDUSTRIES                                   :priveľa priemy
 STR_ERROR_CAN_T_GENERATE_INDUSTRIES                             :Nemožno vygenerovať priemysel...
 STR_ERROR_CAN_T_BUILD_HERE                                      :{STRING} sa tu nedá postaviť...
 STR_ERROR_CAN_T_CONSTRUCT_THIS_INDUSTRY                         :Nemôžete tu postaviť tento typ priemyslu...
-STR_ERROR_CAN_T_PROSPECT_INDUSTRY                               :{WHITE}Nemôžem hľadať priemysel...
-STR_ERROR_INDUSTRY_TOO_CLOSE                                    :{WHITE}... príliš blízko iného priemyslu
-STR_ERROR_MUST_FOUND_TOWN_FIRST                                 :{WHITE}... najskôr je potrebné založiť mesto
+STR_ERROR_CAN_T_PROSPECT_INDUSTRY                               :Nemožno vyhľadať nálezisko...
+STR_ERROR_INDUSTRY_TOO_CLOSE                                    :príliš blízko iného priemyslu
+STR_ERROR_MUST_FOUND_TOWN_FIRST                                 :najskôr je potrebné založiť mesto
 STR_ERROR_ONLY_ONE_ALLOWED_PER_TOWN                             :povolené len jedno pre každé mesto
 STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS_WITH_POPULATION_OF_1200    :môže byť postavené len v mestách s populáciou aspoň 1200 obyvateľov
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_RAINFOREST                       :{WHITE}... môže byť postavené len v dažďovom pralese
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_DESERT                           :{WHITE}... môže byť postavené len v púšti
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS                            :{WHITE}... môže byť postavené len v meste (namiesto budov)
-STR_ERROR_CAN_ONLY_BE_BUILT_NEAR_TOWN_CENTER                    :{WHITE}... môže byť postavené len v blízkosti centra mesta
-STR_ERROR_CAN_ONLY_BE_BUILT_IN_LOW_AREAS                        :{WHITE}... môže byť postavené len v nízkych oblastiach
-STR_ERROR_CAN_ONLY_BE_POSITIONED                                :{G=s}{WHITE}... môže byť umiestnené len v blízkosti okrajov mapy
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_RAINFOREST                       :možno postaviť iba v oblastiach dažďových pralesov
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_DESERT                           :možno postaviť iba v púštnych oblastiach
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_TOWNS                            :možno postaviť iba v mestách (namiesto domov)
+STR_ERROR_CAN_ONLY_BE_BUILT_NEAR_TOWN_CENTER                    :možno postaviť len v blízkosti centra mesta
+STR_ERROR_CAN_ONLY_BE_BUILT_IN_LOW_AREAS                        :možno postaviť iba v nízko položených oblastiach
+STR_ERROR_CAN_ONLY_BE_POSITIONED                                :možno miestniť len v blízkosti okrajov mapy
 STR_ERROR_FOREST_CAN_ONLY_BE_PLANTED                            :les sa môže sadiť len nad hranicou snehu
-STR_ERROR_CAN_ONLY_BE_BUILT_ABOVE_SNOW_LINE                     :{WHITE}... môže byť postavené len nad hranicou snehu
-STR_ERROR_CAN_ONLY_BE_BUILT_BELOW_SNOW_LINE                     :{WHITE}... môže byť postavené len pod hranicou snehu
+STR_ERROR_CAN_ONLY_BE_BUILT_ABOVE_SNOW_LINE                     :možno postaviť iba nad hranicou snehu
+STR_ERROR_CAN_ONLY_BE_BUILT_BELOW_SNOW_LINE                     :možno postaviť iba pod hranicou snehu
 
-STR_ERROR_PROSPECTING_WAS_UNLUCKY                               :financovanie skončilo neúspechom; skúste to znova
+STR_ERROR_PROSPECTING_WAS_UNLUCKY                               :hľadanie náleziska skončilo neúspechom; skúste to znova
 STR_ERROR_NO_SUITABLE_PLACES_FOR_PROSPECTING                    :nenašlo sa žiadne perspektívne nálezisko pre tento priemysel
 STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES                     :Nenašli sa žiadne vhodné miesta pre '{STRING}'
 STR_ERROR_NO_SUITABLE_PLACES_FOR_INDUSTRIES_EXPLANATION         :Pre získanie lepšej mapy zmeňte parametre jej generovania
@@ -5315,9 +5315,9 @@ STR_ERROR_CAN_T_BUILD_DOCK_HERE                                 :Nemôžete tu p
 STR_ERROR_CAN_T_BUILD_AIRPORT_HERE                              :Nemôžete tu postaviť letisko...
 
 STR_ERROR_ADJOINS_MORE_THAN_ONE_EXISTING                        :susedí s viacerými stanicami/vykládkami
-STR_ERROR_STATION_TOO_SPREAD_OUT                                :{WHITE}... stanica je príliš veľká
-STR_ERROR_STATION_DISALLOWED_NUMBER_TRACKS                      :V stanici je príliš veľa kolají.
-STR_ERROR_STATION_DISALLOWED_LENGTH                             :Príliš dlhá stanica.
+STR_ERROR_STATION_TOO_SPREAD_OUT                                :stanica je príliš rozľahlá
+STR_ERROR_STATION_DISALLOWED_NUMBER_TRACKS                      :v stanici je príliš veľa kolají
+STR_ERROR_STATION_DISALLOWED_LENGTH                             :príliš dlhá stanica
 STR_ERROR_TOO_MANY_STATIONS_LOADING                             :priveľa staníc/vykládok
 STR_ERROR_TOO_MANY_STATION_SPECS                                :priveľa častí vlakovej stanice
 STR_ERROR_TOO_MANY_BUS_STOPS                                    :priveľa autobusových zastávok
@@ -5333,20 +5333,20 @@ STR_ERROR_DRIVE_THROUGH_JUNCTION                                :priebežné zas
 
 # Station destruction related errors
 STR_ERROR_CAN_T_REMOVE_PART_OF_STATION                          :Nemožno odstrániť časť stanice...
-STR_ERROR_MUST_REMOVE_RAILWAY_STATION_FIRST                     :{WHITE}Je potrebné najprv odstrániť železničnú stanicu
+STR_ERROR_MUST_REMOVE_RAILWAY_STATION_FIRST                     :najprv treba odstrániť železničnú stanicu
 STR_ERROR_CAN_T_REMOVE_BUS_STATION                              :Nemôžeš odstrániť autobusovú stanicu...
 STR_ERROR_CAN_T_REMOVE_TRUCK_STATION                            :Nemôžeš odstrániť nakladaciu rampu...
 STR_ERROR_CAN_T_REMOVE_PASSENGER_TRAM_STATION                   :Nemôžeš odstrániť osobnú električkovú stanicu...
 STR_ERROR_CAN_T_REMOVE_CARGO_TRAM_STATION                       :Nemôžeš odstrániť nákladnú električkovú stanicu...
-STR_ERROR_MUST_REMOVE_ROAD_STOP_FIRST                           :{WHITE}Najprv treba odstrániť zastávku na ceste
+STR_ERROR_MUST_REMOVE_ROAD_STOP_FIRST                           :najprv treba z cesty odstrániť zastávku
 STR_ERROR_THERE_IS_NO_STATION                                   :nenašla sa stanica
 
-STR_ERROR_MUST_DEMOLISH_RAILROAD                                :{WHITE}Železničnú stanicu musíš najskôr zbúrať
+STR_ERROR_MUST_DEMOLISH_RAILROAD                                :najskôr musíš zbúrať železničnú stanicu
 STR_ERROR_MUST_DEMOLISH_BUS_STATION_FIRST                       :stanicu musíš najskôr zbúrať
-STR_ERROR_MUST_DEMOLISH_TRUCK_STATION_FIRST                     :{WHITE}Vykládku musíš najskôr zbúrať
+STR_ERROR_MUST_DEMOLISH_TRUCK_STATION_FIRST                     :vykládku musíš najskôr zbúrať
 STR_ERROR_MUST_DEMOLISH_PASSENGER_TRAM_STATION_FIRST            :musíš najskôr zbúrať osobnú električkovú stanicu
-STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :{WHITE}Musíš najskôr zbúrať nákladnú električkovú stanicu
-STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :{WHITE}Prístav musí byť najskôr zbúraný
+STR_ERROR_MUST_DEMOLISH_CARGO_TRAM_STATION_FIRST                :najskôr treba zbúrať nákladnú električkovú stanicu
+STR_ERROR_MUST_DEMOLISH_DOCK_FIRST                              :najskôr musí byť zbúraný prístav
 STR_ERROR_MUST_DEMOLISH_AIRPORT_FIRST                           :letisko musíš najskôr zbúrať
 
 # Waypoint related errors
@@ -5355,16 +5355,16 @@ STR_ERROR_TOO_CLOSE_TO_ANOTHER_WAYPOINT                         :príliš blízk
 
 STR_ERROR_CAN_T_BUILD_RAIL_WAYPOINT                             :Tu nie je možné postaviť železničný smerový bod...
 STR_ERROR_CAN_T_BUILD_ROAD_WAYPOINT                             :Tu nemožno umiestniť smerový bod...
-STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :{WHITE}Nemôžete tu umiestniť bóju...
+STR_ERROR_CAN_T_POSITION_BUOY_HERE                              :Nemôžete tu umiestniť bóju...
 STR_ERROR_CAN_T_CHANGE_WAYPOINT_NAME                            :Názov smerového bodu sa nedá zmeniť...
 STR_ERROR_CAN_T_MOVE_WAYPOINT_NAME                              :Značku smerového bodu nemožno premiestniť...
 
 STR_ERROR_CAN_T_REMOVE_RAIL_WAYPOINT                            :Tu nie je možné odstrániť železničný smerový bod...
 STR_ERROR_CAN_T_REMOVE_ROAD_WAYPOINT                            :Tu nie je možné odstrániť cestný smerový bod...
-STR_ERROR_MUST_REMOVE_RAILWAYPOINT_FIRST                        :{WHITE}Najprv musí byť odstránený železničný smerový bod
+STR_ERROR_MUST_REMOVE_RAILWAYPOINT_FIRST                        :najprv musí byť odstránený železničný smerový bod
 STR_ERROR_MUST_REMOVE_ROADWAYPOINT_FIRST                        :najprv treba odstrániť cestný smerový bod
-STR_ERROR_BUOY_IN_THE_WAY                                       :{WHITE}... bója v ceste
-STR_ERROR_BUOY_IS_IN_USE                                        :{WHITE}... bóju používa iná spoločnosť!
+STR_ERROR_BUOY_IN_THE_WAY                                       :bója v ceste
+STR_ERROR_BUOY_IS_IN_USE                                        :bóju používa iná spoločnosť!
 
 # Depot related errors
 STR_ERROR_CAN_T_BUILD_TRAIN_DEPOT                               :Nemôžete tu postaviť vlakové depo...
@@ -5375,30 +5375,30 @@ STR_ERROR_CAN_T_BUILD_SHIP_DEPOT                                :Nemôžete tu p
 STR_ERROR_CAN_T_RENAME_DEPOT                                    :Depo sa nedá premenovať...
 
 STR_ERROR_TRAIN_MUST_BE_STOPPED_INSIDE_DEPOT                    :musí byť zastavený v depe
-STR_ERROR_ROAD_VEHICLE_MUST_BE_STOPPED_INSIDE_DEPOT             :{WHITE}... musí byť zastavený v garáži
-STR_ERROR_SHIP_MUST_BE_STOPPED_INSIDE_DEPOT                     :{WHITE}... musí byť zastavená v lodenici
+STR_ERROR_ROAD_VEHICLE_MUST_BE_STOPPED_INSIDE_DEPOT             :musí byť zastavený v depe
+STR_ERROR_SHIP_MUST_BE_STOPPED_INSIDE_DEPOT                     :musí byť zastavená v lodenici
 STR_ERROR_AIRCRAFT_MUST_BE_STOPPED_INSIDE_HANGAR                :musí byť zastavené v hangári
 
-STR_ERROR_TRAINS_CAN_ONLY_BE_ALTERED_INSIDE_A_DEPOT             :{WHITE}Vlaky sa dajú nahradiť len v depe
+STR_ERROR_TRAINS_CAN_ONLY_BE_ALTERED_INSIDE_A_DEPOT             :vlaky možno upravovať len vtedy, keď stoja v depe
 STR_ERROR_TRAIN_TOO_LONG                                        :vlak je príliš dlhý
 STR_ERROR_CAN_T_REVERSE_DIRECTION_RAIL_VEHICLE                  :Nemôžem otočiť vozidlo naopak...
 STR_ERROR_CAN_T_REVERSE_DIRECTION_RAIL_VEHICLE_MULTIPLE_UNITS   :zložené z viacerých jednotiek
-STR_ERROR_INCOMPATIBLE_RAIL_TYPES                               :Nekompatibilné typy koľají
+STR_ERROR_INCOMPATIBLE_RAIL_TYPES                               :nekompatibilné typy koľajníc
 
-STR_ERROR_CAN_T_MOVE_VEHICLE                                    :{WHITE}Nemožno posúvať vozidlo...
-STR_ERROR_REAR_ENGINE_FOLLOW_FRONT                              :{WHITE}Zadný stroj vždy doprevádza svoj druhý stroj vpredu
+STR_ERROR_CAN_T_MOVE_VEHICLE                                    :Nemožno posunúť vozidlo...
+STR_ERROR_REAR_ENGINE_FOLLOW_FRONT                              :zadný stroj vždy nasleduje svoj náprotivok vpredu
 STR_ERROR_UNABLE_TO_FIND_ROUTE_TO                               :nepodarilo sa nájsť trasu k miestnemu depu
 STR_ERROR_UNABLE_TO_FIND_LOCAL_DEPOT                            :nepodarilo sa nájsť miestne depo
 STR_ERROR_UNABLE_TO_FIND_LOCAL_HANGAR                           :nedokáže nájsť miestny hangár
 
-STR_ERROR_DEPOT_WRONG_DEPOT_TYPE                                :Nesprávny typ depa
+STR_ERROR_DEPOT_WRONG_DEPOT_TYPE                                :nesprávny typ depa
 
 # Depot unbunching related errors
-STR_ERROR_UNBUNCHING_ONLY_ONE_ALLOWED                           :môže mať len jeden príkaz na rozdelenie zhluku vozidiel
-STR_ERROR_UNBUNCHING_NO_FULL_LOAD                               :{WHITE}... nemôžeš použiť príkaz k plnému naloženiu pokial má vozidlo zdielaný príkaz
-STR_ERROR_UNBUNCHING_NO_UNBUNCHING_FULL_LOAD                    :{WHITE}... nemôžeš rozplánovať vozidlá s príkazmi na plné naloženie
-STR_ERROR_UNBUNCHING_NO_CONDITIONAL                             :{WHITE}... nemôžeš použiť podmienený príkaz pokial má vozidlo zdielaný príkaz
-STR_ERROR_UNBUNCHING_NO_UNBUNCHING_CONDITIONAL                  :{WHITE}... nemôžeš rozplánovať vozidlá s podmieneným príkazom
+STR_ERROR_UNBUNCHING_ONLY_ONE_ALLOWED                           :môže mať len jeden príkaz na rozptýlenie zhluku vozidiel
+STR_ERROR_UNBUNCHING_NO_FULL_LOAD                               :príkaz k plnému naloženiu nemôžno použiť, pokiaľ má vozidlo príkaz na rozptýlenie
+STR_ERROR_UNBUNCHING_NO_UNBUNCHING_FULL_LOAD                    :nemožno rozptýliť zhluk vozidiel, ak majú príkaz plne naložiť
+STR_ERROR_UNBUNCHING_NO_CONDITIONAL                             :podmienený príkaz nemôžno použiť, pokiaľ má vozidlo príkaz na rozptýlenie
+STR_ERROR_UNBUNCHING_NO_UNBUNCHING_CONDITIONAL                  :nemožno rozptýliť zhluk vozidiel, ak majú podmienený príkaz
 
 # Autoreplace related errors
 STR_ERROR_TRAIN_TOO_LONG_AFTER_REPLACEMENT                      :{VEHICLE} je po výmene príliš dlhé
@@ -5408,26 +5408,26 @@ STR_ERROR_AUTOREPLACE_INCOMPATIBLE_CARGO                        :Nové vozidlo n
 STR_ERROR_AUTOREPLACE_INCOMPATIBLE_REFIT                        :Nové vozidlo nemôže uskutočniť prestavbu v príkaze {NUM}
 
 # Rail construction errors
-STR_ERROR_IMPOSSIBLE_TRACK_COMBINATION                          :{WHITE}Nemožná kombinácia trate
-STR_ERROR_MUST_REMOVE_SIGNALS_FIRST                             :{WHITE}Najskôr je potrebné odstrániť návestidlá
+STR_ERROR_IMPOSSIBLE_TRACK_COMBINATION                          :nemožná kombinácia tratí
+STR_ERROR_MUST_REMOVE_SIGNALS_FIRST                             :najskôr je potrebné odstrániť návestidlá
 STR_ERROR_NO_SUITABLE_RAILROAD_TRACK                            :žiadne vhodné železničné koľaje
-STR_ERROR_MUST_REMOVE_RAILROAD_TRACK                            :{WHITE}Musíš najskôr odstrániť železničné koľaje
+STR_ERROR_MUST_REMOVE_RAILROAD_TRACK                            :najskôr treba odstrániť železničné koľaje
 STR_ERROR_CROSSING_ON_ONEWAY_ROAD                               :cesta je jednosmerná alebo blokovaná
-STR_ERROR_CROSSING_DISALLOWED_RAIL                              :{WHITE}Nie sú povolené priecestia pre tento typ železnice
-STR_ERROR_CROSSING_DISALLOWED_ROAD                              :{WHITE}Nie sú povolené priecestia pre tento typ cesty
+STR_ERROR_CROSSING_DISALLOWED_RAIL                              :priecestia nie sú povolené pre tento typ železnice
+STR_ERROR_CROSSING_DISALLOWED_ROAD                              :priecestia nie sú povolené pre tento typ cesty
 STR_ERROR_CAN_T_BUILD_SIGNALS_HERE                              :Nemôžete tu umiestniť návestidlá...
 STR_ERROR_CAN_T_BUILD_RAILROAD_TRACK                            :Nemôžete tu postaviť železničnú trať...
 STR_ERROR_CAN_T_REMOVE_RAILROAD_TRACK                           :Nemôžeš odtiaľto odstrániť železničné koľaje...
 STR_ERROR_CAN_T_REMOVE_SIGNALS_FROM                             :Nemôžeš odtiaľto odstrániť návestidlá...
-STR_ERROR_SIGNAL_CAN_T_CONVERT_SIGNALS_HERE                     :{WHITE}Tu nie je možné zameniť návestidlá...
+STR_ERROR_SIGNAL_CAN_T_CONVERT_SIGNALS_HERE                     :Tu nie je možné zameniť návestidlá...
 STR_ERROR_THERE_IS_NO_RAILROAD_TRACK                            :nenašli sa železničné koľaje
-STR_ERROR_THERE_ARE_NO_SIGNALS                                  :{WHITE}... nenašli sa návestidlá
+STR_ERROR_THERE_ARE_NO_SIGNALS                                  :nenašli sa návestidlá
 
 STR_ERROR_CAN_T_CONVERT_RAIL                                    :Nemôžete tu konvertovať železnicu...
 
 # Road construction errors
-STR_ERROR_MUST_REMOVE_ROAD_FIRST                                :{WHITE}Najprv treba odstrániť cestu
-STR_ERROR_ONEWAY_ROADS_CAN_T_HAVE_JUNCTION                      :{WHITE}... na jednosmerných cestách nie sú dovolené križovatky
+STR_ERROR_MUST_REMOVE_ROAD_FIRST                                :najprv treba odstrániť cestu
+STR_ERROR_ONEWAY_ROADS_CAN_T_HAVE_JUNCTION                      :jednosmerné cesty nemôžu mať križovatky
 STR_ERROR_CAN_T_BUILD_ROAD_HERE                                 :Nemôžete tu postaviť cestu...
 STR_ERROR_CAN_T_BUILD_TRAMWAY_HERE                              :Nemôžete tu postaviť električkovú trať...
 STR_ERROR_CAN_T_REMOVE_ROAD_FROM                                :Nemôžeš odtiaľto odstrániť cestu...
@@ -5442,31 +5442,31 @@ STR_ERROR_NO_SUITABLE_TRAMWAY                                   :žiadna použit
 # Waterway construction errors
 STR_ERROR_CAN_T_BUILD_CANALS                                    :Tu nemôžete postaviť vodný kanál...
 STR_ERROR_CAN_T_BUILD_LOCKS                                     :Tu nemôžete postaviť stavidlá...
-STR_ERROR_CAN_T_PLACE_RIVERS                                    :{WHITE}Tu nie je možné umiestniť rieku...
-STR_ERROR_MUST_BE_BUILT_ON_WATER                                :{WHITE}... musíš postaviť na vode
+STR_ERROR_CAN_T_PLACE_RIVERS                                    :Tu nie je možné umiestniť rieku...
+STR_ERROR_MUST_BE_BUILT_ON_WATER                                :musíš postaviť na vode
 STR_ERROR_CAN_T_BUILD_ON_WATER                                  :nemôže byť postavené na vode
 STR_ERROR_CAN_T_BUILD_ON_SEA                                    :nemôže byť postavené na otvorenom mori
 STR_ERROR_CAN_T_BUILD_ON_CANAL                                  :nemôže byť postavené na vodnom kanáli
 STR_ERROR_CAN_T_BUILD_ON_RIVER                                  :nemôže byť postavené na rieke
-STR_ERROR_MUST_DEMOLISH_CANAL_FIRST                             :{WHITE}Najprv sa musí zbúrať vodný kanál
+STR_ERROR_MUST_DEMOLISH_CANAL_FIRST                             :najprv treba zbúrať vodný kanál
 STR_ERROR_CAN_T_BUILD_AQUEDUCT_HERE                             :Tu nemôžete postaviť akvadukt...
 
 # Tree related errors
-STR_ERROR_TREE_ALREADY_HERE                                     :{WHITE}... strom tu už je
-STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE                      :{WHITE}... zlý terén pre tento typ stromov
-STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :{WHITE}Nemôžete tu zasadiť stromy...
+STR_ERROR_TREE_ALREADY_HERE                                     :strom tu už je
+STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE                      :nevhodný terén pre tento druh stromov
+STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :Nemôžete tu sadiť stromy...
 
 # Bridge related errors
 STR_ERROR_CAN_T_BUILD_BRIDGE_HERE                               :Tu nemôžete postaviť most...
 STR_ERROR_MUST_DEMOLISH_BRIDGE_FIRST                            :most musíš najskôr zbúrať
-STR_ERROR_CAN_T_START_AND_END_ON                                :{WHITE}Nemožno začať a skončiť na tom istom mieste
+STR_ERROR_CAN_T_START_AND_END_ON                                :nemožno začať a skončiť na tom istom mieste
 STR_ERROR_BRIDGEHEADS_NOT_SAME_HEIGHT                           :konce mosta nie sú v rovnakej výške
 STR_ERROR_BRIDGE_TOO_LOW_FOR_TERRAIN                            :most je príliš nízky pre daný terén
-STR_ERROR_BRIDGE_TOO_HIGH_FOR_TERRAIN                           :{WHITE}Most je privysoký pre tento terén.
+STR_ERROR_BRIDGE_TOO_HIGH_FOR_TERRAIN                           :most je privysoký pre tento terén.
 STR_ERROR_START_AND_END_MUST_BE_IN                              :začiatok a koniec musia byť v rovine
 STR_ERROR_ENDS_OF_BRIDGE_MUST_BOTH                              :oba konce mosta musia byť na pevnine
-STR_ERROR_BRIDGE_TOO_LONG                                       :{WHITE}... most je príliš dlhý
-STR_ERROR_BRIDGE_THROUGH_MAP_BORDER                             :{WHITE}Most skončí za okrajom mapy
+STR_ERROR_BRIDGE_TOO_LONG                                       :most je príliš dlhý
+STR_ERROR_BRIDGE_THROUGH_MAP_BORDER                             :most by končil mimo mapy
 STR_ERROR_BRIDGE_TOO_LOW_FOR_STATION                            :most je o {HEIGHT} príliš nízky pre stanicu
 STR_ERROR_BRIDGE_TOO_LOW_FOR_ROADSTOP                           :most je o {HEIGHT} príliš nízky pre zastávku
 STR_ERROR_BRIDGE_TOO_LOW_FOR_DOCK                               :most je o {HEIGHT} príliš nízky pre prístav
@@ -5482,25 +5482,25 @@ STR_ERROR_BRIDGE_TOO_LOW_FOR_OBJECT                             :most je o {HEIG
 # Tunnel related errors
 STR_ERROR_CAN_T_BUILD_TUNNEL_HERE                               :Nemôžete tu postaviť tunel...
 STR_ERROR_SITE_UNSUITABLE_FOR_TUNNEL                            :miesto nevhodné pre vjazd do tunela
-STR_ERROR_MUST_DEMOLISH_TUNNEL_FIRST                            :{WHITE}Tunel musi byť najskôr zbúraný
+STR_ERROR_MUST_DEMOLISH_TUNNEL_FIRST                            :najskôr musíš zbúrať tunel
 STR_ERROR_ANOTHER_TUNNEL_IN_THE_WAY                             :iný tunel v ceste
 STR_ERROR_TUNNEL_THROUGH_MAP_BORDER                             :tunel končí za okrajom mapy
 STR_ERROR_UNABLE_TO_EXCAVATE_LAND                               :nedá sa vyhĺbiť terén pre druhý koniec tunela
-STR_ERROR_TUNNEL_TOO_LONG                                       :{WHITE}... tunel je príliš dlhý
+STR_ERROR_TUNNEL_TOO_LONG                                       :tunel je príliš dlhý
 
 # Object related errors
 STR_ERROR_TOO_MANY_OBJECTS                                      :priveľa objektov
 STR_ERROR_CAN_T_BUILD_OBJECT                                    :Nemožno postaviť objekt...
 STR_ERROR_OBJECT_IN_THE_WAY                                     :v ceste je prekážka
-STR_ERROR_COMPANY_HEADQUARTERS_IN                               :{WHITE}... sídlo spoločnosti v ceste
-STR_ERROR_CAN_T_PURCHASE_THIS_LAND                              :{WHITE}Tento pozemok nie je možné kúpiť...
-STR_ERROR_YOU_ALREADY_OWN_IT                                    :{WHITE}... už to vlastníš!
+STR_ERROR_COMPANY_HEADQUARTERS_IN                               :sídlo spoločnosti v ceste
+STR_ERROR_CAN_T_PURCHASE_THIS_LAND                              :Tento pozemok nie je možné kúpiť...
+STR_ERROR_YOU_ALREADY_OWN_IT                                    :už to vlastníš!
 STR_ERROR_BUILD_OBJECT_LIMIT_REACHED                            :dosiahnutý limit výstavby objektov
 
 # Group related errors
 STR_ERROR_GROUP_CAN_T_CREATE                                    :Nie je možné vytvoriť skupinu...
 STR_ERROR_GROUP_CAN_T_DELETE                                    :Nie je možné odstrániť túto skupinu...
-STR_ERROR_GROUP_CAN_T_RENAME                                    :{WHITE}Nie je možné premenovať skupinu...
+STR_ERROR_GROUP_CAN_T_RENAME                                    :Nie je možné premenovať skupinu...
 STR_ERROR_GROUP_CAN_T_SET_PARENT                                :Nie je možné nastaviť nadradenú skupinu...
 STR_ERROR_GROUP_CAN_T_SET_PARENT_RECURSION                      :slučky v hierarchii skupín nie sú povolené
 STR_ERROR_GROUP_CAN_T_REMOVE_ALL_VEHICLES                       :Nie je možné odstrániť všetky vozidlá z tejto skupiny...
@@ -5510,15 +5510,15 @@ STR_ERROR_GROUP_CAN_T_ADD_SHARED_VEHICLE                        :Zdieľané vozi
 # Generic vehicle errors
 
 ###length VEHICLE_TYPES
-STR_ERROR_TRAIN_IN_THE_WAY                                      :{WHITE}Vlak v ceste
-STR_ERROR_ROAD_VEHICLE_IN_THE_WAY                               :{WHITE}Cestné vozidlo v ceste
-STR_ERROR_SHIP_IN_THE_WAY                                       :{WHITE}Loď v ceste
+STR_ERROR_TRAIN_IN_THE_WAY                                      :vlak v ceste
+STR_ERROR_ROAD_VEHICLE_IN_THE_WAY                               :cestné vozidlo v ceste
+STR_ERROR_SHIP_IN_THE_WAY                                       :loď v ceste
 STR_ERROR_AIRCRAFT_IN_THE_WAY                                   :lietadlo v ceste
 
 ###length VEHICLE_TYPES
-STR_ERROR_RAIL_VEHICLE_NOT_AVAILABLE                            :{WHITE}Vozidlo nie je dostupné
-STR_ERROR_ROAD_VEHICLE_NOT_AVAILABLE                            :{WHITE}Vozidlo nie je dostupné
-STR_ERROR_SHIP_NOT_AVAILABLE                                    :{WHITE}Loď nie je dostupná
+STR_ERROR_RAIL_VEHICLE_NOT_AVAILABLE                            :vozidlo nie je dostupné
+STR_ERROR_ROAD_VEHICLE_NOT_AVAILABLE                            :vozidlo nie je dostupné
+STR_ERROR_SHIP_NOT_AVAILABLE                                    :loď nie je dostupná
 STR_ERROR_AIRCRAFT_NOT_AVAILABLE                                :lietadlo nie je dostupné
 
 ###length VEHICLE_TYPES
@@ -5534,15 +5534,15 @@ STR_ERROR_CAN_T_RENAME_SHIP                                     :Nemožno pomeno
 STR_ERROR_CAN_T_RENAME_AIRCRAFT                                 :Nie je možné pomenovať lietadlo...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_STOP_START_TRAIN                                :{WHITE}Nemožno zastaviť/spustiť vlak...
-STR_ERROR_CAN_T_STOP_START_ROAD_VEHICLE                         :{WHITE}Nemožno zastaviť/spustiť cestné vozidlo...
-STR_ERROR_CAN_T_STOP_START_SHIP                                 :{WHITE}Nemožno zastaviť/spustiť loď...
-STR_ERROR_CAN_T_STOP_START_AIRCRAFT                             :{WHITE}Nemožno zastaviť/spustiť lietadlo...
+STR_ERROR_CAN_T_STOP_START_TRAIN                                :Nemožno zastaviť/spustiť vlak...
+STR_ERROR_CAN_T_STOP_START_ROAD_VEHICLE                         :Nemožno zastaviť/spustiť cestné vozidlo...
+STR_ERROR_CAN_T_STOP_START_SHIP                                 :Nemožno zastaviť/spustiť loď...
+STR_ERROR_CAN_T_STOP_START_AIRCRAFT                             :Nemožno zastaviť/spustiť lietadlo...
 
 ###length VEHICLE_TYPES
 STR_ERROR_CAN_T_SEND_TRAIN_TO_DEPOT                             :Vlak sa nedá poslať do depa...
 STR_ERROR_CAN_T_SEND_ROAD_VEHICLE_TO_DEPOT                      :Cestné vozidlo nemožno poslať do garáže...
-STR_ERROR_CAN_T_SEND_SHIP_TO_DEPOT                              :{WHITE}Nemožno poslať loď do lodenice...
+STR_ERROR_CAN_T_SEND_SHIP_TO_DEPOT                              :Nemožno poslať loď do lodenice...
 STR_ERROR_CAN_T_SEND_AIRCRAFT_TO_HANGAR                         :Nemožno poslať lietadlo do hangáru...
 
 ###length VEHICLE_TYPES
@@ -5558,7 +5558,7 @@ STR_ERROR_CAN_T_RENAME_SHIP_TYPE                                :Nemožno premen
 STR_ERROR_CAN_T_RENAME_AIRCRAFT_TYPE                            :Nemožno premenovať typ lietadla...
 
 ###length VEHICLE_TYPES
-STR_ERROR_CAN_T_SELL_TRAIN                                      :{WHITE}Nemožno predať železničný vagón...
+STR_ERROR_CAN_T_SELL_TRAIN                                      :Nemožno predať železničný vagón...
 STR_ERROR_CAN_T_SELL_ROAD_VEHICLE                               :Nemožno predať vozidlo...
 STR_ERROR_CAN_T_SELL_SHIP                                       :Nemožno predať loď...
 STR_ERROR_CAN_T_SELL_AIRCRAFT                                   :Nemožno predať lietadlo...
@@ -5578,14 +5578,14 @@ STR_ERROR_CAN_T_AUTOREPLACE_AIRCRAFT                            :Lietadlo nie je
 STR_ERROR_TOO_MANY_VEHICLES_IN_GAME                             :v hre je priveľa vozidiel
 STR_ERROR_CAN_T_CHANGE_SERVICING                                :Nemožno zmeniť servisný interval...
 
-STR_ERROR_VEHICLE_IS_DESTROYED                                  :{WHITE}... vozidlo je zničené
+STR_ERROR_VEHICLE_IS_DESTROYED                                  :vozidlo bolo zničené
 
 STR_ERROR_CAN_T_CLONE_VEHICLE_LIST                              :nie všetky vozidlá sú rovnaké
 
 STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL                          :Žiadne vozidlá nebudú k dispozícii
 STR_ERROR_NO_VEHICLES_AVAILABLE_AT_ALL_EXPLANATION              :Zmeňte svoju konfiguráciu NewGRF
-STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :{WHITE}Zatiaľ nie sú dostupné žiadne vozidlá
-STR_ERROR_NO_VEHICLES_AVAILABLE_YET_EXPLANATION                 :{WHITE}Začnite novú hru po {DATE_SHORT} alebo použite NewGRF, ktoré zabezpečí vozidlá v skoršom čase
+STR_ERROR_NO_VEHICLES_AVAILABLE_YET                             :Zatiaľ nie sú dostupné žiadne vozidlá
+STR_ERROR_NO_VEHICLES_AVAILABLE_YET_EXPLANATION                 :Začnite novú hru po {DATE_SHORT} alebo použite NewGRF, ktoré zabezpečí vozidlá skôr
 
 STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_AT_ALL                    :Nie sú k dispozícii žiadne druhy ciest, ktoré by sa dali postaviť v meste
 STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_AT_ALL_EXPLANATION        :Zmeňte svoju konfiguráciu NewGRF
@@ -5593,7 +5593,7 @@ STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_YET                       :Zatiaľ nie sú
 STR_ERROR_NO_TOWN_ROADTYPES_AVAILABLE_YET_EXPLANATION           :Začnite novú hru po {DATE_SHORT} alebo použite NewGRF, ktorý sprístupňuje typy ciest, ktoré môžu mestá stavať už v skoršom období.
 
 # Specific vehicle errors
-STR_ERROR_CAN_T_MAKE_TRAIN_PASS_SIGNAL                          :{WHITE}Nemožno nechať vlak prejsť návestidlo ak hrozí nebezpečenstvo...
+STR_ERROR_CAN_T_MAKE_TRAIN_PASS_SIGNAL                          :Nemožno prinútiť vlak prejsť návestidlo, ak hrozí nebezpečenstvo...
 STR_ERROR_CAN_T_REVERSE_DIRECTION_TRAIN                         :Vlak nemožno otočiť naopak...
 STR_ERROR_TRAIN_START_NO_POWER                                  :vlak nemá energiu
 
@@ -5604,20 +5604,20 @@ STR_ERROR_AIRCRAFT_IS_IN_FLIGHT                                 :lietadlo je vo 
 # Order related errors
 STR_ERROR_NO_MORE_SPACE_FOR_ORDERS                              :nemožno zadať ďalšie príkazy
 STR_ERROR_TOO_MANY_ORDERS                                       :priveľa príkazov
-STR_ERROR_CAN_T_INSERT_NEW_ORDER                                :{WHITE}Nemožno vložiť nový príkaz...
+STR_ERROR_CAN_T_INSERT_NEW_ORDER                                :Nemožno vložiť nový príkaz...
 STR_ERROR_CAN_T_DELETE_THIS_ORDER                               :Tento príkaz nemožno vymazať...
-STR_ERROR_CAN_T_MODIFY_THIS_ORDER                               :{WHITE}Nemožno zmeniť tento príkaz...
+STR_ERROR_CAN_T_MODIFY_THIS_ORDER                               :Nemožno zmeniť tento príkaz...
 STR_ERROR_CAN_T_MOVE_THIS_ORDER                                 :Can't move this order...
 STR_ERROR_CAN_T_SKIP_ORDER                                      :Nie je možné preskočiť aktuálny príkaz...
 STR_ERROR_CAN_T_SKIP_TO_ORDER                                   :Nie je možné preskočiť na vybraný príkaz...
-STR_ERROR_CAN_T_COPY_SHARE_ORDER                                :{WHITE}... vozidlo nemôže ísť do všetkých staníc
+STR_ERROR_CAN_T_COPY_SHARE_ORDER                                :vozidlo nemôže ísť do všetkých staníc
 STR_ERROR_CAN_T_ADD_ORDER                                       :vozidlo nemôže ísť do tejto stanice
 STR_ERROR_CAN_T_ADD_ORDER_SHARED                                :vozidlo zdieľajúce tento príkaz nemôže ísť do tejto stanice
 STR_ERROR_CAN_T_COPY_ORDER_VEHICLE_LIST                         :nie všetky vozidlá majú rovnaké príkazy
 STR_ERROR_CAN_T_SHARE_ORDER_VEHICLE_LIST                        :nie všetky vozidlá zdieľajú príkazy
 
 STR_ERROR_CAN_T_SHARE_ORDER_LIST                                :Nemožno zdieľať zoznam príkazov ...
-STR_ERROR_CAN_T_STOP_SHARING_ORDER_LIST                         :{WHITE}Nie je možné prestať zdieľať zoznam príkazov...
+STR_ERROR_CAN_T_STOP_SHARING_ORDER_LIST                         :Nie je možné prestať zdieľať zoznam príkazov...
 STR_ERROR_CAN_T_COPY_ORDER_LIST                                 :Nemožno kopírovať zoznam príkazov ...
 STR_ERROR_TOO_FAR_FROM_PREVIOUS_DESTINATION                     :{WHITE}... príliš ďaleko od predchádzajúceho cieľa
 STR_ERROR_AIRCRAFT_NOT_ENOUGH_RANGE                             :lietadlo nemá dostatočný dosah
@@ -5625,7 +5625,7 @@ STR_ERROR_AIRCRAFT_NOT_ENOUGH_RANGE                             :lietadlo nemá 
 # Extra messages which go on the third line of errors, explaining why orders failed
 STR_ERROR_NO_RAIL_STATION                                       :Nenašla sa žiadna železničná stanica
 STR_ERROR_NO_BUS_STATION                                        :Nenašla sa žiadna autobusová stanica
-STR_ERROR_NO_TRUCK_STATION                                      :{WHITE}Nenašla sa žiadna nakladacia rampa
+STR_ERROR_NO_TRUCK_STATION                                      :Nenašla sa žiadna nakladacia rampa
 STR_ERROR_NO_DOCK                                               :Nenašiel sa žiadny prístav
 STR_ERROR_NO_AIRPORT                                            :Nenašlo sa žiadne letisko/heliport
 STR_ERROR_NO_STOP_COMPATIBLE_ROAD_TYPE                          :Nenašli sa žiadne zastávky s kompatibilným typom cesty
@@ -5638,15 +5638,15 @@ STR_ERROR_NO_ROAD_WAYPOINT                                      :Neexistuje žia
 STR_ERROR_NO_BUOY                                               :Nenašla sa žiadna bója
 
 # Timetable related errors
-STR_ERROR_CAN_T_TIMETABLE_VEHICLE                               :{WHITE}Vozidlu nie je možné zadať cestovný poriadok ...
+STR_ERROR_CAN_T_TIMETABLE_VEHICLE                               :Vozidlu nie je možné zadať cestovný poriadok ...
 STR_ERROR_TIMETABLE_ONLY_WAIT_AT_STATIONS                       :vozidlá môžu čakať len v staniciach
-STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :{WHITE}Toto vozidlo nezastavuje v tejto stanici.
+STR_ERROR_TIMETABLE_NOT_STOPPING_HERE                           :toto vozidlo nezastavuje v tejto stanici.
 STR_ERROR_TIMETABLE_INCOMPLETE                                  :... cestovný poriadok nie je dokončený
 STR_ERROR_TIMETABLE_NOT_STARTED                                 :cestovný poriadok ešte nezačal
 
 # Sign related errors
 STR_ERROR_TOO_MANY_SIGNS                                        :priveľa značiek
-STR_ERROR_CAN_T_PLACE_SIGN_HERE                                 :{WHITE}Tu sa nedá umiestniť popis...
+STR_ERROR_CAN_T_PLACE_SIGN_HERE                                 :Tu sa nedá umiestniť popis...
 STR_ERROR_CAN_T_CHANGE_SIGN_NAME                                :Nemožno zmeniť text popisu...
 STR_ERROR_CAN_T_DELETE_SIGN                                     :Nemožno vymazať popis...
 
