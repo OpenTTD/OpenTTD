@@ -1935,7 +1935,7 @@ static constexpr std::initializer_list<NWidgetPart> _nested_industry_cargoes_wid
 		NWidget(WWT_PUSHARROWBTN, Colours::Brown, WID_IC_NAVBACK), SetFill(0, 1), SetMinimalSize(15, 1), SetArrowWidgetTypeTip(ArrowWidgetType::Decrease, STR_TEXTFILE_NAVBACK_TOOLTIP),
 		NWidget(WWT_PUSHARROWBTN, Colours::Brown, WID_IC_NAVFORWARD), SetFill(0, 1), SetMinimalSize(15, 1), SetArrowWidgetTypeTip(ArrowWidgetType::Increase, STR_TEXTFILE_NAVFORWARD_TOOLTIP),
 		NWidget(WWT_CAPTION, Colours::Brown, WID_IC_CAPTION),
-		NWidget(WWT_IMGBTN, Colours::Brown, WID_IC_TOGGLE_SIZE), SetSpriteTip(SPR_LARGE_SMALL_WINDOW, STR_TOOLTIP_TOGGLE_LARGE_SMALL_WINDOW), SetAspect(WidgetDimensions::ASPECT_TOGGLE_SIZE),
+		NWidget(WWT_PUSHIMGBTN, Colours::Brown, WID_IC_TOGGLE_SIZE), SetSpriteTip(SPR_LARGE_SMALL_WINDOW, STR_TOOLTIP_TOGGLE_LARGE_SMALL_WINDOW), SetAspect(WidgetDimensions::ASPECT_TOGGLE_SIZE),
 		NWidget(WWT_SHADEBOX, Colours::Brown),
 		NWidget(WWT_DEFSIZEBOX, Colours::Brown),
 		NWidget(WWT_STICKYBOX, Colours::Brown),
