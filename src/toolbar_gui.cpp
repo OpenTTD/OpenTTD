@@ -1372,9 +1372,42 @@ static MenuClickedProc * const _menu_clicked_procs[] = {
 	MenuClickHelp,        // 29
 };
 
-/** Full blown container to make it behave exactly as we want :) */
+/**
+ * Container for storing priority list of toolbar UI elements.
+ * Priority is used to decide on which buttons to put only in the first toolbar, which only in the second and which in both.
+ * @note Buttons with the lowest priority may become unaccessible if the toolbar in total can show less buttons than there are.
+ * @tparam T The type of widget ids used by toolbar window.
+ * @rparam N The number of UI elements with priority.
+ */
+template <typename T, size_t N>
+struct PriorityList : std::array<uint, N> {
+	/**
+	 * Create new priority list for toolbar.
+	 * @param order The order used to assign priorities to contained widgets.
+	 * Widgets at the top have the highest priority, while the ones at the bottom lowest.
+	 */
+	consteval PriorityList(std::array<T, N> &&order) : std::array<uint, N>({})
+	{
+		uint priority = 0;
+		for (T widget : order) this->at(widget) = priority++;
+		assert(std::count(this->begin(), this->end(), 0) == 1); // If we have more than one zero, then at least one widget was inside `order` at least twice.
+	}
+};
+
+static constexpr WidgetID SECTIONS_SEPARATOR{INVALID_WIDGET}; ///< Constant used to mark a border between two sections.
+
+/**
+ * Full blown container to make it behave exactly as we want :)
+ * @tparam Tarrangement The arrangement of widgets inside the toolbar.
+ * @tparam Tpriority_list The priorities of arrangable widgets.
+ * @tparam TSMALLEST_ARRANGEMENT The smallest possible arrangement.
+ */
+template<std::array Tarrangement, PriorityList Tpriority_list, uint TSMALLEST_ARRANGEMENT>
 class NWidgetToolbarContainer : public NWidgetContainer {
 protected:
+	/** Max number of widgets to show in the toolbar. */
+	static constexpr uint BIGGEST_ARRANGEMENT = Tpriority_list.size() - 1; // Don't show switch button if all others can fit.
+
 	uint spacers = 0; ///< Number of spacer widgets in this toolbar
 
 public:
@@ -1442,7 +1475,7 @@ public:
 
 		/* Figure out what are the visible buttons */
 		uint arrangeable_count, button_count, spacer_count;
-		const WidgetID *arrangement = GetButtonArrangement(given_width, arrangeable_count, button_count, spacer_count);
+		std::vector<WidgetID> hidden_widgets = GetButtonArrangement(given_width, arrangeable_count, button_count, spacer_count);
 
 		/* Create us ourselves a quick lookup table from WidgetID to slot. */
 		std::map<WidgetID, uint> lookup;
@@ -1461,39 +1494,54 @@ public:
 		uint button_space = given_width - spacer_space; // Remaining spacing for the buttons
 		uint spacer_i = 0;
 		uint button_i = 0;
+		auto swappable_button_iter = rtl ? Tarrangement.end() - 1 : Tarrangement.begin();
+		bool added_widget_since_last_spacer = false;
 
 		/* Index into the arrangement indices. */
-		const WidgetID *slotp = rtl ? &arrangement[arrangeable_count - 1] : arrangement;
-		for (uint i = 0; i < arrangeable_count; i++) {
-			uint slot = lookup[*slotp];
-			auto &child_wid = this->children[slot];
-			/* If we have space to give to the spacers, do that. */
-			if (spacer_space > 0 && slot > 0 && slot < this->children.size() - 1) {
-				const auto &possible_spacer = this->children[slot + (rtl ? 1 : -1)];
-				if (possible_spacer != nullptr && possible_spacer->type == NWID_SPACER) {
-					uint add = spacer_space / (spacer_count - spacer_i);
-					position += add;
-					spacer_space -= add;
-					spacer_i++;
+		for (auto iter = rtl ? Tarrangement.end() : Tarrangement.begin(); rtl ? iter-- != Tarrangement.begin() : iter != Tarrangement.end(); iter += rtl ? 0 : 1) {
+			/* Handle spacers. */
+			if (*iter == SECTIONS_SEPARATOR) {
+				if (!added_widget_since_last_spacer || spacer_i >= spacer_count) continue;
+				added_widget_since_last_spacer = false;
+				uint add = spacer_space / (spacer_count - spacer_i);
+				position += add;
+				spacer_space -= add;
+				++spacer_i;
+				continue;
+			}
+
+			auto ci = lookup[*iter];
+
+			if (arrangeable_count >= BIGGEST_ARRANGEMENT) {
+				if (std::find(hidden_widgets.begin(), hidden_widgets.end(), *iter) != hidden_widgets.end()) continue; // Do not show switch button if all other buttons are visible.
+			} else {
+				if (Tpriority_list[*iter] - hidden_widgets.size() >= arrangeable_count) continue;
+				if (_toolbar_mode == ToolbarMode::Lower && Tpriority_list[*iter] - hidden_widgets.size() + std::min<uint>(Tpriority_list.size() - arrangeable_count - hidden_widgets.size(), arrangeable_count - 1) >= arrangeable_count) {
+					while (*swappable_button_iter == SECTIONS_SEPARATOR ||
+							Tpriority_list[*swappable_button_iter] - hidden_widgets.size() - arrangeable_count >= arrangeable_count - 1 ||
+							std::find(hidden_widgets.begin(), hidden_widgets.end(), *swappable_button_iter) != hidden_widgets.end()) swappable_button_iter += rtl ? -1 : 1;
+					ci = lookup[*swappable_button_iter];
+					swappable_button_iter += rtl ? -1 : 1;
+				} else if (std::find(hidden_widgets.begin(), hidden_widgets.end(), *iter) != hidden_widgets.end()) {
+					continue;
 				}
 			}
+
+			auto &child_wid = this->children[ci];
+			added_widget_since_last_spacer = true;
 
 			/* Buttons can be scaled, the others not. */
 			if (this->IsButton(child_wid->type)) {
 				child_wid->current_x = button_space / (button_count - button_i);
 				button_space -= child_wid->current_x;
-				button_i++;
+				++button_i;
 			} else {
 				child_wid->current_x = child_wid->smallest_x;
 			}
 			child_wid->AssignSizePosition(sizing, x + position, y, child_wid->current_x, this->current_y, rtl);
 			position += child_wid->current_x;
 
-			if (rtl) {
-				slotp--;
-			} else {
-				slotp++;
-			}
+			if (button_i == button_count) break; // Should not be needed.
 		}
 	}
 
@@ -1507,342 +1555,168 @@ public:
 		this->NWidgetContainer::Draw(w);
 	}
 
+protected:
 	/**
 	 * Get the arrangement of the buttons for the toolbar.
 	 * @param width the new width of the toolbar.
 	 * @param arrangeable_count output of the number of visible items.
 	 * @param button_count output of the number of visible buttons.
 	 * @param spacer_count output of the number of spacers.
-	 * @return the button configuration.
 	 */
-	virtual const WidgetID *GetButtonArrangement(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const = 0;
+	void GetButtonArrangementCommon(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const
+	{
+		/* If at least BIGGEST_ARRANGEMENT fit, just spread all the buttons nicely */
+		spacer_count = this->spacers;
+		button_count = arrangeable_count = std::min(std::max(CeilDiv(width, this->smallest_x), TSMALLEST_ARRANGEMENT), BIGGEST_ARRANGEMENT);
+	}
+
+	/** @copydoc NWidgetToolbarContainer::GetButtonArrangementCommon @return Hidden widgets. */
+	virtual std::vector<WidgetID> GetButtonArrangement(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const = 0;
+};
+
+/** Priority list for main toolbar. */
+static constexpr PriorityList _toolbar_widgets_priority_list{std::array<WidgetID, WID_TN_END>{
+	WID_TN_SWITCH_BAR,
+	WID_TN_PAUSE,
+	WID_TN_FAST_FORWARD,
+	WID_TN_ZOOM_IN,
+	WID_TN_ZOOM_OUT,
+	WID_TN_LANDSCAPE,
+	WID_TN_RAILS,
+	WID_TN_ROADS,
+	WID_TN_WATER,
+	WID_TN_AIR,
+	WID_TN_TRAINS,
+	WID_TN_ROADVEHS,
+	WID_TN_SHIPS,
+	WID_TN_AIRCRAFT,
+	WID_TN_TRAMS,
+	WID_TN_SMALL_MAP,
+	WID_TN_SETTINGS,
+	WID_TN_SUBSIDIES,
+	WID_TN_TOWNS,
+	WID_TN_SAVE,
+	WID_TN_GRAPHS,
+	WID_TN_INDUSTRIES,
+	WID_TN_COMPANIES,
+	WID_TN_STATIONS,
+	WID_TN_HELP,
+	WID_TN_STORY,
+	WID_TN_GOAL,
+	WID_TN_FINANCES,
+	WID_TN_MUSIC_SOUND,
+	WID_TN_LEAGUE,
+	WID_TN_MESSAGES,
+}};
+
+/** Order of buttons in main toolbar. @note Use SECTIONS_SEPARATOR to separate sections. */
+static constexpr std::array _toolbar_arrangement{
+	WID_TN_PAUSE,
+	WID_TN_FAST_FORWARD,
+	WID_TN_SETTINGS,
+	WID_TN_SAVE,
+	ToolbarNormalWidgets{SECTIONS_SEPARATOR},
+	WID_TN_SMALL_MAP,
+	WID_TN_TOWNS,
+	WID_TN_SUBSIDIES,
+	WID_TN_STATIONS,
+	ToolbarNormalWidgets{SECTIONS_SEPARATOR},
+	WID_TN_FINANCES,
+	WID_TN_COMPANIES,
+	WID_TN_STORY,
+	WID_TN_GOAL,
+	WID_TN_GRAPHS,
+	WID_TN_LEAGUE,
+	WID_TN_INDUSTRIES,
+	ToolbarNormalWidgets{SECTIONS_SEPARATOR},
+	WID_TN_TRAINS,
+	WID_TN_ROADVEHS,
+	WID_TN_SHIPS,
+	WID_TN_AIRCRAFT,
+	ToolbarNormalWidgets{SECTIONS_SEPARATOR},
+	WID_TN_ZOOM_IN,
+	WID_TN_ZOOM_OUT,
+	ToolbarNormalWidgets{SECTIONS_SEPARATOR},
+	WID_TN_RAILS,
+	WID_TN_ROADS,
+	WID_TN_TRAMS,
+	WID_TN_WATER,
+	WID_TN_AIR,
+	WID_TN_LANDSCAPE,
+	ToolbarNormalWidgets{SECTIONS_SEPARATOR},
+	WID_TN_MUSIC_SOUND,
+	WID_TN_MESSAGES,
+	WID_TN_HELP,
+	WID_TN_SWITCH_BAR,
 };
 
 /** Container for the 'normal' main toolbar */
-class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
-	const WidgetID *GetButtonArrangement(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const override
+class NWidgetMainToolbarContainer : public NWidgetToolbarContainer<_toolbar_arrangement, _toolbar_widgets_priority_list, 14> {
+	std::vector<WidgetID> GetButtonArrangement(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const override
 	{
-		static const uint SMALLEST_ARRANGEMENT = 14;
-		static const uint BIGGEST_ARRANGEMENT  = 20;
-
-		/* The number of buttons of each row of the toolbar should match the number of items which we want to be visible.
-		 * The total number of buttons should be equal to arrangeable_count * 2.
-		 * No bad things happen, but we could see strange behaviours if we have buttons < (arrangeable_count * 2) like a
-		 * pause button appearing on the right of the lower toolbar and weird resizing of the widgets even if there is
-		 * enough space.
-		 */
-		static const WidgetID arrange14[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_SETTINGS,
-			WID_TN_SAVE,
-			WID_TN_SMALL_MAP,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_GRAPHS,
-			WID_TN_INDUSTRIES,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_MESSAGES,
-			WID_TN_HELP,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange15[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SMALL_MAP,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_PAUSE,
-			WID_TN_SETTINGS,
-			WID_TN_SMALL_MAP,
-			WID_TN_SAVE,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_GRAPHS,
-			WID_TN_INDUSTRIES,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_MESSAGES,
-			WID_TN_HELP,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange16[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SETTINGS,
-			WID_TN_SMALL_MAP,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SAVE,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_GRAPHS,
-			WID_TN_INDUSTRIES,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_MESSAGES,
-			WID_TN_HELP,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange17[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SETTINGS,
-			WID_TN_SMALL_MAP,
-			WID_TN_SUBSIDIES,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SAVE,
-			WID_TN_SMALL_MAP,
-			WID_TN_SUBSIDIES,
-			WID_TN_TOWNS,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_GRAPHS,
-			WID_TN_INDUSTRIES,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_MESSAGES,
-			WID_TN_HELP,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange18[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SETTINGS,
-			WID_TN_SMALL_MAP,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_INDUSTRIES,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SAVE,
-			WID_TN_SMALL_MAP,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_STATIONS,
-			WID_TN_GRAPHS,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_MESSAGES,
-			WID_TN_HELP,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange19[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SETTINGS,
-			WID_TN_SMALL_MAP,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SAVE,
-			WID_TN_SMALL_MAP,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_GRAPHS,
-			WID_TN_INDUSTRIES,
-			WID_TN_MESSAGES,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_HELP,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange20[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SETTINGS,
-			WID_TN_SMALL_MAP,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_GOAL,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SAVE,
-			WID_TN_SMALL_MAP,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_GRAPHS,
-			WID_TN_INDUSTRIES,
-			WID_TN_MESSAGES,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_STORY,
-			WID_TN_HELP,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_SWITCH_BAR,
-		};
-		static const WidgetID arrange_all[] = {
-			WID_TN_PAUSE,
-			WID_TN_FAST_FORWARD,
-			WID_TN_SETTINGS,
-			WID_TN_SAVE,
-			WID_TN_SMALL_MAP,
-			WID_TN_TOWNS,
-			WID_TN_SUBSIDIES,
-			WID_TN_STATIONS,
-			WID_TN_FINANCES,
-			WID_TN_COMPANIES,
-			WID_TN_STORY,
-			WID_TN_GOAL,
-			WID_TN_GRAPHS,
-			WID_TN_LEAGUE,
-			WID_TN_INDUSTRIES,
-			WID_TN_TRAINS,
-			WID_TN_ROADVEHS,
-			WID_TN_SHIPS,
-			WID_TN_AIRCRAFT,
-			WID_TN_ZOOM_IN,
-			WID_TN_ZOOM_OUT,
-			WID_TN_RAILS,
-			WID_TN_ROADS,
-			WID_TN_TRAMS,
-			WID_TN_WATER,
-			WID_TN_AIR,
-			WID_TN_LANDSCAPE,
-			WID_TN_MUSIC_SOUND,
-			WID_TN_MESSAGES,
-			WID_TN_HELP
-		};
-
-		/* If at least BIGGEST_ARRANGEMENT fit, just spread all the buttons nicely */
-		uint full_buttons = std::max(CeilDiv(width, this->smallest_x), SMALLEST_ARRANGEMENT);
-		if (full_buttons > BIGGEST_ARRANGEMENT) {
-			_toolbar_mode = ToolbarMode::Normal;
-			button_count = arrangeable_count = lengthof(arrange_all);
-			spacer_count = this->spacers;
-			return arrange_all;
-		}
-
-		/* Introduce the split toolbar */
-		static const WidgetID * const arrangements[] = { arrange14, arrange15, arrange16, arrange17, arrange18, arrange19, arrange20 };
-
-		button_count = arrangeable_count = full_buttons;
-		spacer_count = this->spacers;
-		return arrangements[full_buttons - SMALLEST_ARRANGEMENT] + ((_toolbar_mode == ToolbarMode::Lower) ? full_buttons : 0);
+		this->NWidgetToolbarContainer::GetButtonArrangementCommon(width, arrangeable_count, button_count, spacer_count);
+		if (arrangeable_count != BIGGEST_ARRANGEMENT) return {};
+		_toolbar_mode = ToolbarMode::Normal;
+		return {WID_TN_SWITCH_BAR};
 	}
 };
 
+/** Priority list for editor toolbar. */
+static constexpr PriorityList _scen_toolbar_widgets_priority_list{std::array<WidgetID, WID_TE_ARRANGABLE_END>{
+	WID_TE_SPACER,
+	WID_TE_SWITCH_BAR,
+	WID_TE_DATE_PANEL,
+	WID_TE_LAND_GENERATE,
+	WID_TE_ZOOM_IN,
+	WID_TE_ZOOM_OUT,
+	WID_TE_TOWN_GENERATE,
+	WID_TE_INDUSTRY,
+	WID_TE_ROADS,
+	WID_TE_WATER,
+	WID_TE_PAUSE,
+	WID_TE_TREES,
+	WID_TE_SIGNS,
+	WID_TE_TRAMS,
+	WID_TE_SMALL_MAP,
+	WID_TE_FAST_FORWARD,
+	WID_TE_SETTINGS,
+	WID_TE_SAVE,
+	WID_TE_MUSIC_SOUND,
+	WID_TE_HELP,
+}};
+
+/** Order of buttons in scenario editor toolbar. @note Use SECTIONS_SEPARATOR to separate sections. */
+static constexpr std::array _scen_toolbar_arrangement{
+	WID_TE_PAUSE,
+	WID_TE_FAST_FORWARD,
+	WID_TE_SETTINGS,
+	WID_TE_SAVE,
+	ToolbarEditorWidgets{SECTIONS_SEPARATOR},
+	WID_TE_SPACER,
+	ToolbarEditorWidgets{SECTIONS_SEPARATOR},
+	WID_TE_DATE_PANEL,
+	ToolbarEditorWidgets{SECTIONS_SEPARATOR},
+	WID_TE_SMALL_MAP,
+	ToolbarEditorWidgets{SECTIONS_SEPARATOR},
+	WID_TE_ZOOM_IN,
+	WID_TE_ZOOM_OUT,
+	ToolbarEditorWidgets{SECTIONS_SEPARATOR},
+	WID_TE_LAND_GENERATE,
+	WID_TE_TOWN_GENERATE,
+	WID_TE_INDUSTRY,
+	WID_TE_ROADS,
+	WID_TE_TRAMS,
+	WID_TE_WATER,
+	WID_TE_TREES,
+	WID_TE_SIGNS,
+	ToolbarEditorWidgets{SECTIONS_SEPARATOR},
+	WID_TE_MUSIC_SOUND,
+	WID_TE_HELP,
+	WID_TE_SWITCH_BAR,
+};
+
 /** Container for the scenario editor's toolbar */
-class NWidgetScenarioToolbarContainer : public NWidgetToolbarContainer {
+class NWidgetScenarioToolbarContainer : public NWidgetToolbarContainer<_scen_toolbar_arrangement, _scen_toolbar_widgets_priority_list, 10> {
 	std::array<uint, 2> panel_widths{}; ///< The width of the two panels (the text panel and date panel)
 
 	void SetupSmallestSize(Window *w) override
@@ -1861,101 +1735,34 @@ class NWidgetScenarioToolbarContainer : public NWidgetToolbarContainer {
 		}
 	}
 
-	const WidgetID *GetButtonArrangement(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const override
+	std::vector<WidgetID> GetButtonArrangement(uint &width, uint &arrangeable_count, uint &button_count, uint &spacer_count) const override
 	{
-		static const WidgetID arrange_all[] = {
-			WID_TE_PAUSE,
-			WID_TE_FAST_FORWARD,
-			WID_TE_SETTINGS,
-			WID_TE_SAVE,
-			WID_TE_SPACER,
-			WID_TE_DATE_PANEL,
-			WID_TE_SMALL_MAP,
-			WID_TE_ZOOM_IN,
-			WID_TE_ZOOM_OUT,
-			WID_TE_LAND_GENERATE,
-			WID_TE_TOWN_GENERATE,
-			WID_TE_INDUSTRY,
-			WID_TE_ROADS,
-			WID_TE_TRAMS,
-			WID_TE_WATER,
-			WID_TE_TREES,
-			WID_TE_SIGNS,
-			WID_TE_MUSIC_SOUND,
-			WID_TE_HELP,
-		};
-		static const WidgetID arrange_nopanel[] = {
-			WID_TE_PAUSE,
-			WID_TE_FAST_FORWARD,
-			WID_TE_SETTINGS,
-			WID_TE_SAVE,
-			WID_TE_DATE_PANEL,
-			WID_TE_SMALL_MAP,
-			WID_TE_ZOOM_IN,
-			WID_TE_ZOOM_OUT,
-			WID_TE_LAND_GENERATE,
-			WID_TE_TOWN_GENERATE,
-			WID_TE_INDUSTRY,
-			WID_TE_ROADS,
-			WID_TE_TRAMS,
-			WID_TE_WATER,
-			WID_TE_TREES,
-			WID_TE_SIGNS,
-			WID_TE_MUSIC_SOUND,
-			WID_TE_HELP,
-		};
-		static const WidgetID arrange_switch[] = {
-			WID_TE_DATE_PANEL,
-			WID_TE_SMALL_MAP,
-			WID_TE_LAND_GENERATE,
-			WID_TE_TOWN_GENERATE,
-			WID_TE_INDUSTRY,
-			WID_TE_ROADS,
-			WID_TE_TRAMS,
-			WID_TE_WATER,
-			WID_TE_TREES,
-			WID_TE_SIGNS,
-			WID_TE_SWITCH_BAR,
-			/* lower toolbar */
-			WID_TE_PAUSE,
-			WID_TE_FAST_FORWARD,
-			WID_TE_SETTINGS,
-			WID_TE_SAVE,
-			WID_TE_DATE_PANEL,
-			WID_TE_SMALL_MAP,
-			WID_TE_ZOOM_IN,
-			WID_TE_ZOOM_OUT,
-			WID_TE_MUSIC_SOUND,
-			WID_TE_HELP,
-			WID_TE_SWITCH_BAR,
-		};
-
 		/* If we can place all buttons *and* the panels, show them. */
-		size_t min_full_width = (lengthof(arrange_all) - std::size(this->panel_widths)) * this->smallest_x + this->panel_widths[0] + this->panel_widths[1];
+		size_t min_full_width = (BIGGEST_ARRANGEMENT - std::size(this->panel_widths)) * this->smallest_x + this->panel_widths[0] + this->panel_widths[1];
 		if (width >= min_full_width) {
 			width -= this->panel_widths[0] + this->panel_widths[1];
-			arrangeable_count = lengthof(arrange_all);
+			arrangeable_count = BIGGEST_ARRANGEMENT;
 			button_count = arrangeable_count - 2;
 			spacer_count = this->spacers;
-			return arrange_all;
+			return {WID_TE_SWITCH_BAR};
 		}
 
-		/* Otherwise don't show the date panel and if we can't fit half the buttons and the panels anymore, split the toolbar in two */
-		size_t min_small_width = (lengthof(arrange_switch) - std::size(this->panel_widths)) * this->smallest_x / 2 + this->panel_widths[1];
-		if (width > min_small_width) {
+		/* Otherwise don't show the title panel and if we can't fit half the buttons and the panels anymore, split the toolbar in two */
+		size_t min_small_width = min_full_width - this->panel_widths[0];
+		if (width >= min_small_width) {
 			width -= this->panel_widths[1];
-			arrangeable_count = lengthof(arrange_nopanel);
+			arrangeable_count = BIGGEST_ARRANGEMENT - 1;
 			button_count = arrangeable_count - 1;
 			spacer_count = this->spacers - 1;
-			return arrange_nopanel;
+			return {WID_TE_SWITCH_BAR, WID_TE_SPACER};
 		}
 
 		/* Split toolbar */
 		width -= this->panel_widths[1];
-		arrangeable_count = lengthof(arrange_switch) / 2;
-		button_count = arrangeable_count - 1;
+		this->NWidgetToolbarContainer::GetButtonArrangementCommon(width, arrangeable_count, button_count, spacer_count);
+		arrangeable_count += 1; // Add the date panel.
 		spacer_count = 0;
-		return arrange_switch + ((_toolbar_mode == ToolbarMode::Lower) ? arrangeable_count : 0);
+		return {WID_TE_SPACER};
 	}
 };
 
@@ -2277,29 +2084,29 @@ static WindowDesc _toolb_normal_desc(
 /* --- Toolbar handling for the scenario editor */
 
 static MenuClickedProc * const _scen_toolbar_dropdown_procs[] = {
-	nullptr,              // 0
-	nullptr,              // 1
-	MenuClickSettings,    // 2
-	MenuClickSaveLoad,    // 3
-	nullptr,              // 4
-	nullptr,              // 5
-	nullptr,              // 6
-	nullptr,              // 7
-	MenuClickMap,         // 8
-	nullptr,              // 9
-	nullptr,              // 10
-	nullptr,              // 11
-	ToolbarScenGenTown,   // 12
-	nullptr,              // 13
-	ToolbarScenBuildRoad, // 14
-	ToolbarScenBuildTram, // 15
-	nullptr,              // 16
-	nullptr,              // 17
-	nullptr,              // 18
-	nullptr,              // 19
-	MenuClickMusicWindow, // 20
-	MenuClickHelp,        // 21
-	nullptr,              // 22
+	nullptr,
+	nullptr,
+	MenuClickSettings,
+	MenuClickSaveLoad,
+	nullptr,
+	MenuClickMap,
+	nullptr,
+	nullptr,
+	nullptr,
+	ToolbarScenGenTown,
+	nullptr,
+	ToolbarScenBuildRoad,
+	ToolbarScenBuildTram,
+	nullptr,
+	nullptr,
+	nullptr,
+	nullptr,
+	MenuClickMusicWindow,
+	MenuClickHelp,
+	nullptr,
+	nullptr,
+	nullptr,
+	nullptr,
 };
 
 static ToolbarButtonProc * const _scen_toolbar_button_procs[] = {
@@ -2308,9 +2115,6 @@ static ToolbarButtonProc * const _scen_toolbar_button_procs[] = {
 	ToolbarOptionsClick,
 	ToolbarScenSaveOrLoad,
 	ToolbarBtn_NULL,
-	ToolbarScenDatePanel,
-	ToolbarScenDateBackward,
-	ToolbarScenDateForward,
 	ToolbarScenMapTownDir,
 	ToolbarZoomInClick,
 	ToolbarZoomOutClick,
@@ -2326,6 +2130,9 @@ static ToolbarButtonProc * const _scen_toolbar_button_procs[] = {
 	ToolbarMusicClick,
 	ToolbarHelpClick,
 	ToolbarSwitchClick,
+	ToolbarScenDateBackward,
+	ToolbarScenDateForward,
+	ToolbarScenDatePanel,
 };
 
 /**

@@ -55,9 +55,6 @@ enum ToolbarEditorWidgets : WidgetID {
 	WID_TE_SETTINGS,      ///< Settings menu.
 	WID_TE_SAVE,          ///< Save menu.
 	WID_TE_SPACER,        ///< Spacer with "scenario editor" text.
-	WID_TE_DATE,          ///< The date of the scenario.
-	WID_TE_DATE_BACKWARD, ///< Reduce the date of the scenario.
-	WID_TE_DATE_FORWARD,  ///< Increase the date of the scenario.
 	WID_TE_SMALL_MAP,     ///< Small map menu.
 	WID_TE_ZOOM_IN,       ///< Zoom in the main viewport.
 	WID_TE_ZOOM_OUT,      ///< Zoom out the main viewport.
@@ -73,6 +70,10 @@ enum ToolbarEditorWidgets : WidgetID {
 	WID_TE_MUSIC_SOUND,   ///< Music/sound configuration menu.
 	WID_TE_HELP,          ///< Help menu.
 	WID_TE_SWITCH_BAR,    ///< Only available when toolbar has been split to switch between different subsets.
+	WID_TE_ARRANGABLE_END, ///< Helper for knowing the amount of arrangable widgets.
+	WID_TE_DATE_BACKWARD = WID_TE_ARRANGABLE_END, ///< Reduce the date of the scenario.
+	WID_TE_DATE_FORWARD, ///< Increase the date of the scenario.
+	WID_TE_DATE, ///< The date of the scenario.
 };
 
 #endif /* WIDGETS_TOOLBAR_WIDGET_H */
