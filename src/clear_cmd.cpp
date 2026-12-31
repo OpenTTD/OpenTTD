@@ -390,14 +390,18 @@ static void TileMakeRocks(TileIndex tile)
  * Generate a cluster of rocks.
  * @param tile Initial tile.
  * @param count Number of rocks to attempt to place.
+ * @param allow_flat Should we place rocks on flat tiles?
  */
-void GenerateRocks(TileIndex tile, uint32_t count)
+void GenerateRocks(TileIndex tile, uint32_t count, bool allow_flat)
 {
 	if (!TileMayHaveRocks(tile, false)) return;
 
 	for (;;) {
-		TileMakeRocks(tile);
-		MarkTileDirtyByTile(tile);
+		/* We may only want to place rocks on sloped tiles. */
+		if (allow_flat || GetTileSlope(tile) != SLOPE_FLAT) {
+			TileMakeRocks(tile);
+			MarkTileDirtyByTile(tile);
+		}
 
 		TileIndex tile_new;
 		do {

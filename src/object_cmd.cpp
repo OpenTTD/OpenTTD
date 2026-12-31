@@ -771,7 +771,7 @@ static bool TryBuildLighthouseNearTile(TileIndex coast_tile)
 		uint32_t r = Random();
 		for (TileIndex rock_tile : SpiralTileSequence(coast_tile, 3)) {
 			if (!IsCoastTile(rock_tile)) continue;
-			GenerateRocks(rock_tile, GB(r, 0, 4) + 5);
+			GenerateRocks(rock_tile, GB(r, 0, 4) + 5, true);
 			r >>= 4;
 		}
 
