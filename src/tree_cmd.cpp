@@ -594,12 +594,6 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 					break;
 				}
 
-				if (GetWaterTileType(current_tile) != WaterTileType::Coast) {
-					CommandCost ret = Command<Commands::LandscapeClear>::Do(flags, current_tile);
-					if (ret.Failed()) return ret;
-					cost.AddCost(ret.GetCost());
-				}
-
 				if (_game_mode != GameMode::Editor && Company::IsValidID(_current_company)) {
 					Town *t = ClosestTownFromTile(current_tile, _settings_game.economy.dist_local_authority);
 					if (t != nullptr) ChangeTownRating(t, RATING_TREE_UP_STEP, RATING_TREE_MAXIMUM, flags);
