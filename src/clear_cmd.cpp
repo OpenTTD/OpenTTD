@@ -449,25 +449,24 @@ static void GenerateRough(TileIndex tile, uint32_t count)
  */
 void GenerateClearTile()
 {
-	uint i = Map::ScaleBySize(GB(Random(), 0, 9) + 0x200);
-	uint gi = Map::ScaleBySize(GB(Random(), 0, 7) + 0x80);
+	uint num_rough = Map::ScaleBySize(GB(Random(), 0, 9) + 0x200);
+	uint num_rocky = Map::ScaleBySize(GB(Random(), 0, 7) + 0x100);
 
-	SetGeneratingWorldProgress(GenWorldProgress::RoughAndRocks, gi + i);
+	SetGeneratingWorldProgress(GenWorldProgress::RoughAndRocks, num_rough + num_rocky);
 
 	/* Add rough tiles. */
 	do {
 		uint32_t r = Random();
 		IncreaseGeneratingWorldProgress(GenWorldProgress::RoughAndRocks);
 		GenerateRough(RandomTileSeed(r), GB(r, 24, 3) + 1);
-	} while (--i);
+	} while (--num_rough > 0);
 
 	/* Add rocky tiles. */
-	i = gi;
 	do {
 		uint32_t r = Random();
 		IncreaseGeneratingWorldProgress(GenWorldProgress::RoughAndRocks);
-		GenerateRocks(RandomTileSeed(r), GB(r, 24, 4) + 5);
-	} while (--i);
+		GenerateRocks(RandomTileSeed(r), GB(r, 24, 4) + 10, false);
+	} while (--num_rocky > 0);
 }
 
 /** @copydoc GetTileDescProc */
