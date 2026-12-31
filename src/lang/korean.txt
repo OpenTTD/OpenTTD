@@ -659,10 +659,10 @@ STR_GRAPH_INDUSTRY_RANGE_WAITING_TOOLTIP                        :이 산업시�
 STR_GRAPH_TOWN_CARGO_CAPTION                                    :{WHITE}{TOWN} - 화물 그래프
 STR_GRAPH_TOWN_RANGE_PRODUCED                                   :생산
 STR_GRAPH_TOWN_RANGE_PRODUCED_TOOLTIP                           :이 도시에서 생산된 화물양 그래프를 표시하거나 숨깁니다
-STR_GRAPH_TOWN_RANGE_TRANSPORTED                                :수송됨
+STR_GRAPH_TOWN_RANGE_TRANSPORTED                                :수송
 STR_GRAPH_TOWN_RANGE_TRANSPORTED_TOOLTIP                        :이 도시에서 수송된 화물양 그래프를 표시하거나 숨깁니다
-STR_GRAPH_TOWN_RANGE_DELIVERED                                  :수송됨
-STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :이 도시로 수송된 화물양 그래프를 표시하거나 숨깁니다
+STR_GRAPH_TOWN_RANGE_DELIVERED                                  :도착
+STR_GRAPH_TOWN_RANGE_DELIVERED_TOOLTIP                          :이 도시에 도착한 화물양 그래프를 표시하거나 숨깁니다
 
 STR_GRAPH_STATION_CAPTION                                       :{WHITE}{STATION} - 화물 그래프
 STR_GRAPH_STATION_RANGE_ACCEPTED                                :받음
@@ -4791,7 +4791,7 @@ STR_ORDER_CONDITIONAL_REQUIRES_SERVICE                          :점검 필요�
 STR_ORDER_CONDITIONAL_UNCONDITIONALLY                           :항상
 STR_ORDER_CONDITIONAL_REMAINING_LIFETIME                        :남은 수명 (년)
 STR_ORDER_CONDITIONAL_MAX_RELIABILITY                           :최대 신뢰도
-STR_ORDER_CONDITIONAL_DRIVING_BACKWARDS                         :저속으로 뒤로 이동할 때
+STR_ORDER_CONDITIONAL_DRIVING_BACKWARDS                         :역주행 감속
 ###next-name-looks-similar
 
 STR_ORDER_CONDITIONAL_COMPARATOR_TOOLTIP                        :{BLACK}왼쪽의 비교조건과 오른쪽의 입력값을 비교할 연산자를 선택합니다
