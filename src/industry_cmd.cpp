@@ -1050,13 +1050,18 @@ static void SetupFarmFieldFence(TileIndex tile, int size, uint8_t type, DiagDire
 	} while (--size);
 }
 
+/**
+ * Plant a farm field.
+ * @param tile The base tile of the field (center-ish tile).
+ * @param industry The industry this tile belongs to.
+ */
 static void PlantFarmField(TileIndex tile, IndustryID industry)
 {
 	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) {
 		if (GetTileZ(tile) + 2 >= GetSnowLine()) return;
 	}
 
-	/* determine field size */
+	/* Determine field size. */
 	uint32_t r = (Random() & 0x303) + 0x404;
 	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) r += 0x404;
 	uint size_x = GB(r, 0, 8);
@@ -1073,14 +1078,15 @@ static void PlantFarmField(TileIndex tile, IndustryID industry)
 		assert(cur_tile < Map::Size());
 		count += IsSuitableForFarmField(cur_tile, false, false);
 	}
+	/* Don't build a field with too many bad tiles. */
 	if (count * 2 < ta.w * ta.h) return;
 
-	/* determine type of field */
+	/* Determine type of field. */
 	r = Random();
 	uint counter = GB(r, 5, 3);
 	uint field_type = GB(r, 8, 8) * 9 >> 8;
 
-	/* make field */
+	/* Make field. */
 	for (TileIndex cur_tile : ta) {
 		assert(cur_tile < Map::Size());
 		if (IsSuitableForFarmField(cur_tile, true, true)) {
