@@ -564,6 +564,17 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 					continue;
 				}
 
+				ClearGround clear_type = GetClearGround(current_tile);
+				if (clear_type == ClearGround::Fields) {
+					msg = STR_ERROR_MUST_DEMOLISH_FIELDS_FIRST;
+					continue;
+				}
+
+				if (clear_type == ClearGround::Rocks) {
+					msg = STR_ERROR_MUST_DEMOLISH_ROCKS_FIRST;
+					continue;
+				}
+
 				TreeType treetype = (TreeType)tree_to_plant;
 				/* Be a bit picky about which trees go where. */
 				if (_settings_game.game_creation.landscape == LandscapeType::Tropic && treetype != TREE_INVALID && (
@@ -583,23 +594,7 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 					break;
 				}
 
-				bool tile_needs_to_be_cleared = false;
-				if (tile_type == TileType::Clear) {
-					/* Remove fields or rocks. Note that the ground will get barrened */
-					switch (GetClearGround(current_tile)) {
-						case ClearGround::Fields:
-						case ClearGround::Rocks:
-							tile_needs_to_be_cleared = true;
-							break;
-
-						default:
-							break;
-					}
-				} else if (tile_type == TileType::Water) {
-					tile_needs_to_be_cleared = GetWaterTileType(current_tile) != WaterTileType::Coast;
-				}
-
-				if (tile_needs_to_be_cleared) {
+				if (GetWaterTileType(current_tile) != WaterTileType::Coast) {
 					CommandCost ret = Command<Commands::LandscapeClear>::Do(flags, current_tile);
 					if (ret.Failed()) return ret;
 					cost.AddCost(ret.GetCost());
