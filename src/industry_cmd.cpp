@@ -1067,17 +1067,31 @@ static void PlantFarmField(TileIndex tile, IndustryID industry)
 	uint size_x = GB(r, 0, 8);
 	uint size_y = GB(r, 8, 8);
 
+	/* The max height difference within a field depends on the landscape type, since arctic fields are larger. */
+	int max_height_difference = 2;
+	if (_settings_game.game_creation.landscape == LandscapeType::Arctic) max_height_difference *= 2;
+
 	TileArea ta(tile - TileDiffXY(std::min(TileX(tile), size_x / 2), std::min(TileY(tile), size_y / 2)), size_x, size_y);
 	ta.ClampToMap();
 
 	if (ta.w == 0 || ta.h == 0) return;
 
-	/* check the amount of bad tiles */
+	/* Check the height range of the field and count any bad tiles. */
 	int count = 0;
+	int max_z = GetTileMaxZ(tile);
+	int min_z = GetTileZ(tile);
 	for (TileIndex cur_tile : ta) {
 		assert(cur_tile < Map::Size());
+
+		max_z = std::max(max_z, GetTileMaxZ(cur_tile));
+		min_z = std::min(min_z, GetTileZ(cur_tile));
+
 		count += IsSuitableForFarmField(cur_tile, false, false);
 	}
+
+	/* Don't build a field on the side of a hill. */
+	if (max_z - min_z > max_height_difference) return;
+
 	/* Don't build a field with too many bad tiles. */
 	if (count * 2 < ta.w * ta.h) return;
 
