@@ -1000,8 +1000,8 @@ static const uint8_t _plantfarmfield_type[] = {1, 1, 1, 1, 1, 3, 3, 4, 4, 4, 5, 
  * Check whether the tile can be replaced by a farm field.
  * @param tile The tile to investigate.
  * @param allow_fields Can we replace an existing field?
- * @param allow_rough Can we build on rough tiles? (clear or trees)
- * @return true if the tile can become a farm field
+ * @param allow_rough Can we build on rough tiles? (clear or trees, used to avoid building on wetlands)
+ * @return \c true iff the tile can become a farm field.
  */
 static bool IsSuitableForFarmField(TileIndex tile, bool allow_fields, bool allow_rough)
 {
