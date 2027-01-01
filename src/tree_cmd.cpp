@@ -564,15 +564,18 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 					continue;
 				}
 
-				ClearGround clear_type = GetClearGround(current_tile);
-				if (clear_type == ClearGround::Fields) {
-					msg = STR_ERROR_MUST_DEMOLISH_FIELDS_FIRST;
-					continue;
-				}
+				/* Set error message for fields or rocks, checking tile_type again due to fallthrough from TileType::Water. */
+				if (tile_type == TileType::Clear) {
+					ClearGround clear_type = GetClearGround(current_tile);
+					if (clear_type == ClearGround::Fields) {
+						msg = STR_ERROR_MUST_DEMOLISH_FIELDS_FIRST;
+						continue;
+					}
 
-				if (clear_type == ClearGround::Rocks) {
-					msg = STR_ERROR_MUST_DEMOLISH_ROCKS_FIRST;
-					continue;
+					if (clear_type == ClearGround::Rocks) {
+						msg = STR_ERROR_MUST_DEMOLISH_ROCKS_FIRST;
+						continue;
+					}
 				}
 
 				TreeType treetype = (TreeType)tree_to_plant;
