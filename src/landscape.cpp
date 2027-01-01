@@ -1457,7 +1457,13 @@ static std::tuple<bool, bool> FlowRiver(TileIndex spring, TileIndex begin, uint 
 		}
 	}
 
-	if (found) YapfBuildRiver(begin, end, spring, main_river);
+	if (found) {
+		YapfBuildRiver(begin, end, spring, main_river);
+
+		/* Maybe place trees to hide the river start. */
+		if (_settings_game.game_creation.tree_placer != TreePlacer::None) PlaceTreeGroup(spring, false);
+	}
+
 	return { found, main_river };
 }
 
