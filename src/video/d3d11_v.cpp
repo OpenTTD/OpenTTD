@@ -541,6 +541,10 @@ std::string_view VideoDriver_Win32D3D11::CreateSwapchain()
 
 	this->dxgi_fullscreen = false;
 
+	ComPtr<IDXGIDevice1> dxgi_device1;
+	device.As(&dxgi_device1);
+	if (dxgi_device1) dxgi_device1->SetMaximumFrameLatency(1);
+
 	DXGI_SWAP_CHAIN_DESC swap_desc{};
 
 	swap_desc.BufferDesc.Format = DXGI_FORMAT_B8G8R8A8_UNORM;
