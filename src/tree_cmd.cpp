@@ -295,12 +295,11 @@ static bool IsPointInStarShapedPolygon(int x, int y, std::span<Point> shape)
 }
 
 /**
- * Creates a number of tree groups.
- * The number of trees in each group depends on how many trees are actually placed around the given tile.
- *
- * @param num_groups Number of tree groups to place.
+ * Place a group of trees around a given tile.
+ * @param tile The center tile of the group.
+ * @param generation Should this count toward the GenWorldProgress::Trees state of generating the world?
  */
-static void PlaceTreeGroups(uint num_groups)
+void PlaceTreeGroup(TileIndex tile, bool generation)
 {
 	static constexpr uint GROVE_SEGMENTS = 16; ///< How many segments make up the tree group.
 	static constexpr uint GROVE_RADIUS = 16; ///< Maximum radius of tree groups.
@@ -308,27 +307,22 @@ static void PlaceTreeGroups(uint num_groups)
 	/* Shape in which trees may be contained. Array is here to reduce allocations. */
 	std::array<Point, GROVE_SEGMENTS> grove;
 
-	do {
-		TileIndex center_tile = RandomTile();
+	CreateRandomStarShapedPolygon(GROVE_RADIUS, grove);
 
-		CreateRandomStarShapedPolygon(GROVE_RADIUS, grove);
+	for (uint i = 0; i < DEFAULT_TREE_STEPS; i++) {
+		if (generation) IncreaseGeneratingWorldProgress(GenWorldProgress::Trees);
 
-		for (uint i = 0; i < DEFAULT_TREE_STEPS; i++) {
-			IncreaseGeneratingWorldProgress(GenWorldProgress::Trees);
+		uint32_t r = Random();
+		int x = GB(r, 0, 5) - GROVE_RADIUS;
+		int y = GB(r, 8, 5) - GROVE_RADIUS;
+		TileIndex cur_tile = TileAddWrap(tile, x, y);
 
-			uint32_t r = Random();
-			int x = GB(r, 0, 5) - GROVE_RADIUS;
-			int y = GB(r, 8, 5) - GROVE_RADIUS;
-			TileIndex cur_tile = TileAddWrap(center_tile, x, y);
+		if (cur_tile == INVALID_TILE) continue;
+		if (!CanPlantTreesOnTile(cur_tile, true)) continue;
+		if (!IsPointInStarShapedPolygon(x, y, grove)) continue;
 
-			if (cur_tile == INVALID_TILE) continue;
-			if (!CanPlantTreesOnTile(cur_tile, true)) continue;
-			if (!IsPointInStarShapedPolygon(x, y, grove)) continue;
-
-			PlaceTree(cur_tile, r);
-		}
-
-	} while (--num_groups);
+		PlaceTree(cur_tile, r);
+	}
 }
 
 /**
@@ -498,7 +492,9 @@ void GenerateTrees()
 	total += num_groups * DEFAULT_TREE_STEPS;
 	SetGeneratingWorldProgress(GenWorldProgress::Trees, total);
 
-	if (num_groups != 0) PlaceTreeGroups(num_groups);
+	while (num_groups-- != 0) {
+		PlaceTreeGroup(RandomTile(), true);
+	}
 
 	for (; i != 0; i--) {
 		PlaceTreesRandomly();
