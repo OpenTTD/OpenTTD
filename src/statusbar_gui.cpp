@@ -56,6 +56,7 @@ static bool DrawScrollingStatusText(const NewsItem &ni, int scroll_pos, int left
 struct StatusBarWindow : Window {
 	bool saving = false;
 	int ticker_scroll = TICKER_STOP;
+	EncodedString error{};
 
 	static const int TICKER_STOP    = 1640; ///< scrolling is finished when counter reaches this value
 	static const int COUNTER_STEP   =    2; ///< this is subtracted from active counters every tick
@@ -135,6 +136,8 @@ struct StatusBarWindow : Window {
 					DrawString(tr, STR_STATUSBAR_SAVING_GAME, TextColour::FromString, {AlignmentH::Centre, AlignmentV::Middle});
 				} else if (_do_autosave) {
 					DrawString(tr, STR_STATUSBAR_AUTOSAVE, TextColour::FromString, AlignmentH::Centre);
+				} else if (!this->error.empty()) {
+					DrawString(tr, this->error.GetDecodedString(), TextColour::Yellow, AlignmentH::Centre);
 				} else if (_pause_mode.Any()) {
 					StringID msg = _pause_mode.Test(PauseMode::LinkGraph) ? STR_STATUSBAR_PAUSED_LINK_GRAPH : STR_STATUSBAR_PAUSED;
 					DrawString(tr, msg, TextColour::FromString, AlignmentH::Centre);
@@ -181,6 +184,18 @@ struct StatusBarWindow : Window {
 				this->reminder_timeout.Abort(); // ... and reminder
 				break;
 		}
+	}
+
+	/**
+	 * Set or clear error message text in the status bar.
+	 * @param error The error message text.
+	 */
+	void SetErrorMessage(EncodedString &&error)
+	{
+		if (error.empty() && this->error.empty()) return;
+
+		this->error = std::move(error);
+		this->SetWidgetDirty(WID_S_MIDDLE);
 	}
 
 	void OnClick([[maybe_unused]] Point pt, WidgetID widget, [[maybe_unused]] int click_count) override
@@ -243,4 +258,14 @@ bool IsNewsTickerShown()
 void ShowStatusBar()
 {
 	new StatusBarWindow(_main_status_desc);
+}
+
+/**
+ * Set or clear error message text in the status bar.
+ * @param error The error message text.
+ */
+void SetStatusErrorMessage(EncodedString &&error)
+{
+	StatusBarWindow *w = dynamic_cast<StatusBarWindow *>(FindWindowById(WindowClass::Statusbar, 0));
+	if (w != nullptr) w->SetErrorMessage(std::move(error));
 }

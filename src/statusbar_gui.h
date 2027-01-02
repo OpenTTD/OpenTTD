@@ -10,6 +10,8 @@
 #ifndef STATUSBAR_GUI_H
 #define STATUSBAR_GUI_H
 
+#include "strings_type.h"
+
 /** What of the statusbar must be invalidated? */
 enum StatusBarInvalidate : uint8_t {
 	SBI_SAVELOAD_START,  ///< started saving
@@ -22,5 +24,6 @@ enum StatusBarInvalidate : uint8_t {
 
 bool IsNewsTickerShown();
 void ShowStatusBar();
+void SetStatusErrorMessage(EncodedString &&error);
 
 #endif /* STATUSBAR_GUI_H */
