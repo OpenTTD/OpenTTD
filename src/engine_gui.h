@@ -18,6 +18,21 @@
 #include "vehicle_type.h"
 #include "engine_base.h"
 
+/** Aircraft capacity shown in the list, with mail as a tie-breaker for passenger aircraft. */
+struct AircraftCapacity {
+	uint capacity; ///< Capacity shown in the list.
+	uint16_t mail; ///< Additional mail capacity when carrying passengers.
+
+	/**
+	 * Compare the displayed capacity first, then the additional mail capacity.
+	 * @param other Capacity to compare with.
+	 * @return The ordering of the two aircraft capacities.
+	 */
+	auto operator<=>(const AircraftCapacity &other) const = default;
+};
+
+using AircraftCapacities = std::map<EngineID, AircraftCapacity>; ///< Aircraft capacities for a single cargo filter.
+
 struct GUIEngineListItem {
 	EngineID engine_id;       ///< Engine to display in build purchase list
 	EngineID variant_id;      ///< Variant group of the engine.
@@ -54,7 +69,7 @@ std::span<EngList_SortTypeFunction * const> GetEngineSortFunctions(VehicleType v
 /* Functions in build_vehicle_gui.cpp */
 uint GetEngineListHeight(VehicleType type);
 void DisplayVehicleSortDropDown(Window *w, VehicleType vehicle_type, int selected, WidgetID button);
-void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_list, const Scrollbar &sb, EngineID selected_id, bool show_count, GroupID selected_group, const GUIBadgeClasses &badge_classes, uint8_t sort_criteria);
+void DrawEngineList(VehicleType type, const Rect &r, const GUIEngineList &eng_list, const Scrollbar &sb, EngineID selected_id, bool show_count, GroupID selected_group, const GUIBadgeClasses &badge_classes, uint8_t sort_criteria, const AircraftCapacities &aircraft_capacities = {});
 void GUIEngineListAddChildren(GUIEngineList &dst, const GUIEngineList &src, EngineID parent = EngineID::Invalid(), uint8_t indent = 0);
 
 #endif /* ENGINE_GUI_H */
