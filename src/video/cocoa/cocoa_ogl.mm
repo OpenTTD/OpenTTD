@@ -310,19 +310,26 @@ void VideoDriver_CocoaOpenGL::ReleaseVideoPointer()
 	this->anim_pitch = 0;
 }
 
+void VideoDriver_CocoaOpenGL::CheckPaletteAnim()
+{
+	if (!CopyPalette(_local_palette)) return;
+
+	Blitter *blitter = BlitterFactory::GetCurrentBlitter();
+	if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
+		blitter->PaletteAnimate(_local_palette);
+	}
+}
+
 void VideoDriver_CocoaOpenGL::Paint()
 {
 	PerformanceMeasurer framerate(PerformanceElement::Video);
 
-	if (CopyPalette(_local_palette)) {
-		Blitter *blitter = BlitterFactory::GetCurrentBlitter();
-
+	if (_local_palette.count_dirty != 0) {
 		/* Always push a changed palette to OpenGL. */
 		CGLSetCurrentContext(this->gl_context);
 		OpenGLBackend::Get()->UpdatePalette(_local_palette.palette, _local_palette.first_dirty, _local_palette.count_dirty);
-		if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
-			blitter->PaletteAnimate(_local_palette);
-		}
+
+		_local_palette.count_dirty = 0;
 	}
 
 	[ CATransaction begin ];

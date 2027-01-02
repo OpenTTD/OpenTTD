@@ -40,7 +40,11 @@ void VideoDriver_SDL_Base::MakeDirty(int left, int top, int width, int height)
 void VideoDriver_SDL_Base::CheckPaletteAnim()
 {
 	if (!CopyPalette(this->local_palette)) return;
-	this->MakeDirty(0, 0, _screen.width, _screen.height);
+
+	Blitter *blitter = BlitterFactory::GetCurrentBlitter();
+	if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::Blitter) {
+		blitter->PaletteAnimate(this->local_palette);
+	}
 }
 
 /**

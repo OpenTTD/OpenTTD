@@ -20,6 +20,7 @@ public:
 protected:
 	bool AllocateBackingStore(int w, int h, bool force = false) override;
 	void *GetVideoPointer() override;
+	void CheckPaletteAnim() override;
 	void Paint() override;
 
 	void ReleaseVideoPointer() override {}

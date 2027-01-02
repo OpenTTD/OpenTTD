@@ -85,6 +85,14 @@ void VideoDriver_SDL_Default::MakePalette()
 	}
 }
 
+void VideoDriver_SDL_Default::CheckPaletteAnim()
+{
+	VideoDriver_SDL_Base::CheckPaletteAnim();
+
+	Blitter *blitter = BlitterFactory::GetCurrentBlitter();
+	if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::VideoBackend) this->MakeDirty(0, 0, _screen.width, _screen.height);
+}
+
 void VideoDriver_SDL_Default::Paint()
 {
 	PerformanceMeasurer framerate(PerformanceElement::Video);
@@ -93,22 +101,8 @@ void VideoDriver_SDL_Default::Paint()
 
 	if (this->local_palette.count_dirty != 0) {
 		Blitter *blitter = BlitterFactory::GetCurrentBlitter();
-
-		switch (blitter->UsePaletteAnimation()) {
-			case Blitter::PaletteAnimation::VideoBackend:
-				this->UpdatePalette();
-				break;
-
-			case Blitter::PaletteAnimation::Blitter: {
-				blitter->PaletteAnimate(this->local_palette);
-				break;
-			}
-
-			case Blitter::PaletteAnimation::None:
-				break;
-
-			default:
-				NOT_REACHED();
+		if (blitter->UsePaletteAnimation() == Blitter::PaletteAnimation::VideoBackend) {
+			this->UpdatePalette();
 		}
 		this->local_palette.count_dirty = 0;
 	}
