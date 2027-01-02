@@ -419,6 +419,9 @@ Window *ShowBuildDocksScenToolbar()
 }
 
 struct BuildDocksStationWindow : public PickerWindowBase {
+private:
+	bool mouse_inside_window = false; ///< Whether the cursor is inside this window.
+
 public:
 	BuildDocksStationWindow(WindowDesc &desc, Window *parent) : PickerWindowBase(desc, parent)
 	{
@@ -430,6 +433,11 @@ public:
 	{
 		CloseWindowById(WindowClass::JoinStation, 0);
 		this->PickerWindowBase::Close();
+	}
+
+	void OnMouseOver(Point pt, [[maybe_unused]] WidgetID widget) override
+	{
+		this->mouse_inside_window = pt != Point{-1, -1};
 	}
 
 	void OnPaint() override
@@ -450,10 +458,9 @@ public:
 		r.bottom = INT_MAX; // Allow overflow as we want to know the required height.
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, false) + WidgetDimensions::scaled.vsep_normal;
 		r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, true);
-		/* Resize background if the window is too small.
-		 * Never make the window smaller to avoid oscillating if the size change affects the acceptance.
-		 * (This is the case, if making the window bigger moves the mouse into the window.) */
-		if (r.top > bottom) {
+		/* Resize background if the space needed for texts changed.
+		 * In order to avoid oscillating do not shrink window when shrinking could potentially move the mouse out of the window. */
+		if (r.top > bottom || (!this->mouse_inside_window && r.top < bottom)) {
 			ResizeWindow(this, 0, r.top - bottom, false);
 		}
 	}

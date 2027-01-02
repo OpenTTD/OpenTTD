@@ -242,6 +242,7 @@ class BuildAirportWindow : public PickerWindowBase {
 	SpriteID preview_sprite{}; ///< Cached airport preview sprite.
 	int line_height = 0;
 	Scrollbar *vscroll = nullptr;
+	bool mouse_inside_window = false; ///< Whether the cursor is inside this window.
 
 	/**
 	 * Build a dropdown list of available airport classes.
@@ -425,6 +426,11 @@ public:
 		}
 	}
 
+	void OnMouseOver(Point pt, [[maybe_unused]] WidgetID widget) override
+	{
+		this->mouse_inside_window = pt != Point{-1, -1};
+	}
+
 	void OnPaint() override
 	{
 		this->DrawWidgets();
@@ -456,10 +462,9 @@ public:
 			r.top = DrawStationCoverageAreaText(r, SCT_ALL, rad, true);
 		}
 
-		/* Resize background if the window is too small.
-		 * Never make the window smaller to avoid oscillating if the size change affects the acceptance.
-		 * (This is the case, if making the window bigger moves the mouse into the window.) */
-		if (r.top > bottom) {
+		/* Resize background if the space needed for texts changed.
+		 * In order to avoid oscillating do not shrink window when shrinking could potentially move the mouse out of the window. */
+		if (r.top > bottom || (!this->mouse_inside_window && r.top < bottom)) {
 			ResizeWindow(this, 0, r.top - bottom, false);
 		}
 	}
