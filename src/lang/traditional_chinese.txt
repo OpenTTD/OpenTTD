@@ -5381,6 +5381,8 @@ STR_ERROR_CAN_T_BUILD_AQUEDUCT_HERE                             :無法在此興
 STR_ERROR_TREE_ALREADY_HERE                                     :這裡已有樹木
 STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE                      :樹木種類與該地形不符
 STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :無法在這裡植樹……
+STR_ERROR_MUST_DEMOLISH_FIELDS_FIRST                            :必須先拆毀田地
+STR_ERROR_MUST_DEMOLISH_ROCKS_FIRST                             :必須先清除岩石
 
 # Bridge related errors
 STR_ERROR_CAN_T_BUILD_BRIDGE_HERE                               :無法在此建造橋樑……

@@ -5767,6 +5767,8 @@ STR_ERROR_CAN_T_BUILD_AQUEDUCT_HERE                             :Nie można tuta
 STR_ERROR_TREE_ALREADY_HERE                                     :drzewa już tu są
 STR_ERROR_TREE_WRONG_TERRAIN_FOR_TREE_TYPE                      :niewłaściwy teren dla tego gatunku drzewa
 STR_ERROR_CAN_T_PLANT_TREE_HERE                                 :Nie można posadzić tutaj drzewa...
+STR_ERROR_MUST_DEMOLISH_FIELDS_FIRST                            :najpierw należy usunąć pola
+STR_ERROR_MUST_DEMOLISH_ROCKS_FIRST                             :najpierw należy zburzyć skały
 
 # Bridge related errors
 STR_ERROR_CAN_T_BUILD_BRIDGE_HERE                               :Nie można tutaj zbudować mostu...
