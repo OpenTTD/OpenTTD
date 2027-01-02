@@ -142,11 +142,12 @@ extern CommandCost ClearTile_Station(TileIndex tile, DoCommandFlags flags);
 /**
  * Check whether the given tile is suitable for a waypoint.
  * @param tile the tile to check for suitability
+ * @param flags type of operation
  * @param axis the axis of the waypoint
  * @param waypoint Waypoint the waypoint to check for is already joined to. If we find another waypoint it can join to it will throw an error.
  * @return The command cost, or rather error when something it wrong.
  */
-static CommandCost IsValidTileForWaypoint(TileIndex tile, Axis axis, StationID *waypoint)
+static CommandCost IsValidTileForWaypoint(TileIndex tile, DoCommandFlags flags, Axis axis, StationID *waypoint)
 {
 	/* if waypoint is set, then we have special handling to allow building on top of already existing waypoints.
 	 * so waypoint points to StationID::Invalid() if we can build on any waypoint.
@@ -168,7 +169,9 @@ static CommandCost IsValidTileForWaypoint(TileIndex tile, Axis axis, StationID *
 
 	Owner owner = GetTileOwner(tile);
 	CommandCost ret = CheckOwnership(owner);
-	if (ret.Succeeded()) ret = EnsureNoVehicleOnGround(tile);
+	if (!flags.Test(DoCommandFlag::QueryCost) || flags.Test(DoCommandFlag::Execute)) {
+		if (ret.Succeeded()) ret = EnsureNoVehicleOnGround(tile);
+	}
 	if (ret.Failed()) return ret;
 
 	Slope tileh = GetTileSlope(tile);
@@ -250,7 +253,7 @@ CommandCost CmdBuildRailWaypoint(DoCommandFlags flags, TileIndex start_tile, Axi
 	/* Check whether the tiles we're building on are valid rail or not. */
 	TileIndexDiff offset = TileOffsByAxis(OtherAxis(axis));
 	for (auto [i, it, tile] = std::make_tuple(0, stl.begin(), start_tile); i < count; ++i, ++it, tile += offset) {
-		CommandCost ret = IsValidTileForWaypoint(tile, axis, &est);
+		CommandCost ret = IsValidTileForWaypoint(tile, flags, axis, &est);
 		if (ret.Failed()) return ret;
 
 		StationGfx gfx = *it + to_underlying(axis);
