@@ -70,6 +70,22 @@ public:
 		return *this;
 	}
 
+	/**
+	 * Write data from an array.
+	 * @tparam T The element type.
+	 * @tparam N The size of the array.
+	 * @param data The array to write.
+	 * @return This EndianBufferWriter.
+	 */
+	template <class T, size_t N>
+	EndianBufferWriter &operator <<(const std::array<T, N> &data)
+	{
+		for (const T &value : data) {
+			*this << value;
+		}
+		return *this;
+	}
+
 	template <typename Tvalue, typename Tbuf = std::vector<uint8_t>>
 	static Tbuf FromValue(const Tvalue &data)
 	{
@@ -199,6 +215,22 @@ public:
 			data = static_cast<T>(this->Read<std::underlying_type_t<T>>());
 		} else {
 			data = this->Read<T>();
+		}
+		return *this;
+	}
+
+	/**
+	 * Read data into an array.
+	 * @tparam T The element type.
+	 * @tparam N The size of the array.
+	 * @param data The array to read into.
+	 * @return This EndianBufferReader.
+	 */
+	template <class T, size_t N>
+	EndianBufferReader &operator >>(std::array<T, N> &data)
+	{
+		for (T &value : data) {
+			*this >> value;
 		}
 		return *this;
 	}
