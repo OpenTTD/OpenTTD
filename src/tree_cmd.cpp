@@ -556,6 +556,12 @@ CommandCost CmdPlantTree(DoCommandFlags flags, TileIndex tile, TileIndex start_t
 					msg = STR_ERROR_CAN_T_BUILD_ON_WATER;
 					continue;
 				}
+
+				if (GetWaterTileType(current_tile) == WaterTileType::CoastRocks) {
+					msg = STR_ERROR_MUST_DEMOLISH_ROCKS_FIRST;
+					continue;
+				}
+
 				[[fallthrough]];
 
 			case TileType::Clear: {
