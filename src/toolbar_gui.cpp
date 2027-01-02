@@ -1206,6 +1206,39 @@ static CallBackFunction ToolbarSwitchClick(Window *w)
 	return CallBackFunction::None;
 }
 
+/**
+ * Close all unpinned windows.
+ * @return #CallBackFunction::None
+ */
+static CallBackFunction ToolbarCloseAllWindows(Window *)
+{
+	CloseNonVitalWindows();
+	SndClickBeep();
+	return CallBackFunction::None;
+}
+
+/**
+ * Toggle ctrl button pressed state.
+ * @return #CallBackFunction::None
+ */
+static CallBackFunction ToolbarCtrlClick(Window *)
+{
+	_input_inverted.Flip(ControlInput::Ctrl);
+	SndClickBeep();
+	return CallBackFunction::None;
+}
+
+/**
+ * Toggle shift button pressed state.
+ * @return #CallBackFunction::None
+ */
+static CallBackFunction ToolbarShiftClick(Window *)
+{
+	_input_inverted.Flip(ControlInput::Shift);
+	SndClickBeep();
+	return CallBackFunction::None;
+}
+
 /* --- Scenario editor specific handlers. */
 
 /**
@@ -1427,6 +1460,8 @@ public:
 		 * displayed there will be no spacers anyway. */
 		--nbuttons;
 
+		if (!_settings_client.gui.toolbar_modifier_keys) nbuttons -= 3; // Do not count Delete, Controll and Shift buttons if they are not shown.
+
 		/* Allow space for all buttons, and include spacers at quarter the width of buttons. */
 		_toolbar_width = nbuttons * this->smallest_x + this->spacers * this->smallest_x / 4;
 	}
@@ -1467,16 +1502,6 @@ public:
 		for (uint i = 0; i < arrangeable_count; i++) {
 			uint slot = lookup[*slotp];
 			auto &child_wid = this->children[slot];
-			/* If we have space to give to the spacers, do that. */
-			if (spacer_space > 0 && slot > 0 && slot < this->children.size() - 1) {
-				const auto &possible_spacer = this->children[slot + (rtl ? 1 : -1)];
-				if (possible_spacer != nullptr && possible_spacer->type == NWID_SPACER) {
-					uint add = spacer_space / (spacer_count - spacer_i);
-					position += add;
-					spacer_space -= add;
-					spacer_i++;
-				}
-			}
 
 			/* Buttons can be scaled, the others not. */
 			if (this->IsButton(child_wid->type)) {
@@ -1488,6 +1513,17 @@ public:
 			}
 			child_wid->AssignSizePosition(sizing, x + position, y, child_wid->current_x, this->current_y, rtl);
 			position += child_wid->current_x;
+
+			/* If we have space to give to the spacers, do that. */
+			if (spacer_space > 0 && slot > 0 && slot < this->children.size() - 1) {
+				const auto &possible_spacer = this->children[slot + (rtl ? -1 : 1)];
+				if (possible_spacer != nullptr && possible_spacer->type == NWID_SPACER) {
+					uint add = spacer_space / (spacer_count - spacer_i);
+					position += add;
+					spacer_space -= add;
+					++spacer_i;
+				}
+			}
 
 			if (rtl) {
 				slotp--;
@@ -1822,14 +1858,49 @@ class NWidgetMainToolbarContainer : public NWidgetToolbarContainer {
 			WID_TN_MESSAGES,
 			WID_TN_HELP
 		};
+		static const WidgetID arrange_all_with_modifiers[] = {
+			WID_TN_PAUSE,
+			WID_TN_FAST_FORWARD,
+			WID_TN_SETTINGS,
+			WID_TN_SAVE,
+			WID_TN_SMALL_MAP,
+			WID_TN_TOWNS,
+			WID_TN_SUBSIDIES,
+			WID_TN_STATIONS,
+			WID_TN_FINANCES,
+			WID_TN_COMPANIES,
+			WID_TN_STORY,
+			WID_TN_GOAL,
+			WID_TN_GRAPHS,
+			WID_TN_LEAGUE,
+			WID_TN_INDUSTRIES,
+			WID_TN_TRAINS,
+			WID_TN_ROADVEHS,
+			WID_TN_SHIPS,
+			WID_TN_AIRCRAFT,
+			WID_TN_CLOSE_ALL,
+			WID_TN_CTRL,
+			WID_TN_SHIFT,
+			WID_TN_ZOOM_IN,
+			WID_TN_ZOOM_OUT,
+			WID_TN_RAILS,
+			WID_TN_ROADS,
+			WID_TN_TRAMS,
+			WID_TN_WATER,
+			WID_TN_AIR,
+			WID_TN_LANDSCAPE,
+			WID_TN_MUSIC_SOUND,
+			WID_TN_MESSAGES,
+			WID_TN_HELP
+		};
 
 		/* If at least BIGGEST_ARRANGEMENT fit, just spread all the buttons nicely */
 		uint full_buttons = std::max(CeilDiv(width, this->smallest_x), SMALLEST_ARRANGEMENT);
 		if (full_buttons > BIGGEST_ARRANGEMENT) {
 			_toolbar_mode = ToolbarMode::Normal;
-			button_count = arrangeable_count = lengthof(arrange_all);
+			button_count = arrangeable_count = _settings_client.gui.toolbar_modifier_keys ? std::size(arrange_all_with_modifiers) : std::size(arrange_all);
 			spacer_count = this->spacers;
-			return arrange_all;
+			return _settings_client.gui.toolbar_modifier_keys ? arrange_all_with_modifiers : arrange_all;
 		}
 
 		/* Introduce the split toolbar */
@@ -2000,6 +2071,9 @@ static ToolbarButtonProc * const _toolbar_button_procs[] = {
 	ToolbarNewspaperClick,
 	ToolbarHelpClick,
 	ToolbarSwitchClick,
+	ToolbarCloseAllWindows,
+	ToolbarCtrlClick,
+	ToolbarShiftClick,
 };
 
 /** Main toolbar. */
@@ -2128,6 +2202,18 @@ struct MainToolbarWindow : Window {
 			this->ToggleWidgetLoweredState(WID_TN_FAST_FORWARD);
 			this->SetWidgetDirty(WID_TN_FAST_FORWARD);
 		}
+
+		if (!_settings_client.gui.toolbar_modifier_keys) return;
+
+		if (this->IsWidgetLowered(WID_TN_CTRL) != IsCtrlPressed()) {
+			this->ToggleWidgetLoweredState(WID_TN_CTRL);
+			this->SetWidgetDirty(WID_TN_CTRL);
+		}
+
+		if (this->IsWidgetLowered(WID_TN_SHIFT) != IsShiftPressed()) {
+			this->ToggleWidgetLoweredState(WID_TN_SHIFT);
+			this->SetWidgetDirty(WID_TN_SHIFT);
+		}
 	}};
 
 	/**
@@ -2218,6 +2304,9 @@ static constexpr std::tuple<WidgetID, WidgetType, SpriteID> _toolbar_button_spri
 	{WID_TN_MESSAGES,     WWT_IMGBTN,     SPR_IMG_MESSAGES},
 	{WID_TN_HELP,         WWT_IMGBTN,     SPR_IMG_QUERY},
 	{WID_TN_SWITCH_BAR,   WWT_IMGBTN,     SPR_IMG_SWITCH_TOOLBAR},
+	{WID_TN_CLOSE_ALL, WWT_PUSHIMGBTN, SPR_IMG_CLOSE_ALL_WINDOWS},
+	{WID_TN_CTRL, WWT_IMGBTN, SPR_IMG_CTRL},
+	{WID_TN_SHIFT, WWT_IMGBTN, SPR_IMG_SHIFT},
 };
 
 /**
@@ -2242,19 +2331,19 @@ static std::unique_ptr<NWidgetBase> MakeMainToolbar()
 {
 	auto hor = std::make_unique<NWidgetMainToolbarContainer>();
 	for (const auto &[widget, tp, sprite] : _toolbar_button_sprites) {
-		switch (widget) {
-			case WID_TN_SMALL_MAP:
-			case WID_TN_FINANCES:
-			case WID_TN_VEHICLE_START:
-			case WID_TN_ZOOM_IN:
-			case WID_TN_BUILDING_TOOLS_START:
-			case WID_TN_MUSIC_SOUND:
-				hor->Add(std::make_unique<NWidgetSpacer>(0, 0));
-				break;
-		}
 		auto leaf = std::make_unique<NWidgetLeaf>(tp, Colours::Grey, widget, WidgetData{.sprite = sprite}, STR_TOOLBAR_TOOLTIP_PAUSE_GAME + widget);
 		leaf->SetToolbarMinimalSize(1);
 		hor->Add(std::move(leaf));
+		switch (widget) {
+			case WID_TN_SAVE:
+			case WID_TN_STATIONS:
+			case WID_TN_INDUSTRIES:
+			case WID_TN_AIRCRAFT:
+			case WID_TN_ZOOM_OUT:
+			case WID_TN_LANDSCAPE:
+				hor->Add(std::make_unique<NWidgetSpacer>(0, 0));
+				break;
+		}
 	}
 
 	return hor;
