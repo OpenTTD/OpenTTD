@@ -346,6 +346,13 @@ protected:
 	 */
 	static ScriptLogTypes::LogData &GetLogData();
 
+	/**
+	 * Check if capability is available.
+	 * @return \c true iff the capability is available.
+	 */
+	template<typename T> requires std::is_enum_v<T>
+	static bool IsCapabilityAvailable(T api);
+
 private:
 	/* Helper functions for DoCommand. */
 	static std::tuple<bool, bool, bool, bool> DoCommandPrep();
