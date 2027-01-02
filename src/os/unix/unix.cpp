@@ -190,7 +190,8 @@ void ShowInfoI(std::string_view str)
 }
 
 #if !defined(__APPLE__)
-void ShowOSErrorBox(std::string_view buf, bool)
+/* Doxygen comment in openttd.h. */
+void ShowOSErrorBox(std::string_view buf, [[maybe_unused]] bool system, [[maybe_unused]] bool has_gui)
 {
 	/* All unix systems, except OSX. Only use escape codes on a TTY. */
 	if (isatty(fileno(stderr))) {

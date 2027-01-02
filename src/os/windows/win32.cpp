@@ -51,8 +51,12 @@ bool MyShowCursor(bool show, bool toggle)
 	return !show;
 }
 
-void ShowOSErrorBox(std::string_view buf, bool)
+/* Doxygen comment in openttd.h. */
+void ShowOSErrorBox(std::string_view buf, [[maybe_unused]] bool system, bool has_gui)
 {
+	fmt::print(stderr, "Error: {}\n", buf);
+	if (!has_gui) return;
+
 	MyShowCursor(true);
 	MessageBox(GetActiveWindow(), OTTD2FS(buf).c_str(), L"Error!", MB_ICONSTOP | MB_TASKMODAL);
 }

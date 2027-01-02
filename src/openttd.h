@@ -100,4 +100,12 @@ void GenerateSavegameId();
 void OpenBrowser(const std::string &url);
 void ChangeAutosaveFrequency(bool reset);
 
+/**
+ * Show an error message.
+ * @param buf Text with error message.
+ * @param system Whether message text originates from OS.
+ * @param has_gui Whether the user will be able to respond to popup windows or not.
+ */
+void ShowOSErrorBox(std::string_view buf, bool system, bool has_gui);
+
 #endif /* OPENTTD_H */
